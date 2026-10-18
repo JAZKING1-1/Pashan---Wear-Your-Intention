@@ -1,115 +1,47 @@
-/* PASHAN hero — cinematic editorial composition (reference: hero-design-reference.png)
-   Warm ivory left field fading into sunlit photography; espresso serif typography;
-   bronze accents; everything inside one 100svh stage. */
+/* PASHAN homepage hero — one photograph, one ivory field.
 
-.pashan-hero-redesign {
+   The first screen is built from the same Tiger Eye master photograph as the
+   catalogue and the product gallery: no separate environment plate, no type
+   laid over the photograph. The header stays in the document above the hero,
+   on its usual ivory surface, so the logo and links keep full contrast.
+
+   Type and photograph are two columns on a wide screen and two stacked bands
+   on a phone (photograph first), which keeps the bracelet focal at every size.
+*/
+
+.pashan-hero {
   position: relative;
-  height: 100svh;
-  min-height: 640px;
-  max-height: 1280px;
   width: 100%;
+  /* Fill the first viewport beneath the fixed header, but never grow past a
+     comfortable editorial height on very tall displays. */
+  height: min(calc(100svh - var(--measured-header-height, 7.45rem)), 940px);
+  min-height: 600px;
   overflow: hidden;
-  background: #241609;
-  color: #33200f;
+  background: var(--paper, #f8f0e3);
+  color: var(--ink, #2c1a11);
 }
 
-/* Homepage: the hero fills the first viewport beneath the overlay header,
-   so the main column gets no top padding. */
-.site-main--hero-overlay {
-  padding-top: 0;
-}
-
-/* ===== 1. PHOTOGRAPHY ===== */
-.hero-media {
-  position: absolute;
-  /* vertical bleed covers the scroll-parallax travel */
-  inset: -8% 0;
-  z-index: 0;
-  will-change: transform;
-}
-
-.hero-media-img {
-  width: 100%;
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   height: 100%;
-  object-fit: cover;
-  /* Bracelet sits right of centre with generous environment, like the reference */
-  object-position: 62% 46%;
 }
 
-/* Slow warm light passing through the scene every ~11s */
-.hero-light-pass {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    104deg,
-    transparent 36%,
-    rgba(255, 240, 205, 0.09) 50%,
-    transparent 64%
-  );
-  opacity: 0;
-  animation: hero-light-pass 11s ease-in-out 2.6s infinite;
-}
+/* ---- Copy field ------------------------------------------------------- */
 
-@keyframes hero-light-pass {
-  0% {
-    transform: translateX(-16%);
-    opacity: 0;
-  }
-  18% {
-    opacity: 0.85;
-  }
-  46% {
-    transform: translateX(14%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(14%);
-    opacity: 0;
-  }
-}
-
-/* ===== 2. TONAL BLEND (no hard panel — layered gradients only) ===== */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  /* warm ivory → soft transitional tone → photography */
-  background:
-    linear-gradient(
-      90deg,
-      rgba(246, 239, 226, 0.98) 0%,
-      rgba(246, 239, 226, 0.95) 26%,
-      rgba(244, 233, 214, 0.78) 40%,
-      rgba(242, 228, 204, 0.34) 55%,
-      rgba(240, 226, 202, 0.08) 68%,
-      rgba(240, 226, 202, 0) 78%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(36, 22, 10, 0.14) 0%,
-      rgba(36, 22, 10, 0) 16%,
-      rgba(36, 22, 10, 0) 80%,
-      rgba(36, 22, 10, 0.2) 100%
-    );
-}
-
-/* ===== 3. CONTENT ===== */
-.hero-content {
-  position: relative;
-  z-index: 10;
-  max-width: 1440px;
-  margin-inline: auto;
-  min-height: 100%;
-  box-sizing: border-box;
+.hero-copy {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-inline: clamp(20px, 4.5vw, 64px);
-  /* clear the overlaying announcement bar + navigation */
-  padding-top: calc(var(--measured-header-height, 7.5rem) + clamp(4px, 1.5vh, 20px));
-  padding-bottom: clamp(48px, 8vh, 96px);
+  min-width: 0;
+  padding-block: clamp(32px, 4.5vw, 64px);
+  padding-inline-end: clamp(28px, 4.5vw, 64px);
+  /* Align with the shared container edge on wide screens. */
+  padding-inline-start: max(
+    clamp(24px, 4.5vw, 64px),
+    calc((100vw - 1440px) / 2 + 64px)
+  );
+  background: var(--paper, #f8f0e3);
 }
 
 .hero-eyebrow,
@@ -117,69 +49,67 @@
 .hero-secondary,
 .hero-body,
 .hero-actions,
-.hero-ritual-kit {
+.hero-kit-note {
   margin: 0;
 }
 
 .hero-eyebrow {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
   font-weight: 600;
-  font-size: clamp(0.68rem, 0.95vw, 0.84rem);
-  letter-spacing: 0.26em;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
   text-transform: uppercase;
-  color: #7a5a3a;
+  color: var(--saffron, #a8501f);
 }
 
 .hero-headline {
+  margin-top: clamp(16px, 2.2vh, 24px);
   font-family: var(--font-serif);
+  /* Sized to the copy column: "INTENTION." has to hold one line. */
+  font-size: clamp(2.9rem, 5.2vw, 6.1rem);
   font-weight: 500;
-  font-size: clamp(3.4rem, 6.5vw, 6.9rem);
-  line-height: 1.03;
-  letter-spacing: 0.015em;
+  line-height: 0.99;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: #35200f;
-  margin-block: clamp(10px, 1.8vh, 20px) 0;
-  max-width: 12ch;
+  color: var(--ink, #2c1a11);
 }
 
 .hero-line {
   display: block;
-  overflow: hidden;
-  padding-block: 0.04em; /* keep serif overhangs inside the mask */
+  /* A deliberate two-line break, never a wrap decided by the viewport. */
+  white-space: nowrap;
 }
 
 .hero-line > span {
   display: block;
-  will-change: transform;
 }
 
 .hero-secondary {
+  margin-top: clamp(16px, 2.4vh, 24px);
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
   line-height: 1.4;
-  color: #5c4128;
-  margin-top: clamp(12px, 2vh, 20px);
+  color: var(--ink-2, #6f5c52);
 }
 
 .hero-body {
+  margin-top: 10px;
+  max-width: 38ch;
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.02rem, 1.35vw, 1.28rem);
-  line-height: 1.55;
-  color: #4a3220;
-  max-width: 44ch;
-  margin-top: clamp(8px, 1.4vh, 14px);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--ink-2, #6f5c52);
 }
 
-/* ===== 4. BUTTONS (compact, reference-scaled — not pills) ===== */
+/* ---- Actions ---------------------------------------------------------- */
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: clamp(20px, 3.6vh, 34px);
+  gap: 12px;
+  margin-top: clamp(22px, 3.4vh, 34px);
 }
 
 .hero-btn {
@@ -187,555 +117,417 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 47px;
-  padding: 12px 24px;
-  border-radius: 3px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 2px;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
-  cursor: pointer;
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.hero-btn:focus-visible,
-.hero-scroll-cue:focus-visible,
-.hero-collection-caption:focus-visible,
-.indicator-button:focus-visible {
-  outline: 2px solid #8a6a4a;
-  outline-offset: 3px;
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
 }
 
 .hero-btn-solid {
-  background: #2b190c;
-  color: #f6ecdc;
-  border: 1px solid rgba(246, 236, 220, 0.32);
+  background: var(--espresso, #2c1a11);
+  border-color: var(--espresso, #2c1a11);
+  color: var(--paper, #fbf6ec);
 }
 
 .hero-btn-solid:hover {
-  background: #3b2413;
-  border-color: rgba(214, 182, 134, 0.85);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(36, 22, 10, 0.22);
+  background: var(--espresso-2, #43291c);
+  border-color: var(--espresso-2, #43291c);
 }
 
-.hero-btn-outline {
-  background: rgba(246, 239, 226, 0.42);
-  color: #2c1a0d;
-  border: 1px solid #4a3120;
+.hero-btn-quiet {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ink, #2c1a11) 38%, transparent);
+  color: var(--ink, #2c1a11);
 }
 
-.hero-btn-outline:hover {
-  background: rgba(246, 239, 226, 0.78);
-  transform: translateY(-1px);
+.hero-btn-quiet:hover {
+  border-color: var(--ink, #2c1a11);
+  background: color-mix(in srgb, var(--ink, #2c1a11) 5%, transparent);
 }
 
-.hero-btn:active {
-  transform: translateY(0);
+.hero-btn:focus-visible,
+.hero-product-credit a:focus-visible {
+  outline: 2px solid var(--saffron, #a8501f);
+  outline-offset: 3px;
 }
 
-/* ===== 5. RITUAL KIT ===== */
-.hero-ritual-kit {
+.hero-kit-note {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: clamp(24px, 4.5vh, 44px);
-}
-
-.hero-kit-photo {
-  height: clamp(60px, 9vh, 84px);
-  width: auto;
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-.hero-kit-divider {
-  align-self: stretch;
-  width: 1px;
-  background: rgba(60, 40, 22, 0.3);
-}
-
-.hero-kit-icon {
-  flex: none;
-  color: #7a5a3a;
-}
-
-.hero-kit-text {
-  font-family: var(--font-serif);
-  font-size: clamp(0.92rem, 1.15vw, 1.06rem);
-  line-height: 1.5;
-  color: #3d2814;
-}
-
-/* ===== 6. COLLECTION CAPTION (bottom right) ===== */
-.hero-caption-anchor {
-  position: absolute;
-  right: clamp(24px, 4vw, 72px);
-  bottom: clamp(96px, 16vh, 176px);
-  z-index: 10;
-  isolation: isolate;
-}
-
-/* Photographic tonal lift: one heavily feathered ellipse that reaches full
-   transparency well inside its own box, so no boundary is ever visible. */
-.hero-caption-anchor::before {
-  content: "";
-  position: absolute;
-  inset: -70% -90% -70% -80%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(38, 22, 11, 0.26) 0%,
-    rgba(38, 22, 11, 0.15) 38%,
-    rgba(38, 22, 11, 0.05) 60%,
-    rgba(38, 22, 11, 0) 76%
-  );
-}
-
-.hero-collection-caption {
-  display: block;
-  padding: 12px 2px;
-  border-top: 1px solid rgba(247, 236, 218, 0.7);
-  border-bottom: 1px solid rgba(247, 236, 218, 0.7);
-  color: #f8efdd;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  line-height: 2;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-shadow:
-    0 1px 10px rgba(28, 16, 8, 0.82),
-    0 0 22px rgba(28, 16, 8, 0.5);
-  transition: color 0.25s ease, border-color 0.25s ease;
-}
-
-.hero-collection-caption:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.9);
-}
-
-/* ===== 7. RIGHT-SIDE 01–05 INDICATOR ===== */
-.hero-indicator-anchor {
-  position: absolute;
-  right: clamp(16px, 2.6vw, 40px);
-  top: 50%;
-  transform: translateY(-56%);
-  z-index: 10;
-  isolation: isolate;
-}
-
-/* Same photographic lift as the caption, feathered wider than it is tall so
-   it reads as depth in the image rather than a UI panel. */
-.hero-indicator-anchor::before {
-  content: "";
-  position: absolute;
-  inset: -26% -160% -26% -90%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(38, 22, 11, 0.24) 0%,
-    rgba(38, 22, 11, 0.14) 40%,
-    rgba(38, 22, 11, 0.04) 62%,
-    rgba(38, 22, 11, 0) 78%
-  );
-}
-
-.hero-section-indicator {
-  display: flex;
-  align-items: stretch;
-  gap: 13px;
-}
-
-/* Editorial guide line: soft at both ends, firmer through the middle. */
-.indicator-rule {
-  position: relative;
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    rgba(247, 236, 218, 0) 0%,
-    rgba(247, 236, 218, 0.34) 10%,
-    rgba(247, 236, 218, 0.6) 50%,
-    rgba(247, 236, 218, 0.34) 90%,
-    rgba(247, 236, 218, 0) 100%
-  );
-}
-
-.indicator-marker {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 20%;
-  background: #fbf3e4;
-  box-shadow: 0 0 10px rgba(251, 243, 228, 0.55);
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.indicator-numbers {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* Editorial hierarchy from type alone: inactive sits at ~78% of the active
-   ivory, both lifted off the photograph by a soft double shadow. */
-.indicator-button {
-  position: relative;
-  display: block;
-  background: none;
-  border: 0;
-  padding: 9px 6px 9px 3px;
-  color: rgba(248, 238, 218, 0.8);
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-shadow:
-    0 1px 8px rgba(28, 16, 8, 0.85),
-    0 0 18px rgba(28, 16, 8, 0.5);
-  cursor: pointer;
-  transition:
-    color 0.22s ease,
-    font-size 0.3s ease,
-    letter-spacing 0.25s ease,
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.indicator-button:hover {
-  color: #ffffff;
-  letter-spacing: 0.18em;
-  transform: translateX(-2px);
-}
-
-.indicator-button.is-active {
-  color: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-}
-
-.indicator-button.is-active::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: -8px;
-  width: 5px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 50%;
-  background: #d9bb8b;
-  box-shadow: 0 0 10px rgba(217, 187, 139, 0.8);
-}
-
-/* ===== 8. SCROLL CUE (bottom centre) ===== */
-.hero-scroll-cue-anchor {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(18px, 4vh, 40px);
-  transform: translateX(-50%);
-  z-index: 10;
-}
-
-/* Local tonal support so the cue reads on the photography without ever
-   reading as a box: an extremely low, fully feathered ellipse. */
-.hero-scroll-cue {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 10px;
-  border: 0;
-  padding: 14px 34px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(38, 22, 11, 0.22) 0%,
-    rgba(38, 22, 11, 0.1) 52%,
-    rgba(38, 22, 11, 0) 100%
-  );
-  color: #fbf3e4;
-  text-shadow:
-    0 1px 10px rgba(28, 16, 8, 0.85),
-    0 0 24px rgba(28, 16, 8, 0.55);
-  cursor: pointer;
-  transition: color 0.22s ease, text-shadow 0.22s ease;
+  margin-top: clamp(22px, 3vh, 30px);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--ink-2, #6f5c52);
 }
 
-.hero-cue-mouse {
+.hero-kit-note svg {
+  flex: none;
+  color: var(--brass, #8a6a3f);
+}
+
+/* ---- Photograph ------------------------------------------------------- */
+
+.hero-product {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: #efe5d4;
+  border-inline-start: 1px solid
+    color-mix(in srgb, var(--ink, #2c1a11) 10%, transparent);
+}
+
+.hero-product img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep a little linen above the bracelet so the photograph reads as a
+     composition rather than a crop. */
+  object-position: 50% 38%;
+}
+
+.hero-product-credit {
+  position: absolute;
+  inset-inline-start: clamp(20px, 3vw, 36px);
+  inset-block-end: clamp(20px, 3vw, 36px);
+  max-width: 72%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(44, 26, 17, 0.26);
+}
+
+.hero-product-credit a {
   display: flex;
-  justify-content: center;
-  width: 18px;
-  height: 28px;
-  padding-top: 5px;
-  border: 1px solid rgba(251, 243, 228, 0.9);
-  border-radius: 9px;
-  box-sizing: border-box;
-  box-shadow: 0 1px 8px rgba(28, 16, 8, 0.5);
+  flex-direction: column;
+  gap: 4px;
+  color: #33200f;
+  text-decoration: none;
 }
 
-.hero-cue-dot {
-  width: 2px;
-  height: 5px;
-  border-radius: 2px;
-  background: #fbf3e4;
-  animation: hero-cue-drift 2.4s ease-in-out infinite;
+.hero-credit-stone {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
-@keyframes hero-cue-drift {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  65% {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-}
-
-/* Bronze hairline under the label: a quiet editorial detail. */
-.hero-cue-rule {
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(217, 187, 139, 0),
-    rgba(217, 187, 139, 0.9),
-    rgba(217, 187, 139, 0)
-  );
-}
-
-.hero-cue-label {
+.hero-credit-collection {
   font-family: var(--font-sans);
   font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.36em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #5e4733;
+  transition: color 200ms ease;
+}
+
+.hero-product-credit a:hover .hero-credit-collection {
+  color: var(--saffron, #a8501f);
+}
+
+/* ---- Full-bleed hero band ------------------------------------------- */
+
+/* When the masthead cue is in view, the whole hero becomes a single
+   photographic field: the ivory copy column steps aside and the copy surfaces
+   move into layered panels over the photograph. The underlying grid and the
+   two surface motions are still the same component, just re-skinned. */
+.pashan-hero.hero-full-bleed {
+  background: #0e0a06;
+}
+
+.pashan-hero.hero-full-bleed .hero-stage {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: stretch;
+}
+
+.pashan-hero.hero-full-bleed .hero-copy {
+  position: relative;
+  z-index: 6;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(16px, 3vw, 36px);
+  padding: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 240, 227, 0.96) 0%,
+    rgba(248, 240, 227, 0.92) 55%,
+    rgba(248, 240, 227, 0) 96%
+  );
+  margin-inline-end: auto;
+  padding-inline: clamp(22px, 4vw, 56px);
+  padding-block-start: clamp(48px, 8vh, 96px);
+  padding-block-end: clamp(22px, 3.4vh, 40px);
+  border-inline-end: 1px solid rgba(44, 26, 17, 0.16);
+}
+
+.pashan-hero.hero-full-bleed .hero-eyebrow,
+.pashan-hero.hero-full-bleed .hero-headline,
+.pashan-hero.hero-full-bleed .hero-actions,
+.pashan-hero.hero-full-bleed .hero-kit-note {
+  margin: 0;
+}
+
+.pashan-hero.hero-full-bleed .hero-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--saffron, #a8501f);
+}
+
+.pashan-hero.hero-full-bleed .hero-headline {
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: 0.008em;
+  color: var(--ink, #2c1a11);
+  max-width: 30ch;
+}
+
+.pashan-hero.hero-full-bleed .hero-line {
   white-space: nowrap;
 }
 
-.hero-scroll-cue:hover {
-  color: #ffffff;
-  text-shadow:
-    0 1px 12px rgba(28, 16, 8, 0.6),
-    0 0 26px rgba(28, 16, 8, 0.4);
+.pashan-hero.hero-full-bleed .hero-headline .hero-line:last-child span {
+  white-space: normal;
+  display: inline;
 }
 
-/* ===== 9. RESPONSIVE ===== */
-/* Mobile dock territory: keep the cue and content clear of the bottom dock */
-@media (max-width: 1180px), (max-width: 1366px) and (any-pointer: coarse) {
-  .hero-scroll-cue-anchor {
-    bottom: calc(var(--pashan-dock-height, 76px) + env(safe-area-inset-bottom, 0px) + 10px);
-  }
-
-  .hero-content {
-    padding-bottom: calc(var(--pashan-dock-height, 76px) + env(safe-area-inset-bottom, 0px) + 28px);
-  }
+.pashan-hero.hero-full-bleed .hero-secondary,
+.pashan-hero.hero-full-bleed .hero-body {
+  display: none;
 }
 
-@media (max-width: 1100px) {
-  .hero-headline {
-    font-size: clamp(3.2rem, 7vw, 5.6rem);
-  }
-
-  .hero-caption-anchor {
-    bottom: clamp(88px, 14vh, 140px);
-  }
+.pashan-hero.hero-full-bleed .hero-actions {
+  margin-top: 0;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
-@media (max-width: 900px) {
-  .pashan-hero-redesign {
-    max-height: none;
-  }
-
-  /* A little more ivory support once type and photo share less width */
-  .hero-scrim {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(246, 239, 226, 0.98) 0%,
-        rgba(246, 239, 226, 0.95) 32%,
-        rgba(244, 233, 214, 0.82) 48%,
-        rgba(242, 228, 204, 0.42) 62%,
-        rgba(240, 226, 202, 0.1) 76%,
-        rgba(240, 226, 202, 0) 86%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(36, 22, 10, 0.18) 0%,
-        rgba(36, 22, 10, 0) 18%,
-        rgba(36, 22, 10, 0) 78%,
-        rgba(36, 22, 10, 0.24) 100%
-      );
-  }
-
-  .hero-media-img {
-    object-position: 66% 46%;
-  }
-
-  .hero-caption-anchor {
-    display: none;
-  }
-
-  .hero-collection-caption {
-    display: none;
-  }
+.pashan-hero.hero-full-bleed .hero-btn {
+  min-height: 42px;
+  padding: 10px 18px;
 }
 
-@media (max-width: 760px) {
-  /* Intentional mobile recomposition: photography above, ivory field below,
-     content anchored to the lower half — hierarchy preserved, not shrunk. */
-  .pashan-hero-redesign {
-    height: 100svh;
-    min-height: 560px;
-  }
+.pashan-hero.hero-full-bleed .hero-kit-note {
+  margin-top: 0;
+  font-size: 0.72rem;
+  color: #5e4733;
+  max-width: 26ch;
+}
 
-  .hero-media-img {
-    object-position: 58% 40%;
-  }
+.pashan-hero.hero-full-bleed .hero-kit-note svg {
+  width: 14px;
+  height: 14px;
+}
 
-  .hero-scrim {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(30, 18, 9, 0.5) 0%,
-        rgba(30, 18, 9, 0.12) 16%,
-        rgba(30, 18, 9, 0) 30%
-      ),
-      linear-gradient(
-        0deg,
-        rgba(246, 239, 226, 0.98) 0%,
-        rgba(246, 239, 226, 0.94) 36%,
-        rgba(246, 239, 226, 0.55) 56%,
-        rgba(246, 239, 226, 0) 78%
-      );
-  }
+/* The photograph keeps its native ratio, matte around it, museum label lower
+   left — the bracelet is the focal point of the full-bleed composition. */
+.pashan-hero.hero-full-bleed .hero-product {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #efe5d4;
+  border-inline-start: 1px solid
+    color-mix(in srgb, var(--ink, #2c1a11) 10%, transparent);
+  padding: clamp(16px, 3vw, 40px);
+}
 
-  .hero-content {
-    justify-content: flex-end;
-    padding-top: calc(var(--measured-header-height, 7.5rem) + 8px);
-    padding-bottom: calc(clamp(56px, 12vh, 96px) + env(safe-area-inset-bottom, 0px));
+.pashan-hero.hero-full-bleed .hero-product img {
+  object-fit: contain;
+  height: 100%;
+  object-position: 50% 42%;
+  transition: transform 3.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.pashan-hero.hero-full-bleed.is-product-lifted .hero-product img {
+  transform: translateY(-4%) scale(1.012);
+}
+
+.pashan-hero.hero-full-bleed .hero-product-credit {
+  inset-inline-start: clamp(16px, 3vw, 40px);
+  inset-block-end: clamp(16px, 3vw, 40px);
+  border-top-color: rgba(44, 26, 17, 0.32);
+}
+
+@media (max-width: 1099px) {
+  .hero-stage {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
   }
 
   .hero-headline {
-    font-size: clamp(2.7rem, 12.5vw, 4rem);
+    font-size: clamp(2.6rem, 5.4vw, 4rem);
+  }
+
+  .hero-copy {
+    padding-inline-end: clamp(24px, 4vw, 44px);
+  }
+
+  .pashan-hero.hero-full-bleed .hero-copy {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    padding-inline: clamp(18px, 4vw, 36px);
+    padding-block-start: clamp(36px, 6vh, 60px);
+    border-inline-end: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(248, 240, 227, 0.96) 0%,
+      rgba(248, 240, 227, 0.92) 70%,
+      rgba(248, 240, 227, 0) 100%
+    );
+  }
+
+  .pashan-hero.hero-full-bleed .hero-eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .pashan-hero.hero-full-bleed .hero-headline {
+    font-size: clamp(2.4rem, 6.4vw, 3.4rem);
     max-width: none;
   }
 
-  .hero-secondary {
-    font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  .pashan-hero.hero-full-bleed .hero-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
   }
 
-  .hero-body {
-    font-size: clamp(0.95rem, 4vw, 1.1rem);
-    max-width: 34ch;
+  .pashan-hero.hero-full-bleed .hero-kit-note {
+    margin-top: 16px;
+    max-width: none;
   }
 
+  .pashan-hero.hero-full-bleed .hero-product {
+    order: -1;
+    height: clamp(250px, 66vw, 500px);
+    padding: clamp(12px, 3vw, 24px);
+    border-inline-start: 0;
+    border-block-end: 1px solid
+      color-mix(in srgb, var(--ink, #2c1a11) 10%, transparent);
+  }
+
+  .pashan-hero.hero-full-bleed .hero-product img {
+    object-fit: contain;
+    object-position: 50% 47%;
+  }
+
+  .pashan-hero.hero-full-bleed .hero-product-credit {
+    display: none;
+  }
+}
+
+/* Visible only once the hero has revealed its full-bleed composition. */
+.hero-full-bleed .hero-masthead-actions,
+.hero-full-bleed .hero-rail-reset {
+  display: flex;
+}
+
+.hero-masthead-actions {
+  position: absolute;
+  inset-block-start: clamp(14px, 2.4vw, 26px);
+  inset-inline-end: clamp(18px, 3vw, 40px);
+  z-index: 12;
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-rail-reset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 7px 14px;
+  border: 1px solid rgba(248, 240, 227, 0.42);
+  border-radius: 2px;
+  background: rgba(43, 24, 16, 0.55);
+  backdrop-filter: blur(6px);
+  color: #f8eeda;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.hero-rail-reset:hover {
+  background: rgba(43, 24, 16, 0.78);
+  border-color: rgba(248, 240, 227, 0.7);
+}
+
+.hero-rail-reset:focus-visible {
+  outline: 2px solid var(--saffron, #a8501f);
+  outline-offset: 3px;
+}
+
+.hero-rail-reset svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.hero-kit-note-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--brass, #8a6a3f);
+  flex: none;
+}
+
+@media (max-width: 520px) {
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
-    width: 100%;
-    max-width: 340px;
-    gap: 12px;
   }
 
   .hero-btn {
     width: 100%;
-    min-height: 50px;
   }
 
-  .hero-ritual-kit {
-    gap: 12px;
-    margin-top: 20px;
+  .hero-kit-note {
+    display: none;
   }
 
-  .hero-kit-photo {
-    height: 52px;
+  .hero-full-bleed .hero-kit-note {
+    display: flex;
   }
 
-  .hero-kit-text {
-    font-size: 0.85rem;
-  }
-
-  /* Compact vertical indicator stays usable at the right edge */
-  .hero-indicator-anchor {
-    right: 6px;
-    top: 44%;
-    transform: translateY(-50%);
-  }
-
-  .hero-section-indicator {
-    gap: 8px;
-  }
-
-  .indicator-button {
-    padding: 6px 4px 6px 1px;
-    font-size: 0.66rem;
-  }
-
-  .indicator-button.is-active {
-    font-size: 0.78rem;
-  }
-
-  .hero-eyebrow {
-    letter-spacing: 0.18em;
-    max-width: 34ch;
+  .hero-full-bleed .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
-/* ===== 10. REDUCED MOTION =====
-   Final hero state immediately; continuous movement off; controls intact. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-light-pass,
-  .hero-cue-dot {
-    animation: none;
-  }
-
-  .hero-cue-dot {
-    opacity: 1;
-  }
-
-  .indicator-button:hover {
-    transform: none;
-  }
-
-  .hero-light-pass {
-    opacity: 0;
-  }
-
-  .hero-media {
-    transform: none !important;
-  }
-
-  .hero-media-img {
-    transform: none !important;
-  }
-
-  .hero-btn-solid:hover,
-  .hero-btn-outline:hover,
-  .hero-collection-caption:hover {
-    transform: none;
-  }
-
-  .indicator-marker {
+  .hero-btn,
+  .hero-credit-collection,
+  .pashan-hero.hero-full-bleed .hero-product img,
+  .hero-rail-reset {
     transition: none;
   }
-}
 
+  .pashan-hero.hero-full-bleed.is-product-lifted .hero-product img {
+    transform: none;
+  }
+}

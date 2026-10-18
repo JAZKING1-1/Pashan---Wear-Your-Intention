@@ -56,14 +56,14 @@
 }
 .atelier .atelier-primary,
 .atelier-card .atelier-card-primary {
-  background: #ef7b2d;
-  color: #32170f;
-  border-color: #ef7b2d;
+  background: var(--espresso, #21150f);
+  color: var(--paper, #f8f0e3);
+  border-color: var(--espresso, #21150f);
   font-weight: 600;
 }
 .atelier .atelier-primary:hover,
 .atelier-card .atelier-card-primary:hover {
-  background: #e9a36e;
+  background: var(--espresso-2, #351b13);
 }
 .atelier-heading {
   display: flex;
@@ -139,9 +139,9 @@
   color: #a3471c;
 }
 .atelier-steps [aria-current] span {
-  background: #ef7b2d;
-  color: #32170f;
-  border-color: #ef7b2d;
+  background: var(--espresso, #21150f);
+  color: var(--paper, #f8f0e3);
+  border-color: var(--espresso, #21150f);
 }
 .atelier-workbench {
   display: grid;
@@ -710,10 +710,14 @@ html[dir="rtl"] .atelier-composition-progress [role="progressbar"] > span {
 .atelier-footnote p {
   margin: 0;
 }
+/* ---- Catalogue card --------------------------------------------------
+   One card for the whole store: homepage, collections and the related grid
+   on a product page. Square media so every bracelet is framed the same way,
+   one type hierarchy, and a single action. */
 .atelier-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 20px;
+  gap: 40px 20px;
 }
 .atelier-card {
   background: transparent;
@@ -722,7 +726,7 @@ html[dir="rtl"] .atelier-composition-progress [role="progressbar"] > span {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  color: #32170f;
+  color: var(--ink, #2c1a11);
   min-width: 0;
   height: 100%;
 }
@@ -730,19 +734,52 @@ html[dir="rtl"] .atelier-composition-progress [role="progressbar"] > span {
   display: block;
   position: relative;
   aspect-ratio: 1;
-  background: #f4e8d9;
+  background: var(--paper-3, #ece0cd);
+  border-radius: var(--r-photo, 2px);
+  outline-offset: 4px;
   overflow: hidden;
 }
-.atelier-card-image {
-  border-radius: 8px;
-  outline-offset: 4px;
+/* A hairline inside the mat, so the photograph reads as a mounted print rather
+   than bleeding to the card edge. Painted above the image, never interactive. */
+.atelier-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid color-mix(in srgb, var(--ink, #2c1a11) 14%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Campaign photographs are 4:3 files; the square mat crops them rather than
+   leaving a paper strip under the bracelet. Studio photos keep their own
+   optically centred framing in styles-photography.css. */
+.atelier-card-campaign-image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* The only motion on the card: the photograph leans in, the mat stays put.
+   `scale` composes with the catalogue photo's centring transform, so the
+   bracelet stays optically centred as it grows. The rule outranks
+   `.catalogue-photo > img`, which resets transitions for the gallery. */
+.atelier-card-image > img,
+.atelier-card-image .catalogue-photo > img {
+  transition: scale 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) {
+  .atelier-card:hover .atelier-card-image img,
+  .atelier-card:focus-within .atelier-card-image img {
+    scale: 1.035;
+  }
 }
 .atelier-photo-unavailable {
   display: grid;
   place-content: center;
   height: 100%;
   padding: 24px;
-  color: #32170f;
+  color: var(--ink, #2c1a11);
   font-size: 16px;
   line-height: 1.6;
   text-align: center;
@@ -751,65 +788,116 @@ html[dir="rtl"] .atelier-composition-progress [role="progressbar"] > span {
   padding: 20px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
 }
 .atelier-card h3 {
-  font-size: clamp(20px, 2vw, 26px);
+  font-size: var(--size-h3, clamp(1.0625rem, 1.3vw, 1.1875rem));
+  font-weight: 400;
   line-height: 1.25;
+  letter-spacing: 0.01em;
   margin: 0;
+}
+.atelier-card h3 a {
+  text-decoration: none;
+  color: inherit;
+  /* The name carries the interaction on paper: a hairline that draws itself
+     from the left on hover instead of a colour change. */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  background-position: 0 100%;
+  transition: background-size 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.atelier-card:hover h3 a,
+.atelier-card h3 a:focus-visible {
+  background-size: 100% 1px;
 }
 .atelier-card p {
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.6;
   margin: 0;
-  min-height: 3.1em;
-  color: #6f5c52;
+  min-height: 3.2em;
+  color: var(--ink-2, #6a5748);
 }
 .atelier-card .atelier-photo-caption {
-  font-size: 14px;
+  font-size: 0.8125rem;
   min-height: 0;
+  color: var(--ink-3, #8b7767);
 }
 .atelier-card-price {
   display: flex;
-  gap: 12px;
+  gap: 0.6rem;
   align-items: baseline;
-  font-size: 18px;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  color: var(--ink, #2c1a11);
+  /* Cormorant defaults to old-style figures, which drop the 3, 4, 5 and 9 below
+     the baseline and make a shelf of prices look unsettled. Lining, tabular
+     figures sit on the line and align across every card in the row. */
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings:
+    "lnum" 1,
+    "tnum" 1;
 }
 .atelier-card-price del {
-  color: #6f5c52;
-  font-size: 14px;
+  color: var(--ink-3, #8b7767);
+  font-size: 0.8125rem;
 }
 .atelier-card-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 1rem;
 }
 .atelier-card-category {
-  color: #79513b;
-  font-size: 14px;
+  color: var(--ink-3, #8b7767);
+  font-size: 0.6875rem;
   line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
+/* The card's single action. A quiet text link rather than a filled pill:
+   eight identical dark buttons in a grid compete with the photographs and make
+   a curated collection read as a template. The whole card still links to the
+   product; this is the explicit, keyboard-reachable step. */
 .atelier-card .atelier-card-action {
-  border-radius: 3px;
-  padding: 10px 8px;
+  /* Flex, not grid: the arrow is a child span, and a grid would drop it onto a
+     second row beneath the label instead of sitting beside it. */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid
+    color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink, #2c1a11);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    border-color 240ms ease-out,
+    color 240ms ease-out;
 }
-.atelier-card .atelier-card-primary {
-  background: #32170f;
-  color: #fff9f0;
-  border-color: #32170f;
+.atelier-card .atelier-card-action:hover {
+  border-bottom-color: currentColor;
+  color: var(--espresso-2, #43291c);
 }
-.atelier-card .atelier-card-primary:hover {
-  background: #79513b;
+.atelier-card .atelier-card-action:focus-visible {
+  outline: 2px solid var(--saffron, #a8501f);
+  outline-offset: 4px;
 }
-.atelier-card-action {
-  font-size: 14px;
-  flex: 1;
-  text-decoration: none;
-  display: grid;
-  place-items: center;
+.atelier-card-arrow {
+  display: inline;
+  transition: transform 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.atelier-card .atelier-card-action:hover .atelier-card-arrow {
+  transform: translateX(3px);
 }
 .atelier-modal-overlay {
   position: fixed;
@@ -985,13 +1073,10 @@ html[dir="rtl"] .atelier-composition-progress [role="progressbar"] > span {
     min-height: 0;
   }
   .atelier-card h3 {
-    font-size: 20px;
+    font-size: 1.0625rem;
   }
   .atelier-card p {
-    font-size: 14px;
-  }
-  .atelier-card-actions {
-    flex-direction: column;
+    font-size: 0.875rem;
   }
   .atelier-card-price {
     gap: 8px;
@@ -1022,9 +1107,6 @@ html[dir="rtl"] .atelier-composition-progress [role="progressbar"] > span {
 @media (max-width: 350px) {
   .atelier-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .atelier-card-actions {
-    flex-direction: row;
   }
   .atelier-palette {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1181,9 +1263,9 @@ html[dir="rtl"] .atelier-stage-caption {
 }
 .atelier-lighting,
 .atelier-focus-toggle {
-  background: #2b1a12d9;
+  background: rgba(33, 21, 15, 0.86);
   border-color: #b48d5266;
-  color: #f7ecda;
+  color: var(--paper, #f8f0e3);
   backdrop-filter: blur(6px);
   box-shadow: 0 8px 20px #2b1a1233;
 }
@@ -1227,8 +1309,8 @@ html[dir="rtl"] .atelier-stage-caption {
   color: #fff8ec;
 }
 .atelier-lighting-options button[aria-pressed="true"] {
-  background: #f7ecda;
-  border-color: #f7ecda;
+  background: var(--paper, #f8f0e3);
+  border-color: var(--paper, #f8f0e3);
   color: #2b1a12;
   font-weight: 600;
 }
@@ -1299,8 +1381,8 @@ html[dir="rtl"] .atelier-stage-caption {
   transform: translateY(-1px);
 }
 .atelier-focus-toggle[aria-pressed="true"] {
-  background: #f7ecda;
-  border-color: #f7ecda;
+  background: var(--paper, #f8f0e3);
+  border-color: var(--paper, #f8f0e3);
   color: #2b1a12;
 }
 
@@ -1355,7 +1437,7 @@ html[dir="rtl"] .atelier-stage-caption {
   background: #ecdfcd;
 }
 .atelier-composition-progress [role="progressbar"] > span {
-  background: linear-gradient(90deg, #c96b38, #ef7b2d);
+  background: var(--brass, #b59662);
 }
 
 /* Stone selector */
@@ -1825,5 +1907,15 @@ html[dir="rtl"] .atelier-stage-caption {
   .atelier-card * {
     animation: none;
     transition: none;
+  }
+  /* Cards outside an `.atelier` ancestor (homepage, collections, related
+     grids) opt out of the media lean the same way. */
+  .atelier-card-image > img,
+  .atelier-card-image .catalogue-photo > img {
+    transition: none;
+  }
+  .atelier-card:hover .atelier-card-image img,
+  .atelier-card:focus-within .atelier-card-image img {
+    scale: none;
   }
 }

@@ -7,8 +7,13 @@ interface Props {
 }
 
 export function StoneHero({ image, name }: Props) {
+  const style: CSSProperties = { backgroundImage: `url(${image})` };
+
   return (
-    <div className="relative flex items-center justify-center h-full w-full overflow-hidden">
+    <div
+      className="relative flex items-center justify-center h-full w-full overflow-hidden"
+      style={style}
+    >
       {/* Background Layers for Ambient Depth */}
       <div className="absolute inset-0 bg-radial-gradient from-white/10 to-transparent blur-[100px] opacity-40 animate-breathe" />
       <div className="absolute inset-0 bg-[url('/light-rays.png')] bg-cover bg-center opacity-10 animate-pulse" />

@@ -1,0 +1,40 @@
+/* Homepage polish — kept intentionally small.
+
+   This layer is injected on / only, so it can nudge the restored cinematic hero
+   without touching other routes. Active motion is left to the component
+   (framer-motion) and to CSS transitions; this file only resolves a couple of
+   typographic and legibility details.
+*/
+
+/* Prefer the idea right next to the hero illustration over any pure type-only
+   composition on the first screen. */
+.pashan-hero.hero-full-bleed .hero-copy {
+  --hero-copy-max: 34rem;
+  max-width: var(--hero-copy-max);
+  margin-inline: auto;
+  width: min(100%, var(--hero-copy-max));
+}
+
+/* A gentle breathing cue over the full-bleed composition, so the scene feels
+   alive without becoming a motion demo. Reduced-motion is respected by the
+   component layer; this is only the subtle CSS cue. */
+@keyframes hero-atmosphere-drift {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1.2%) scale(1.012);
+  }
+}
+
+.pashan-hero.hero-full-bleed .hero-product {
+  animation: hero-atmosphere-drift 9s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pashan-hero.hero-full-bleed .hero-product {
+    animation: none;
+  }
+}

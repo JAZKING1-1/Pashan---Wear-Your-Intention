@@ -1,0 +1,10 @@
+/* Scoped homepage polish for the cinematic hero pass.
+   Classes here are namespaced under .pashan-hero so they never leak to other
+   routes. One small, honest adjustment: on a full-bleed hero the leading
+   uppercase headline is the brand statement, so it stays in the display serif
+   the house already uses for the wordmark and hero. Section headings elsewhere
+   keep the prose serif from styles.css. */
+
+.pashan-hero .hero-headline {
+  font-family: var(--font-heading);
+}

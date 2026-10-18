@@ -1,4 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  useRouterState,
+} from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard } from "@/components/ProductCard";
@@ -18,6 +23,13 @@ function CollectionsPage() {
   const { a } = useAtelierCopy();
   const reduced = useReducedMotion();
   const hero = collectionsHeroPhoto();
+  // This route is the parent of /collections/$slug (TanStack file routing), so
+  // it has to hand the collection detail page through instead of rendering the
+  // catalogue over it. Same guard as /rakhi.
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+  if (pathname.replace(/\/$/, "") !== "/collections") return <Outlet />;
 
   // Reduced motion keeps the opacity settle and drops every transform.
   const reveal = (delay: number, distance = 16) =>
@@ -37,8 +49,8 @@ function CollectionsPage() {
 
   return (
     <SiteLayout>
-      {/* Editorial catalogue on clean ivory. collections-background.png is
-          used once, as the hero band; the cards carry the campaign frames. */}
+      {/* Editorial catalogue on clean ivory. collections-background.png is used
+          once, as the hero band; the cards carry the product photographs. */}
       <div className="collections-page">
         <motion.header
           className="atelier-catalogue-header collections-masthead"
@@ -82,13 +94,14 @@ function CollectionsPage() {
             </span>
             <span>Photographed in natural light. Each stone varies.</span>
           </motion.div>
+          {/* One card system across the store: the same studio photographs and
+              the same framing as the homepage grid. */}
           <div className="atelier-grid">
             {collections.map((product, index) => (
               <ProductCard
                 key={product.slug}
                 product={product}
                 index={index}
-                campaign
               />
             ))}
           </div>

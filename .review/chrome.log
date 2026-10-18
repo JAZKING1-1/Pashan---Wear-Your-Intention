@@ -1,0 +1,4 @@
+[14160:6712:1017/162849.251:ERROR:sandbox\policy\win\sandbox_win.cc:804] Sandbox cannot access executable C:\Users\pranj\AppData\Local\ms-playwright\chromium-1234\chrome-win64\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: Access is denied. (0x5)
+
+DevTools listening on ws://127.0.0.1:9413/devtools/browser/d6b841ac-5198-402d-a66d-4fae4c0e5424
+[14160:4832:1017/162849.325:ERROR:content\browser\network_service_instance_impl.cc:618] Network service crashed or was terminated, restarting service.

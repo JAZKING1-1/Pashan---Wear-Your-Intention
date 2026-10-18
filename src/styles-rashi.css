@@ -17,37 +17,45 @@
 .rashi-experience :is(h1, h2, h3, p) {
   margin: 0;
 }
-.rashi-experience :is(h1, h2, h3) {
+/* Display type only where it is display: the hero, names and numbers. Section
+   headings are the house prose serif, as everywhere else. */
+.rashi-experience :is(h1, h3) {
   font-family: var(--font-heading);
   font-weight: 500;
   line-height: 1.2;
+}
+.rashi-experience h2 {
+  font-family: var(--font-serif);
+  font-size: var(--size-h2, clamp(1.875rem, 3.1vw, 2.875rem));
+  font-weight: 500;
+  line-height: 1.14;
 }
 .rashi-experience h1 {
   font-size: clamp(36px, 4.1vw, 60px);
   letter-spacing: 0;
 }
-.rashi-experience h2 {
-  font-size: clamp(28px, 3vw, 42px);
-  letter-spacing: 0;
-}
 .rashi-experience h3 {
-  font-size: 30px;
+  font-size: var(--size-h3, clamp(1.0625rem, 1.3vw, 1.1875rem));
 }
 .rashi-experience em {
+  font-style: italic;
   font-weight: 400;
-  color: #a3471c;
+  color: var(--saffron, #a8501f);
 }
 .rashi-experience :is(button, a, summary):focus-visible {
-  outline: 2px solid #32170f;
+  outline: 2px solid var(--espresso, #21150f);
   outline-offset: 4px;
 }
 .rashi-experience a {
   text-underline-offset: 4px;
 }
 .rashi-eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  color: #a3471c;
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--saffron, #a8501f);
 }
 .rashi-small {
   font-size: 14px;
@@ -119,25 +127,39 @@
 }
 .rashi-primary {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  border: 1px solid #ef7b2d;
-  padding: 13px 24px;
-  border-radius: 6px;
-  background: var(--rashi-orange);
-  color: var(--rashi-ink);
-  font-size: 16px;
+  gap: 0.7rem;
+  padding: 0.8rem 1.75rem;
+  border: 1px solid var(--espresso, #21150f);
+  border-radius: var(--r-pill, 999px);
+  background: var(--espresso, #21150f);
+  color: var(--paper, #f8f0e3);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow, 0.6875rem);
   font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition:
-    background 0.16s,
-    transform 0.16s;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
 }
 .rashi-primary:hover {
-  background: #f99a52;
-  transform: translateY(-2px);
+  background: var(--espresso-2, #351b13);
+  border-color: var(--espresso-2, #351b13);
+  transform: none;
+}
+/* On the hero photograph the primary action inverts instead of sinking into
+   the dark. */
+.rashi-hero-surface .rashi-primary {
+  background: var(--paper, #f8f0e3);
+  border-color: var(--paper, #f8f0e3);
+  color: var(--espresso, #21150f);
+}
+.rashi-hero-surface .rashi-primary:hover {
+  background: var(--brass-soft, #d7b77d);
+  border-color: var(--brass-soft, #d7b77d);
+  color: var(--espresso, #21150f);
 }
 .rashi-hero-actions {
   display: flex;
@@ -219,7 +241,7 @@
   right: -20px;
   bottom: 74px;
   color: #32170f;
-  background: #ef7b2d;
+  background: var(--brass-soft, #d7b77d);
   border-radius: 50%;
   padding: 6px;
 }
@@ -227,14 +249,18 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  padding-block: 22px;
-  border-block: 1px solid #dac1ad;
-  font-size: 14px;
-  color: var(--rashi-muted);
+  padding-block: 20px;
+  border-block: 1px solid var(--line, #e0d3bd);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8a7461);
 }
 .rashi-service-row span::before {
   content: "✧";
-  color: #a3471c;
+  color: var(--brass, #b59662);
   margin-right: 12px;
 }
 .rashi-selection {
@@ -265,28 +291,37 @@
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  min-height: 46px;
-  padding: 8px 15px;
-  border: 1px solid #cdb6a4;
-  border-radius: 6px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--line, #e0d3bd);
+  border-radius: var(--r-pill, 999px);
   background: transparent;
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     background 0.16s,
-    border-color 0.16s;
+    border-color 0.16s,
+    color 0.16s;
 }
 .rashi-signs button > span {
-  font-size: 21px;
+  font-size: 16px;
   line-height: 1;
+  color: var(--saffron, #a8501f);
 }
 .rashi-signs button:hover {
-  background: #f4dfcf;
+  border-color: var(--espresso, #21150f);
 }
 .rashi-signs button[aria-pressed="true"] {
-  background: #32170f;
-  color: #fff9f0;
-  border-color: #32170f;
+  background: var(--espresso, #21150f);
+  color: var(--paper, #f8f0e3);
+  border-color: var(--espresso, #21150f);
+}
+.rashi-signs button[aria-pressed="true"] > span {
+  color: var(--brass-soft, #d7b77d);
 }
 .rashi-result-line {
   display: flex;
@@ -299,32 +334,38 @@
 }
 .rashi-result-line button {
   min-height: 44px;
-  text-decoration: underline;
-  color: #a3471c;
+  color: var(--saffron, #a8501f);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .rashi-product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px 24px;
 }
+/* The catalogue card language, not a second dark one: paper ground, square
+   mat, ink type. */
 .rashi-product-card {
   min-width: 0;
-  border: 1px solid #b9a48b;
-  border-radius: 6px;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
-  background: #2d2018;
+  background: transparent;
   box-shadow: none;
 }
 .rashi-card-link {
   display: block;
   height: 100%;
   text-decoration: none;
-  color: #f8f0e3;
+  color: var(--ink, #21150f);
 }
 .rashi-card-photo {
   aspect-ratio: 1;
   position: relative;
-  background: #ded5c8;
+  border-radius: var(--r-photo, 2px);
+  background: var(--paper-3, #e2d4bd);
   overflow: hidden;
 }
 .rashi-card-photo img {
@@ -341,30 +382,33 @@
   display: grid;
   place-items: center;
   position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 32px;
-  height: 32px;
-  border: 1px solid #dcc6ae;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--brass, #b59662);
   border-radius: 50%;
-  background: #fff9f0;
-  font-size: 20px;
-  color: #21150f;
+  background: var(--paper, #f8f0e3);
+  font-size: 15px;
+  color: var(--ink, #21150f);
 }
 .rashi-card-copy {
-  padding: 18px;
+  padding: 16px 0 0;
 }
 .rashi-card-copy .rashi-small {
-  color: #cbbba6;
-  font-size: 13px;
+  color: var(--ink-3, #8a7461);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .rashi-card-copy h3 {
   margin: 6px 0 8px;
   overflow-wrap: anywhere;
 }
 .rashi-card-intention {
-  font-size: 14px;
-  color: #d7c5ad;
+  font-size: 0.875rem;
+  color: var(--ink-2, #6f5c52);
   min-height: 46px;
 }
 .rashi-card-price {
@@ -375,13 +419,17 @@
   margin-top: 12px !important;
 }
 .rashi-card-price strong {
-  font-size: 20px;
-  font-weight: 600;
-  color: #efb875;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink, #21150f);
 }
 .rashi-card-price span {
-  font-size: 14px;
-  color: #a3471c;
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8a7461);
 }
 .rashi-card-action {
   display: flex;
@@ -390,9 +438,15 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 12px;
-  border-top: 1px solid #b5966244;
+  border-top: 1px solid var(--line, #e0d3bd);
   padding-top: 10px;
-  font-size: 14px;
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.rashi-card-action svg {
+  color: var(--saffron, #a8501f);
 }
 .rashi-product-grid.is-filtered {
   grid-template-columns: minmax(220px, 320px) 1fr;
@@ -405,7 +459,7 @@
 .rashi-reflection-seal {
   width: 80px;
   height: 80px;
-  color: #a3471c;
+  color: var(--brass, #b59662);
   margin-bottom: 24px;
 }
 .rashi-reflection h2 {
@@ -418,10 +472,10 @@
   color: var(--rashi-muted);
 }
 .rashi-pause {
-  background: #32170f;
-  color: #fff9f0;
+  background: var(--espresso, #21150f);
+  color: var(--paper, #f8f0e3);
   text-align: center;
-  padding-block: 64px;
+  padding-block: var(--section-y, clamp(4.25rem, 6.5vw, 6.75rem));
 }
 .rashi-pause .rashi-container {
   max-width: 840px;
@@ -430,33 +484,44 @@
   width: 180px;
   height: 28px;
   margin: 0 auto 24px;
-  color: #b48d52;
+  color: var(--brass, #b59662);
 }
 .rashi-pause .rashi-eyebrow {
-  color: #f4dfcf;
+  color: var(--brass-soft, #d7b77d);
 }
 .rashi-pause h2 {
   margin: 16px 0 24px;
+  color: var(--paper, #f8f0e3);
 }
 .rashi-pause :focus-visible {
-  outline-color: #fff9f0 !important;
+  outline-color: #f8f0e3 !important;
 }
 .rashi-note-trigger {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 20px;
+  padding: 0.75rem 1.5rem;
   min-height: 48px;
   margin-top: 24px;
-  border: 1px solid #b48d52;
-  border-radius: 6px;
+  border: 1px solid var(--line-dark, #4a3527);
+  border-radius: var(--r-pill, 999px);
+  color: var(--paper, #f8f0e3);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: border-color 0.16s;
+}
+.rashi-note-trigger:hover {
+  border-color: var(--brass, #b59662);
 }
 .rashi-note {
   margin-top: 24px;
   padding: 24px;
-  background: #fff9f0;
-  color: #32170f;
-  border-radius: 6px;
+  background: var(--paper, #f8f0e3);
+  color: var(--ink, #21150f);
+  border-radius: var(--r-card, 3px);
   animation: rashi-unfold 0.3s ease-out;
 }
 .rashi-note small {
@@ -482,7 +547,7 @@
   text-decoration: underline;
 }
 .rashi-experience details {
-  border-bottom: 1px solid #dac1ad;
+  border-bottom: 1px solid var(--line, #e0d3bd);
   scroll-margin-top: 150px;
 }
 .rashi-experience summary {
@@ -520,10 +585,10 @@
 }
 .rashi-detail-photo {
   height: 640px;
-  border: 1px solid #dac1ad;
-  border-radius: 8px;
+  border: 1px solid var(--line, #e0d3bd);
+  border-radius: var(--r-card, 3px);
   overflow: auto;
-  background: #ede3d5;
+  background: var(--paper-3, #e2d4bd);
 }
 .rashi-detail-photo img {
   display: block;
@@ -551,8 +616,10 @@
   font-size: clamp(38px, 4vw, 58px);
 }
 .rashi-detail-copy .rashi-detail-intention {
-  font-size: 22px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.375rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink-2, #6f5c52);
 }
 .rashi-detail-price {
   display: flex;
@@ -561,17 +628,22 @@
   gap: 12px;
 }
 .rashi-detail-price strong {
-  font-size: 28px;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
 }
 .rashi-detail-price span {
-  font-size: 14px;
-  color: #a3471c;
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8a7461);
 }
 .rashi-order-note {
-  background: #f4dfcf;
+  background: var(--paper-2, #e9dcc8);
   padding: 18px;
-  border-radius: 6px;
-  font-size: 14px;
+  border-radius: var(--r-card, 3px);
+  font-size: var(--size-meta, 0.8125rem);
 }
 .rashi-order-note p {
   margin-top: 6px;
@@ -583,8 +655,8 @@
   width: 100%;
 }
 .rashi-related {
-  padding-block: 48px 80px;
-  border-top: 1px solid #dac1ad;
+  padding-block: var(--section-y, clamp(4.25rem, 6.5vw, 6.75rem));
+  border-top: 1px solid var(--line, #e0d3bd);
 }
 @keyframes rashi-unfold {
   from {

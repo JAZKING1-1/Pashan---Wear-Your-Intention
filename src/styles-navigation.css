@@ -1,20 +1,30 @@
 /* Functional shared controls, scoped independently of historical page overrides. */
+/* The kit reminder that closes the collection, product and cart pages. */
 .ritual-kit-summary {
-  padding: 24px;
-  border: 1px solid #d5b89a;
-  background: #f4dfcf;
-  color: #32170f;
-  border-radius: 8px;
+  margin-block: var(--section-y, clamp(4.25rem, 6.5vw, 6.75rem));
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border: 1px solid var(--line, #e0d3bd);
+  border-radius: var(--r-card, 3px);
+  background: var(--paper-2, #e9dcc8);
+  color: var(--ink, #21150f);
+}
+.ritual-kit-summary .eyebrow {
+  color: var(--saffron, #a8501f);
+}
+.ritual-kit-summary h2 {
+  margin-top: 0.75rem;
 }
 .ritual-kit-summary p {
+  margin-top: 0.75rem;
+  max-width: var(--measure, 34rem);
   line-height: 1.65;
+  color: var(--ink-2, #6f5c52);
 }
 .ritual-kit-summary a {
+  margin-top: 1.25rem;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .site-header {
   background: #f8f0e3;
@@ -133,6 +143,43 @@
 
 .site-header.is-overlay :is(a, button, select):focus-visible {
   outline-color: #f3e7d2;
+}
+
+/* Every route except the transparent hero header sits on warm ivory, so the
+   navigation and its controls use espresso there. Without this the shared
+   header inherited ivory-on-photo colours from the overlay treatment and the
+   links measured ~1.1:1 against the page. */
+.site-header:not(.is-overlay) .header-link,
+.site-header:not(.is-overlay) .pashan-shop-trigger,
+.site-header:not(.is-overlay) .icon-action,
+.site-header:not(.is-overlay) .menu-trigger {
+  color: var(--ink, #21150f);
+  text-shadow: none;
+}
+
+.site-header:not(.is-overlay) .header-link:hover,
+.site-header:not(.is-overlay) .header-link:focus-visible,
+.site-header:not(.is-overlay) .header-link.is-active,
+.site-header:not(.is-overlay) .pashan-shop-trigger[data-state="open"] {
+  color: var(--saffron, #a8501f);
+}
+
+.site-header:not(.is-overlay) :is(a, button, select):focus-visible {
+  outline: 2px solid var(--saffron, #a8501f);
+  outline-offset: 3px;
+}
+
+/* One surface while scrolling, too. The earlier charcoal scrolled state
+   switched the bar under the customer mid-page and left the espresso links
+   sitting on a dark band. Ivory with a hairline keeps the header in the same
+   material world as the pages beneath it. */
+.site-header:not(.is-overlay).is-scrolled {
+  background: color-mix(in srgb, var(--background, #f8f0e3) 94%, transparent);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--ink, #21150f) 14%, transparent);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 
 /* Promotional bar in the reference: deep espresso, centred copy */

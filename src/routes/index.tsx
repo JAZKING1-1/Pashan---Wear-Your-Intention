@@ -3,6 +3,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard } from "@/components/ProductCard";
 import { DailyNote } from "@/components/DailyNote";
 import { collections, intentions } from "@/data/products";
+import { heroPhoto } from "@/data/product-photography";
 import { useI18n } from "@/lib/i18n";
 import { HeroRedesign } from "@/components/HeroRedesign";
 import { SacredStories } from "@/components/SacredStories";
@@ -10,7 +11,6 @@ import { LightPassage } from "@/components/LightPassage";
 import { BotanicalSeal } from "@/components/CraftOrnaments";
 import { CataloguePhoto } from "@/components/CataloguePhoto";
 import { PackagingShowcase } from "@/components/PackagingShowcase";
-import { Gem, Leaf, ArrowUpRight } from "lucide-react";
 import "@/styles-ritual.css";
 
 export const Route = createFileRoute("/")({
@@ -25,57 +25,37 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       // Hero photography is the LCP element — start fetching immediately.
-      { rel: "preload", as: "image", href: "/images/hero/hero-background.png" },
+      { rel: "preload", as: "image", href: heroPhoto().src },
+      { rel: "stylesheet", href: "./_index.css" },
     ],
   }),
   component: Index,
 });
 
+/**
+ * The homepage tells one story, in this order:
+ *   1. the house and its intention-led bracelets   (hero)
+ *   2. the collection to begin with                (four bracelets)
+ *   3. the ritual kit that accompanies a piece      (packaging)
+ *   4. the bracelet made to your own sequence       (making table)
+ *   5. begin with an intention                      (stone index)
+ *   6. the stories and the craft behind the house   (stories, then the story)
+ *   7. a small daily ritual                         (daily note)
+ *   8. one simple next step                         (weekly note)
+ *
+ * Surfaces alternate paper / warm neutral / espresso. Only the kit band carries
+ * a photograph behind the type; the hero keeps copy and product separate.
+ */
 function Index() {
   const { t } = useI18n();
   return (
-    <SiteLayout variant="hero">
+    <SiteLayout>
       <div className="ritual-home">
         <HeroRedesign />
-        <section id="pashan-collections" aria-label="Featured collections">
-          <PackagingShowcase />
-        </section>
-
-        <nav
-          className="atelier-pathways container-luxe"
-          aria-label="Begin your PASHAN journey"
-          lang="en"
-          dir="ltr"
-        >
-          <Link to="/collections">
-            <Gem aria-hidden="true" size={24} />
-            <span>
-              <strong>Discover your stone</strong>
-              <small>Explore the bracelet collection</small>
-            </span>
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </Link>
-          <Link to="/products/$slug" params={{ slug: "make-your-own" }}>
-            <BotanicalSeal />
-            <span>
-              <strong>Make it personal</strong>
-              <small>Compose a sequence of your own</small>
-            </span>
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </Link>
-          <Link to="/rituals">
-            <Leaf aria-hidden="true" size={24} />
-            <span>
-              <strong>A daily ritual</strong>
-              <small>Simple ways to wear your intention</small>
-            </span>
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </Link>
-        </nav>
 
         <section
           id="pashan-shop"
-          className="makeover-products section-space"
+          className="makeover-products section-space surface-paper"
           aria-labelledby="featured-bracelets-title"
         >
           <div className="container-luxe">
@@ -87,7 +67,9 @@ function Index() {
                   Natural light. Individual character. A stone for the everyday.
                 </p>
               </div>
-              <Link to="/collections">View all →</Link>
+              <Link to="/collections" className="text-link">
+                View all <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <div className="atelier-grid">
               {collections
@@ -104,7 +86,14 @@ function Index() {
           </div>
         </section>
 
-        <section id="pashan-create" className="makeover-builder container-luxe">
+        <section id="pashan-ritual-kit" aria-label="The ritual kit">
+          <PackagingShowcase />
+        </section>
+
+        <section
+          id="pashan-create"
+          className="makeover-builder section-space container-luxe"
+        >
           <div className="makeover-builder-copy">
             <p className="eyebrow">Your stones. Your direction.</p>
             <h2>{t("makeTitle")}</h2>
@@ -147,7 +136,10 @@ function Index() {
           </LightPassage>
         </section>
 
-        <section id="pashan-stones" className="makeover-finder section-space">
+        <section
+          id="pashan-stones"
+          className="makeover-finder section-space surface-warm"
+        >
           <div className="container-luxe">
             <p className="eyebrow">Find a stone you connect with</p>
             <h2>Begin with what you want to carry.</h2>
@@ -159,20 +151,24 @@ function Index() {
                   params={{ slug: item.slug }}
                 >
                   {item.label}
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               ))}
             </div>
             <Link to="/find-your-bracelet" className="text-link">
-              Use the stone finder →
+              Use the stone finder <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
-        <section id="pashan-ritual" aria-label="Ritual and stories">
+
+        <section id="pashan-stories" aria-label="Stories and craft">
           <SacredStories />
         </section>
-        <DailyNote />
-        <section className="makeover-story container-luxe section-space">
+
+        <section
+          className="makeover-story container-luxe section-space surface-paper"
+          aria-labelledby="house-story-title"
+        >
           <figure className="makeover-story-image">
             <img
               src="/images/originals/dhan-yog-3-960.webp"
@@ -190,7 +186,7 @@ function Index() {
           </figure>
           <div>
             <p className="eyebrow">Objects of intention</p>
-            <h2>Ancient symbols, modern desire.</h2>
+            <h2 id="house-story-title">Ancient symbols, modern desire.</h2>
             <p>
               We do not promise magic. We make meaningful objects: natural
               stones, honest symbolism, fine presentation, and a daily
@@ -201,11 +197,14 @@ function Index() {
               madness within.”
             </blockquote>
             <Link to="/about" className="text-link">
-              {t("story")} →
+              {t("story")} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
-        <section className="makeover-newsletter">
+
+        <DailyNote />
+
+        <section className="makeover-newsletter section-space surface-espresso">
           <div className="container-luxe">
             <p className="eyebrow">{t("weekly")}</p>
             <h2>One thoughtful email each week.</h2>

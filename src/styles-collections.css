@@ -2,12 +2,11 @@
 
    Clean solid warm ivory, with collections-background.png used exactly once:
    as the full-bleed hero band behind the heading. No other page background
-   image exists on this route. The product cards carry the campaign frames.
+   image exists on this route.
 
-   Everything is scoped to .collections-page, so no other route changes.
-   The campaign frames are used unaltered — no filter, no recolour, no overlay
-   on the bracelet, and a 4:3 media box matching the 1448x1086 originals, so
-   `cover` never crops a bead and nothing is stretched. */
+   Everything is scoped to .collections-page, so no other route changes. The
+   grid holds the shared catalogue card (styles-atelier.css) on the product
+   photographs, so the catalogue and the homepage read as one store. */
 
 .collections-page {
   position: relative;
@@ -75,27 +74,32 @@
   position: relative;
   z-index: 2;
   margin: 0;
-  color: #a3471c;
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--saffron, #a8501f);
 }
+/* Sentence case and the shared page-heading size: the masthead states the page
+   name, it does not have to out-shout the products. */
 .collections-masthead h1 {
   position: relative;
   z-index: 2;
-  margin: 18px 0 14px;
-  font: 500 clamp(38px, 4.6vw, 62px)/1.08 var(--font-heading);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #32170f;
+  margin: 16px 0 14px;
+  font-family: var(--font-heading);
+  font-size: var(--size-h1, clamp(2.125rem, 4vw, 3.375rem));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink, #21150f);
 }
 .collections-masthead .collections-hero-content > p:not(.eyebrow) {
   position: relative;
   z-index: 2;
   max-width: 44ch;
   margin: 0 auto;
-  color: #5b4739;
-  font-size: 16px;
+  color: var(--ink-2, #6f5c52);
+  font-size: var(--size-body, 1rem);
   line-height: 1.65;
 }
 .collections-masthead .atelier-catalogue-links {
@@ -105,23 +109,250 @@
   gap: 10px;
 }
 .collections-masthead .atelier-catalogue-links a {
-  min-height: 40px;
-  padding: 9px 18px;
-  border: 1px solid #cbb69c;
-  border-radius: 999px;
-  background: #fdf8eecc;
-  color: #4a2f22;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  min-height: 42px;
+  padding: 9px 20px;
+  border: 1px solid var(--line, #e0d3bd);
+  border-radius: var(--r-pill, 999px);
+  background: color-mix(in srgb, var(--paper, #f8f0e3) 86%, transparent);
+  color: var(--ink, #21150f);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   transition:
     background-color 260ms ease-out,
     border-color 260ms ease-out,
     color 260ms ease-out;
 }
 .collections-masthead .atelier-catalogue-links a:hover {
-  background: #fdf8ee;
-  border-color: #b99c78;
-  color: #32170f;
+  background: var(--paper, #f8f0e3);
+  border-color: var(--espresso, #21150f);
+  color: var(--ink, #21150f);
+}
+
+/* ---- Collection detail ----------------------------------------------
+   The same document as the catalogue: photograph, the stone's own words, the
+   way to buy. Nothing here sets a type size of its own. */
+
+.collection-detail {
+  padding-block: 1rem var(--section-y, clamp(4.25rem, 6.5vw, 6.75rem));
+}
+.collection-detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  color: var(--ink-3, #8a7461);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.collection-detail-nav a {
+  color: var(--ink-2, #6f5c52);
+  transition: color 200ms ease-out;
+}
+.collection-detail-nav a:hover {
+  color: var(--saffron, #a8501f);
+}
+.collection-detail-nav strong {
+  color: var(--ink, #21150f);
+}
+
+.collection-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-block: 1.5rem 0;
+}
+.collection-detail-photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-photo, 2px);
+  background: var(--paper-3, #e2d4bd);
+}
+.collection-detail-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.collection-detail-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.collection-detail-title {
+  margin: 1rem 0 0;
+  font-family: var(--font-heading);
+  font-size: var(--size-h1, clamp(2.125rem, 4vw, 3.375rem));
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink, #21150f);
+}
+.collection-detail-title em {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--saffron, #a8501f);
+}
+.collection-detail-intention {
+  margin: 1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-2, #6f5c52);
+}
+.collection-detail-story {
+  margin: 1.25rem 0 0;
+  max-width: var(--measure, 34rem);
+  color: var(--ink-2, #6f5c52);
+  line-height: 1.7;
+}
+
+.collection-detail-qualities {
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line, #e0d3bd);
+}
+.collection-detail-qualities ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink, #21150f);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+.collection-detail-qualities li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.collection-detail-qualities li + li::before {
+  content: "·";
+  color: var(--brass, #b59662);
+}
+
+.collection-detail-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+}
+.collection-detail-kit {
+  color: var(--ink-3, #8a7461);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.collection-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.collection-detail-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: var(--section-y, clamp(4.25rem, 6.5vw, 6.75rem));
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border-radius: var(--r-card, 3px);
+}
+.collection-detail-notes h2 {
+  margin-top: 0.75rem;
+}
+.collection-detail-notes p:not(.eyebrow) {
+  margin-top: 1rem;
+  max-width: var(--measure, 34rem);
+  color: var(--ink-2, #6f5c52);
+  line-height: 1.7;
+}
+
+.collection-related {
+  padding-block: var(--section-y, clamp(4.25rem, 6.5vw, 6.75rem));
+}
+.collection-related h2 {
+  margin-top: 0.75rem;
+}
+.collection-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.25rem;
+  margin-top: 2.5rem;
+}
+.collection-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: var(--ink, #21150f);
+}
+.collection-related-photo {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-photo, 2px);
+  background: var(--paper-3, #e2d4bd);
+}
+.collection-related-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.collection-related-card:hover img {
+  transform: scale(1.02);
+}
+.collection-related-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: auto;
+}
+.collection-related-name {
+  color: var(--ink-3, #8a7461);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.collection-related-stone {
+  font-family: var(--font-heading);
+  font-size: var(--size-h3, clamp(1.0625rem, 1.3vw, 1.1875rem));
+}
+.collection-related-price {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 900px) {
+  .collection-detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collection-detail-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collection-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .collection-related-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---- Section container ---------------------------------------------- */
@@ -145,13 +376,16 @@
 /* ---- Information bar ------------------------------------------------ */
 
 .collections-page .atelier-catalogue-meta {
-  padding-block: 18px;
+  padding-block: 16px;
   margin-bottom: 40px;
-  border-top: 1px solid #e2d5c1;
-  border-bottom: 1px solid #e2d5c1;
-  font-size: 13px;
-  letter-spacing: 0.03em;
-  color: #6f5c52;
+  border-top: 1px solid var(--line, #e0d3bd);
+  border-bottom: 1px solid var(--line, #e0d3bd);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8a7461);
 }
 
 /* ---- Grid: 4 / 2 / 1 ------------------------------------------------ */
@@ -165,131 +399,38 @@
 
 /* ---- Card ----------------------------------------------------------- */
 
-/* The hover lift uses the standalone `translate` property so it composes
-   with Framer Motion's scroll-reveal `transform` instead of overwriting it,
-   and so it never changes layout: no reflow, no neighbours moving. */
-.collections-page .atelier-card.is-campaign {
-  background: var(--card, #fcf8f0);
-  border: 1px solid #e6d9c4;
-  border-radius: 8px;
-  padding: 10px 10px 22px;
-  box-shadow: 0 1px 2px #4a2a1810;
-  transition:
-    translate 380ms cubic-bezier(0.22, 0.61, 0.36, 1),
-    box-shadow 380ms cubic-bezier(0.22, 0.61, 0.36, 1),
-    border-color 380ms cubic-bezier(0.22, 0.61, 0.36, 1);
+/* The catalogue uses the shared card from styles-atelier.css without a
+   second set of proportions, so a bracelet is framed identically here and on
+   the homepage. Only the hover response is added: the lift uses the
+   standalone `translate` property so it composes with Framer Motion's
+   scroll-reveal `transform` instead of overwriting it, and never reflows. */
+.collections-page .atelier-card {
+  transition: translate 380ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.collections-page .atelier-card.is-campaign:hover {
+.collections-page .atelier-card:hover {
   translate: 0 -4px;
-  border-color: #cdb89a;
-  box-shadow:
-    0 2px 4px #4a2a1812,
-    0 16px 32px -20px #4a2a1859;
 }
 
 /* ---- Media ---------------------------------------------------------- */
 
+/* Square, matching the studio photographs and every other card. */
 .collections-page .atelier-card-image {
-  aspect-ratio: 4 / 3;
-  border-radius: 5px;
-  background: #ece0cd;
-  overflow: hidden;
-}
-.collections-page .atelier-card-campaign-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  /* Native ratio equals the box ratio: cover crops nothing, contain would
-     letterbox. */
-  object-fit: cover;
-  object-position: 50% 50%;
-  transform: scale(1);
-  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.collections-page .atelier-card.is-campaign:hover
-  .atelier-card-campaign-image {
-  transform: scale(1.025);
-}
-/* Broken-file fallback keeps the same proportions. */
-.collections-page .atelier-card-image > .catalogue-photo {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
 }
 
 /* ---- Product information -------------------------------------------- */
 
 .collections-page .atelier-card-body {
-  padding: 18px 6px 0;
-  gap: 7px;
-}
-.collections-page .atelier-card-category {
-  color: #8a7461;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.collections-page .atelier-card h3 {
-  font-size: 19px;
-  line-height: 1.25;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  transition: color 380ms ease-out;
-}
-.collections-page .atelier-card.is-campaign:hover h3 {
-  color: #4a2f22;
-}
-.collections-page .atelier-card h3 a {
-  text-decoration: none;
-}
-.collections-page .atelier-card p {
-  font-size: 14px;
-  line-height: 1.55;
-  min-height: 3.1em;
-  color: #7a6659;
-}
-.collections-page .atelier-card .atelier-photo-caption {
-  font-size: 13px;
-  min-height: 0;
-  color: #8a7461;
-}
-.collections-page .atelier-card-price {
-  font-size: 16px;
-  color: #32170f;
-}
-.collections-page .atelier-card-price del {
-  font-size: 13px;
-  color: #9a887a;
+  gap: 8px;
 }
 
 /* ---- Actions -------------------------------------------------------- */
 
-.collections-page .atelier-card-actions {
-  gap: 8px;
-  padding-top: 10px;
-}
-.collections-page .atelier-card .atelier-card-action {
-  min-height: 40px;
-  padding: 9px 10px;
-  border-radius: 3px;
-  font-size: 13px;
-  transition:
-    background-color 260ms ease-out,
-    border-color 260ms ease-out,
-    color 260ms ease-out;
-}
-.collections-page .atelier-card .atelier-card-primary {
-  background: #32170f;
-  color: #fff9f0;
-  border-color: #32170f;
-}
-.collections-page .atelier-card .atelier-card-primary:hover {
-  background: #4a2f22;
-  border-color: #4a2f22;
-}
 .collections-page .atelier-card-arrow {
   display: inline-block;
   transition: translate 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.collections-page .atelier-card.is-campaign:hover .atelier-card-arrow {
+.collections-page .atelier-card:hover .atelier-card-arrow {
   translate: 3px 0;
 }
 
@@ -324,33 +465,26 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
-  .collections-page .atelier-card.is-campaign {
-    padding: 10px 10px 20px;
-  }
   .collections-page .atelier-card p {
     min-height: 0;
   }
 }
-@media (max-width: 350px) {
+@media (hover: none) {
   /* Coarse pointers cannot hover: keep the lift off. */
-  .collections-page .atelier-card.is-campaign:hover {
+  .collections-page .atelier-card:hover {
     translate: none;
   }
 }
 
 /* ---- Reduced motion ------------------------------------------------- */
 
-/* Opacity only: no card rise, no camera push, no arrow nudge. */
+/* Opacity only: no card rise and no arrow nudge. */
 @media (prefers-reduced-motion: reduce) {
-  .collections-page .atelier-card.is-campaign,
-  .collections-page .atelier-card.is-campaign:hover,
-  .collections-page .atelier-card-campaign-image,
-  .collections-page .atelier-card.is-campaign:hover
-    .atelier-card-campaign-image,
+  .collections-page .atelier-card,
+  .collections-page .atelier-card:hover,
   .collections-page .atelier-card-arrow,
-  .collections-page .atelier-card.is-campaign:hover .atelier-card-arrow {
+  .collections-page .atelier-card:hover .atelier-card-arrow {
     translate: none;
-    /* No camera push: the frame stays exactly as photographed. */
     transform: none;
     transition: none;
   }

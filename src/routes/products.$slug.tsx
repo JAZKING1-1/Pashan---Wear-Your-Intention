@@ -1,7 +1,17 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
+  Rotate3d,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { BraceletComposer } from "@/components/BraceletComposer";
+import { useProductViewer } from "@/components/BraceletProductViewer";
+import { productPreviewConfigs } from "@/data/bracelet-assets";
+import { useAtelierCopy } from "@/data/atelier-copy";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PeacockGlyph } from "@/components/BrandMark";
 import { ProductCard } from "@/components/ProductCard";
@@ -61,6 +71,8 @@ export const Route = createFileRoute("/products/$slug")({
 function ProductPage() {
   const product = Route.useLoaderData();
   const { add } = useCart();
+  const openViewer = useProductViewer();
+  const { a } = useAtelierCopy();
   const [selectedImage, setSelectedImage] = useState(0);
   const [qty, setQty] = useState(1);
   const [openPanel, setOpenPanel] = useState<
@@ -157,24 +169,37 @@ function ProductPage() {
                 Photo {String(galleryIndex + 1).padStart(2, "0")} /{" "}
                 {String(product.images.length).padStart(2, "0")}
               </span>
-              {product.images.length > 1 && (
-                <div className="product-gallery-arrows">
+              <div className="product-gallery-actions">
+                {/* The 3D preview belongs beside the gallery it opens from. */}
+                {productPreviewConfigs[product.slug] && (
                   <button
                     type="button"
-                    onClick={() => moveImage(-1)}
-                    aria-label={`Previous ${product.stone} image`}
+                    className="product-gallery-3d"
+                    onClick={(event) => openViewer(product, event.currentTarget)}
                   >
-                    <ChevronLeft aria-hidden size={22} />
+                    <Rotate3d aria-hidden size={18} />
+                    {a("view3d")}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => moveImage(1)}
-                    aria-label={`Next ${product.stone} image`}
-                  >
-                    <ChevronRight aria-hidden size={22} />
-                  </button>
-                </div>
-              )}
+                )}
+                {product.images.length > 1 && (
+                  <div className="product-gallery-arrows">
+                    <button
+                      type="button"
+                      onClick={() => moveImage(-1)}
+                      aria-label={`Previous ${product.stone} image`}
+                    >
+                      <ChevronLeft aria-hidden size={22} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveImage(1)}
+                      aria-label={`Next ${product.stone} image`}
+                    >
+                      <ChevronRight aria-hidden size={22} />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
             <div
               className="product-thumbnails"

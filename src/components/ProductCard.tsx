@@ -3,20 +3,25 @@ import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { CataloguePhoto } from "./CataloguePhoto";
 import type { Collection } from "@/data/products";
-import {
-  cardDescriptions,
-  productPreviewConfigs,
-} from "@/data/bracelet-assets";
+import { cardDescriptions } from "@/data/bracelet-assets";
 import { campaignPhoto } from "@/data/product-photography";
 import { locales } from "@/lib/i18n";
 import { useAtelierCopy } from "@/data/atelier-copy";
-import { useProductViewer } from "./BraceletProductViewer";
 import "@/styles-atelier.css";
 
 // Matches styles-collections.css: a refined ease-out with no overshoot.
 const CAMPAIGN_EASE = [0.22, 0.61, 0.36, 1] as const;
 const CAMPAIGN_STAGGER = 0.07;
 
+/**
+ * One card, one action.
+ *
+ * The card used to carry two equally weighted buttons — "Explore bracelet" and
+ * "View photos"/"View 3D" — which made equivalent products read differently and
+ * put a modal on the browsing surface. The richer viewer now lives on the
+ * product page, beside the gallery it belongs to; the card keeps the single
+ * step a customer needs here.
+ */
 export function ProductCard({
   product,
   index = 0,
@@ -28,7 +33,6 @@ export function ProductCard({
   campaign?: boolean;
 }) {
   const { a, locale } = useAtelierCopy();
-  const openViewer = useProductViewer();
   const reduced = useReducedMotion();
   const shot = campaign ? campaignPhoto(product.slug) : undefined;
   // A missing or broken campaign file falls back to the untouched original.
@@ -67,6 +71,7 @@ export function ProductCard({
         params={{ slug: product.slug }}
         className="atelier-card-image"
         aria-label={title}
+        tabIndex={-1}
       >
         {useShot && shot ? (
           <img
@@ -120,15 +125,9 @@ export function ProductCard({
           >
             {a(product.isCustom ? "create" : "explore")}
             <span className="atelier-card-arrow" aria-hidden>
-              {" →"}
+              →
             </span>
           </Link>
-          <button
-            className="atelier-card-action"
-            onClick={(e) => openViewer(product, e.currentTarget)}
-          >
-            {a(productPreviewConfigs[product.slug] ? "view3d" : "photos")}
-          </button>
         </div>
       </div>
     </motion.article>

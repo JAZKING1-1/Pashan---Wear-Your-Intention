@@ -260,10 +260,14 @@
   }
 }
 
-/* One heading role across pages, cards and portalled dialogs. Keep the prose
- * serif token separate: prices and quotations must not become display type. */
+/* Two heading roles, not one.
+ *
+ * Cinzel is the house display face — the wordmark, the hero, page titles,
+ * product names, eyebrows and labels. It has no lowercase, so anything set in
+ * it reads as capitals: used on every section heading it made the whole store
+ * shout at once. Section headings (h2) are therefore set in the prose serif
+ * the house already uses for prices and quotations, and Cinzel is reserved. */
 h1,
-h2,
 h3,
 h4,
 h5,
@@ -277,22 +281,31 @@ h6,
   overflow-wrap: anywhere;
 }
 
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.14;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 :is(h1, h2, h3, h4, h5, h6, [role="heading"]) :is(em, i) {
   font-style: normal;
 }
 
+/* Eyebrows: one size, one tracking, saffron by default; brass on espresso. */
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--saffron);
 }
 
 @utility hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+  background: var(--line);
 }
 
 @utility btn-gold {
@@ -2548,16 +2561,22 @@ button {
   margin-top: 3rem;
 }
 .empty-page {
-  min-height: 60vh;
+  min-height: 56vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.25rem;
+  padding-block: var(--section-y);
   text-align: center;
 }
 .empty-page h1 {
-  margin: 1rem 0 2rem;
-  font-size: 4rem;
+  margin: 0;
+  font-size: var(--size-h1);
+}
+.empty-page p {
+  max-width: var(--measure);
+  color: var(--ink-2);
 }
 
 /* Footer */
@@ -3735,54 +3754,52 @@ body,
   gap: 0.45rem 0.65rem;
 }
 
+/* Prices are part of the type system: serif figures, house ink, and one
+   brass chip for the saving. The green chip and terracotta figure are gone. */
 .launch-price strong {
-  color: #9a4f2b;
+  color: var(--ink);
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 500;
 }
 
 .launch-price del {
-  color: #807168;
-  font-size: 0.82rem;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
   text-decoration-thickness: 1px;
 }
 
 .launch-price span {
-  padding: 0.28rem 0.42rem;
-  border: 1px solid #818263;
-  color: #4f533c;
-  background: #eef0dc;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--brass);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.56rem;
-  font-weight: 800;
+  font-size: 0.625rem;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .launch-price.is-compact {
-  justify-content: flex-end;
-  gap: 0.22rem 0.4rem;
+  gap: 0.25rem 0.5rem;
 }
 
 .launch-price.is-compact strong {
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .launch-price.is-compact del {
-  font-size: 0.64rem;
+  font-size: 0.75rem;
 }
 
 .launch-price.is-compact span {
-  flex-basis: 100%;
-  width: fit-content;
-  margin-left: auto;
   padding: 0;
   border: 0;
-  background: transparent;
-  color: #7d4a2d;
-  font-size: 0.52rem;
-  text-align: right;
+  color: var(--ink-3);
+  font-size: 0.625rem;
 }
 
 .product-card-price .launch-price {
@@ -6075,9 +6092,16 @@ body,
   background: var(--pop-teal);
 }
 
-.intention-section,
+/* The related grid is part of the product page, so it stays on the page's own
+   paper and lets its darker tone come from the cards, not the band. */
+.intention-section {
+  background: var(--paper-2);
+}
 .related-products {
-  background: var(--brand-stone);
+  background: var(--paper);
+}
+.related-products .eyebrow {
+  color: var(--saffron);
 }
 
 .circle-section,
@@ -10417,6 +10441,404 @@ h3,
 
   .weekly-wisdom-form button {
     width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * PASHAN house art direction.
+ *
+ * The only layer after this one is the final mounted cascade below, so this is
+ * where the whole site is brought back onto one set of decisions. It follows
+ * the convention already in this file ("Final brand layer", "Final mobile
+ * containment pass"): one place that states the house rules, rather than more
+ * per-page patches.
+ *
+ * The palette is the one already in the brief — warm ivory paper, espresso
+ * brown, muted brass, restrained saffron. Nothing new is introduced; the
+ * near-black, the deep green and the template orange are retired, and the
+ * remaining surfaces are named so every route can refer to the same four.
+ * ------------------------------------------------------------------------- */
+:root {
+  /* Surfaces, light to dark. Ivory paper, one warm neutral band, espresso.
+     The values are the ones this store already uses — they are named here so
+     every route can point at the same four instead of a literal hex. */
+  --paper: #f8f0e3;
+  --paper-2: #e9dcc8;
+  --paper-3: #e2d4bd;
+  --espresso: #21150f;
+  --espresso-2: #351b13;
+  --espresso-3: #4a2f22;
+
+  /* Ink, by role. */
+  --ink: #21150f;
+  --ink-2: #6f5c52;
+  --ink-3: #8a7461;
+  --ink-on-dark: #f8f0e3;
+  --ink-on-dark-2: #c3b29e;
+
+  /* The two accents: muted brass for metal and rules, saffron for words.
+     Saffron is a shade deeper than the old accent so small capitals stay
+     legible on ivory. */
+  --brass: #b59662;
+  --brass-soft: #d7b77d;
+  --saffron: #a8501f;
+  --saffron-soft: #c9773f;
+
+  /* Rules. --line on paper, --line-dark on espresso. */
+  --line: #e0d3bd;
+  --line-dark: #4a3527;
+
+  /* Corners. Photographs stay square; only controls are rounded. */
+  --r-photo: 2px;
+  --r-card: 3px;
+  --r-panel: 6px;
+  --r-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(44, 26, 17, 0.05);
+
+  /* Type: one step for eyebrows, then the four sizes the site actually uses. */
+  --size-eyebrow: 0.6875rem;
+  --size-meta: 0.8125rem;
+  --size-body: 1rem;
+  --size-h3: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --size-h2: clamp(1.875rem, 3.1vw, 2.875rem);
+  --size-h1: clamp(2.125rem, 4vw, 3.375rem);
+
+  /* One vertical rhythm and one measure for the whole store. */
+  --section-y: clamp(4.25rem, 6.5vw, 6.75rem);
+  --shell-max: 80rem;
+  --measure: 34rem;
+}
+
+/* ---- Page surfaces --------------------------------------------------- */
+
+body,
+.site-shell {
+  /* One ivory paper. The layering of radial washes is gone: bands are now
+     told apart by a named surface, not by a background effect. */
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--size-body);
+  line-height: 1.7;
+}
+
+/* The fixed brass lattice printed over every route read as texture for its own
+   sake. Surfaces carry the atmosphere now. */
+.site-shell::before {
+  content: none;
+}
+
+.section-space {
+  padding-block: var(--section-y);
+}
+
+.container-luxe {
+  max-width: var(--shell-max);
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-luxe {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .container-luxe {
+    padding-inline: 4rem;
+  }
+}
+
+/* The three bands available to a section. Nothing else sets a page surface. */
+.surface-paper {
+  background: var(--paper);
+}
+.surface-warm {
+  background: var(--paper-2);
+}
+.surface-espresso {
+  background: var(--espresso);
+  color: var(--ink-on-dark);
+}
+
+/* ---- Headings -------------------------------------------------------- */
+
+/* Display type is Cinzel; it is reserved for headings, eyebrows and prices,
+   and it is never set larger than the hero. The four sizes live here as the
+   page default, so a route that needs something else still says so once. */
+@layer base {
+  h1 {
+    font-family: var(--font-heading);
+    font-size: var(--size-h1);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: 0;
+  }
+  /* Section headings are prose serif, not inscriptional capitals. Cinzel has
+     no lowercase — every heading set in it reads as shouting — so it is kept
+     for the wordmark, the eyebrows, the hero and product names, and the
+     section headings move to the serif the house already uses for prices and
+     quotations. */
+  h2 {
+    font-family: var(--font-serif);
+    font-size: var(--size-h2);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: 0.005em;
+  }
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--size-h3);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Headings were shouted in capitals on most routes. Sentence case reads as
+   editorial rather than promotional and matches the copy as written. */
+.section-heading h2,
+.split-heading h2,
+.makeover-heading h2,
+.makeover-builder h2,
+.makeover-finder h2,
+.makeover-story h2,
+.makeover-newsletter h2,
+.atelier-catalogue-header h1,
+.collections-masthead h1,
+.atelier-card h3,
+.product-card h3 {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hairline {
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---- One button system ----------------------------------------------- */
+
+/* Primary: espresso, no gradient, no lift. Secondary: hairline. Quiet: a
+   sentence with an arrow. Every route uses these three and nothing else. */
+.btn-gold,
+.btn-dark,
+.hero-btn-solid,
+.atelier-primary,
+.ritual-button-saffron,
+.rashi-card-button,
+.wisdom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.75rem;
+  border: 1px solid var(--espresso);
+  border-radius: var(--r-pill);
+  background: var(--espresso);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transition:
+    background-color 240ms ease-out,
+    border-color 240ms ease-out,
+    color 240ms ease-out;
+}
+.btn-gold:hover,
+.btn-dark:hover,
+.hero-btn-solid:hover,
+.atelier-primary:hover,
+.ritual-button-saffron:hover,
+.rashi-card-button:hover,
+.wisdom-button:hover {
+  transform: none;
+  background: var(--espresso-2);
+  border-color: var(--espresso-2);
+  color: var(--paper);
+  box-shadow: none;
+  filter: none;
+}
+
+.btn-ghost,
+.btn-paper,
+.btn-outline,
+.hero-btn-outline,
+.ritual-button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transition:
+    background-color 240ms ease-out,
+    border-color 240ms ease-out,
+    color 240ms ease-out;
+}
+.btn-ghost:hover,
+.btn-paper:hover,
+.btn-outline:hover,
+.hero-btn-outline:hover,
+.ritual-button-ghost:hover {
+  transform: none;
+  border-color: var(--espresso);
+  background: transparent;
+  color: var(--espresso);
+  box-shadow: none;
+}
+
+/* On espresso bands the two roles swap ink, not weight. */
+.surface-espresso .btn-ghost,
+.surface-espresso .btn-paper,
+.surface-espresso .btn-outline,
+.surface-espresso .hero-btn-outline,
+.makeover-newsletter .btn-paper,
+.site-footer .btn-ghost {
+  border-color: var(--line-dark);
+  color: var(--ink-on-dark);
+}
+.surface-espresso .btn-ghost:hover,
+.surface-espresso .btn-paper:hover,
+.surface-espresso .btn-outline:hover,
+.surface-espresso .hero-btn-outline:hover,
+.makeover-newsletter .btn-paper:hover {
+  border-color: var(--brass);
+  color: var(--paper);
+}
+
+/* Quieter than a button: a sentence with a rule that draws in. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--saffron) 35%, transparent);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--size-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    border-color 240ms ease-out,
+    color 240ms ease-out;
+}
+.text-link span {
+  color: var(--saffron);
+  transition: transform 240ms ease-out;
+}
+.text-link:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+.text-link:hover span {
+  transform: translateX(0.25rem);
+}
+.surface-espresso .text-link,
+.makeover-newsletter .text-link {
+  color: var(--ink-on-dark);
+}
+
+/* ---- Homepage story band --------------------------------------------- */
+
+/* The photograph carries the section; the words stay on one measure. */
+.makeover-story .eyebrow {
+  color: var(--saffron);
+}
+.makeover-story p {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--size-body);
+  line-height: 1.75;
+}
+.makeover-story blockquote {
+  margin: 2rem 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--brass);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3125rem, 1.9vw, 1.625rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.makeover-story-image figcaption {
+  padding-top: 1rem;
+  color: var(--ink-3);
+  font-size: var(--size-meta);
+  line-height: 1.6;
+}
+
+/* ---- Chrome ---------------------------------------------------------- */
+
+/* The footer is the brand's dark surface: espresso, not black. */
+.site-footer {
+  background: var(--espresso);
+  border-top: 0;
+  color: var(--ink-on-dark);
+}
+.site-footer .footer-house > p {
+  color: var(--ink-on-dark-2);
+}
+.site-footer .footer-mantra {
+  color: var(--brass-soft);
+  letter-spacing: 0.18em;
+}
+.site-footer .footer-column > h2 {
+  color: var(--brass-soft);
+}
+.site-footer .footer-column a,
+.site-footer .footer-whatsapp {
+  color: var(--ink-on-dark);
+}
+.site-footer .footer-column a:hover,
+.site-footer .footer-whatsapp:hover {
+  color: var(--brass-soft);
+}
+.site-footer .footer-bottom {
+  border-top: 1px solid var(--line-dark);
+  color: var(--ink-on-dark-2);
+}
+.site-footer .footer-aura {
+  color: rgba(216, 196, 154, 0.06);
+}
+
+.announcement-bar {
+  background: var(--espresso);
+  color: var(--ink-on-dark);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.announcement-bar button {
+  color: inherit;
+}
+
+/* ---- Reduced motion -------------------------------------------------- */
+
+/* The button system above removes hover movement on its own; this keeps the
+   remaining global transitions from animating for people who asked. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold,
+  .btn-ghost,
+  .btn-paper,
+  .btn-dark,
+  .btn-outline,
+  .text-link,
+  .hero-btn {
+    transition: none;
   }
 }
 
