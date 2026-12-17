@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { house } from "@/lib/discovery";
+import { site } from "@/data/sankalp";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "../lib/cart";
@@ -91,45 +93,65 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           : "en") as Locale,
       };
     },
-    head: () => ({
-      meta: [
-        { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "PASHAN — Luxury Natural Gemstone Bracelets" },
-        {
-          name: "description",
-          content:
-            "PASHAN is a luxury gemstone house creating handcrafted natural stone bracelets — wearable symbols of confidence, prosperity, focus and resilience.",
-        },
-        { name: "author", content: "PASHAN" },
-        { name: "theme-color", content: "#32170F" },
-        { property: "og:title", content: "PASHAN — Wear Your Intention" },
-        {
-          property: "og:description",
-          content:
-            "Handcrafted natural gemstone bracelets. A luxury house of intention.",
-        },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
-        { name: "twitter:site", content: "@pashan" },
-      ],
-      links: [
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap",
-        },
-        {
-          rel: "stylesheet",
-          href: appCss,
-        },
-      ],
-    }),
+    head: ({ matches }) => {
+      const path = matches[matches.length - 1]?.pathname || "/";
+      const privatePath =
+        /^\/(cart|checkout|track-order|search|rakhi)(\/|$)/.test(path);
+      const managed =
+        /^\/(products\/|collections|angel-number|journal|rituals|contact|$)/.test(
+          path,
+        );
+      return {
+        scripts: house,
+        meta: [
+          { charSet: "utf-8" },
+          { name: "viewport", content: "width=device-width, initial-scale=1" },
+          { title: "PASHAN — Luxury Natural Gemstone Bracelets" },
+          {
+            name: "description",
+            content:
+              "PASHAN is a luxury gemstone house creating handcrafted natural stone bracelets — wearable symbols of confidence, prosperity, focus and resilience.",
+          },
+          { name: "author", content: "Pashan" },
+          {
+            name: "robots",
+            content: privatePath
+              ? "noindex,follow"
+              : "index,follow,max-image-preview:large",
+          },
+          { name: "theme-color", content: "#32170F" },
+          { property: "og:title", content: "PASHAN — Wear Your Intention" },
+          {
+            property: "og:description",
+            content:
+              "Handcrafted natural gemstone bracelets. A luxury house of intention.",
+          },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { property: "og:site_name", content: "Pashan" },
+        ],
+        links: [
+          ...(!privatePath && !managed
+            ? [{ rel: "canonical", href: site + path }]
+            : []),
+          { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+          { rel: "preconnect", href: "https://fonts.googleapis.com" },
+          {
+            rel: "preconnect",
+            href: "https://fonts.gstatic.com",
+            crossOrigin: "anonymous",
+          },
+          {
+            rel: "stylesheet",
+            href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap",
+          },
+          {
+            rel: "stylesheet",
+            href: appCss,
+          },
+        ],
+      };
+    },
     shellComponent: RootShell,
     component: RootComponent,
     notFoundComponent: NotFoundComponent,

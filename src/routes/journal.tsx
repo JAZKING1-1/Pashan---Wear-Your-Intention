@@ -1,106 +1,61 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { journal } from "@/data/products";
-import atmosphere from "@/assets/atmosphere.jpg";
-import craft from "@/assets/craft.jpg";
-import hero from "@/assets/hero.jpg";
-
+import { pieces, stories } from "@/data/sankalp";
+import { pageHead } from "@/lib/discovery";
 export const Route = createFileRoute("/journal")({
-  head: () => ({
-    meta: [
-      { title: "The Journal — PASHAN" },
-      {
-        name: "description",
-        content:
-          "Luxury editorial writing on confidence, leadership, focus, and the wisdom of natural stone.",
-      },
-      { property: "og:title", content: "The Journal — PASHAN" },
-      {
-        property: "og:description",
-        content: "Stories and practical guidance from the PASHAN team.",
-      },
-    ],
-  }),
-  component: JournalPage,
+  head: () =>
+    pageHead(
+      "/journal",
+      "Which Gemstone Bracelet Should I Gift? Seven Ideas | Pashan",
+      "Choose a bracelet for a first job, a new routine or a quiet moment. Compare the stones, colours and daily intentions, with a gift note for each.",
+    ),
+  component: Journal,
 });
-
-const covers = [hero, craft, atmosphere];
-
-function JournalPage() {
+function Journal() {
   return (
     <SiteLayout>
-      <section className="container-luxe pt-16 pb-12">
-        <div className="max-w-3xl">
-          <div className="eyebrow">The Journal</div>
-          <h1 className="mt-5 font-serif text-[clamp(2.5rem,6vw,5rem)] leading-[1.02]">
-            Considered writing.
-            <br />
-            <span className="italic text-[color:var(--gold)]">
-              Quiet thinking.
-            </span>
+      <div className="ps-store">
+        <article className="ps-article">
+          <span className="ps-cap">Pashan journal / Gift guide</span>
+          <h1>
+            Which bracelet would <em>they wear?</em>
           </h1>
-        </div>
-      </section>
-
-      <section className="container-luxe pb-12">
-        <a
-          href="#"
-          className="group grid gap-10 lg:grid-cols-2 lg:gap-16 border-t border-[color:var(--border)] pt-12"
-        >
-          <div className="relative aspect-[5/4] overflow-hidden bg-[color:var(--surface)]">
-            <img
-              src={covers[0]}
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105"
-            />
-          </div>
-          <div className="lg:py-8">
-            <div className="text-[0.65rem] uppercase tracking-[0.28em] text-[color:var(--gold)]">
-              {journal[0].category} · Featured
-            </div>
-            <h2 className="mt-4 font-serif text-[clamp(2rem,4vw,3.25rem)] leading-tight group-hover:text-[color:var(--gold)] transition-colors">
-              {journal[0].title}
-            </h2>
-            <p className="mt-6 text-[color:var(--muted-foreground)] leading-relaxed max-w-xl">
-              {journal[0].excerpt}
-            </p>
-            <div className="mt-8 text-[0.7rem] uppercase tracking-[0.24em] text-[color:var(--muted-foreground)]">
-              Read the entry →
-            </div>
-          </div>
-        </a>
-      </section>
-
-      <section className="container-luxe pb-32">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {journal.slice(1).map((j, i) => (
-            <a
-              href="#"
-              key={j.slug}
-              className="group block border-t border-[color:var(--border)] pt-8"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[color:var(--surface)] mb-6">
-                <img
-                  src={covers[i % covers.length]}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105 opacity-90"
-                />
-              </div>
-              <div className="text-[0.65rem] uppercase tracking-[0.28em] text-[color:var(--gold)]">
-                {j.category}
-              </div>
-              <h3 className="mt-3 font-serif text-2xl group-hover:text-[color:var(--gold)] transition-colors">
-                {j.title}
-              </h3>
-              <p className="mt-3 text-sm text-[color:var(--muted-foreground)] leading-relaxed">
-                {j.excerpt}
-              </p>
-            </a>
-          ))}
-        </div>
-      </section>
+          <p>
+            Think about the moment they’ve been telling you about. A first
+            salary, an exam, a new city. Choose a colour they already wear, then
+            write a few words that belong to that moment.
+          </p>
+          {pieces.map((p) => {
+            const s = stories[p.slug];
+            return (
+              <section key={p.slug}>
+                <h2>
+                  {p.stone} · {s.occasion}
+                </h2>
+                <p>
+                  {s.look} {s.practice}
+                </p>
+                <p>
+                  <em>“{s.note}”</em>
+                </p>
+                <Link
+                  className="ps-line"
+                  to="/products/$slug"
+                  params={{ slug: p.slug }}
+                >
+                  See the {p.stone} bracelet →
+                </Link>
+              </section>
+            );
+          })}
+          <h2>What’s the ritual for?</h2>
+          <p>
+            Each kit includes Ganga Jal from Har Ki Pauri, dhoop cones and a
+            ritual card. The wearer chooses their own intention.{" "}
+            <Link to="/rituals">See how the ritual works.</Link>
+          </p>
+        </article>
+      </div>
     </SiteLayout>
   );
 }

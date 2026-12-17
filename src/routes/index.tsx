@@ -1,210 +1,121 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
-import { ProductCard } from "@/components/ProductCard";
-import { DailyNote } from "@/components/DailyNote";
-import { collections, intentions } from "@/data/products";
-import { useI18n } from "@/lib/i18n";
-import { RitualHero } from "@/components/RitualHero";
-import { SacredStories } from "@/components/SacredStories";
-import { LightPassage } from "@/components/LightPassage";
-import { BotanicalSeal } from "@/components/CraftOrnaments";
-import { CataloguePhoto } from "@/components/CataloguePhoto";
-import { PackagingShowcase } from "@/components/PackagingShowcase";
-import { Gem, Leaf, ArrowUpRight } from "lucide-react";
-import "@/styles-ritual.css";
-
+import { StoneEdit, RitualBox, NumberTeaser } from "@/components/StoneEdit";
+import { stories, pieces, wristImage } from "@/data/sankalp";
+import { pageHead } from "@/lib/discovery";
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "PASHAN — Wear Your Intention" },
-      {
-        name: "description",
-        content:
-          "Natural stone bracelets and objects of intention. A complimentary ritual kit with every PASHAN product.",
-      },
-    ],
-  }),
-  component: Index,
+  head: () =>
+    pageHead(
+      "/",
+      "Pashan | Gemstone Bracelets & Ritual Kits from Haridwar",
+      "Shop handcrafted gemstone bracelets by intention. Every Pashan bracelet comes with a complimentary ritual kit, 100 ml Ganga Jal from Har Ki Pauri and dhoop cones.",
+    ),
+  component: Home,
 });
-
-function Index() {
-  const { t } = useI18n();
+const featured = [pieces[0], pieces[1], pieces[2], pieces[3]];
+function Home() {
+  const [slide, choose] = useState(0);
+  const p = featured[slide];
   return (
     <SiteLayout>
-      <div className="ritual-home">
-        <RitualHero />
-        <PackagingShowcase />
-
-        <nav
-          className="atelier-pathways container-luxe"
-          aria-label="Begin your PASHAN journey"
-          lang="en"
-          dir="ltr"
-        >
-          <Link to="/collections">
-            <Gem aria-hidden="true" size={24} />
-            <span>
-              <strong>Discover your stone</strong>
-              <small>Explore the bracelet collection</small>
-            </span>
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </Link>
-          <Link to="/products/$slug" params={{ slug: "make-your-own" }}>
-            <BotanicalSeal />
-            <span>
-              <strong>Make it personal</strong>
-              <small>Compose a sequence of your own</small>
-            </span>
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </Link>
-          <Link to="/rituals">
-            <Leaf aria-hidden="true" size={24} />
-            <span>
-              <strong>A daily ritual</strong>
-              <small>Simple ways to wear your intention</small>
-            </span>
-            <ArrowUpRight aria-hidden="true" size={20} />
-          </Link>
-        </nav>
-
-        <section
-          className="makeover-products section-space"
-          aria-labelledby="featured-bracelets-title"
-        >
-          <div className="container-luxe">
-            <div className="makeover-heading">
-              <div>
-                <p className="eyebrow">Explore our bracelets</p>
-                <h2 id="featured-bracelets-title">{t("featured")}</h2>
-                <p className="makeover-section-description">
-                  Natural light. Individual character. A stone for the everyday.
-                </p>
-              </div>
-              <Link to="/collections">View all →</Link>
-            </div>
-            <div className="atelier-grid">
-              {collections
-                .filter((item) => !item.isCustom)
-                .slice(0, 4)
-                .map((product, index) => (
-                  <ProductCard
-                    key={product.slug}
-                    product={product}
-                    index={index}
-                  />
-                ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="makeover-builder container-luxe">
-          <div className="makeover-builder-copy">
-            <p className="eyebrow">Your stones. Your direction.</p>
-            <h2>{t("makeTitle")}</h2>
-            <p>{t("makeBody")}</p>
-            <ol>
-              <li>
-                <b>1</b> Choose your stones
-              </li>
-              <li>
-                <b>2</b> Find your fit
-              </li>
-              <li>
-                <b>3</b> Review your design
-              </li>
-            </ol>
-            <Link
-              to="/products/$slug"
-              params={{ slug: "make-your-own" }}
-              className="btn-dark"
-            >
-              Start creating →
-            </Link>
-          </div>
-          <LightPassage>
-            <figure className="making-photo-table">
-              <div className="making-photo-heading" lang="en" dir="ltr">
-                <span>At the making table</span>
-                <BotanicalSeal />
-              </div>
-              <CataloguePhoto
-                slug="make-your-own"
-                sizes="(max-width:900px) 85vw, 480px"
-              />
-              <figcaption lang="en" dir="ltr">
-                <span>Many stones. One personal direction.</span> An existing
-                Dhan Yog piece, shown for inspiration. Your own sequence takes
-                shape in the making table.
-              </figcaption>
-            </figure>
-          </LightPassage>
-        </section>
-
-        <section className="makeover-finder section-space">
-          <div className="container-luxe">
-            <p className="eyebrow">Find a stone you connect with</p>
-            <h2>Begin with what you want to carry.</h2>
-            <div className="makeover-intentions">
-              {intentions.slice(0, 6).map((item) => (
-                <Link
-                  key={item.key}
-                  to="/products/$slug"
-                  params={{ slug: item.slug }}
-                >
-                  {item.label}
-                  <span>→</span>
-                </Link>
-              ))}
-            </div>
-            <Link to="/find-your-bracelet" className="text-link">
-              Use the stone finder →
-            </Link>
-          </div>
-        </section>
-        <SacredStories />
-        <DailyNote />
-        <section className="makeover-story container-luxe section-space">
-          <figure className="makeover-story-image">
+      <div className="ps-store">
+        <section className="ps-hero" aria-label="Featured bracelets">
+          <Link
+            className="ps-photo"
+            to="/products/$slug"
+            params={{ slug: p.slug }}
+            aria-label={"View " + p.stone}
+          >
             <img
-              src="/images/originals/dhan-yog-3-960.webp"
-              srcSet="/images/originals/dhan-yog-3-480.webp 480w, /images/originals/dhan-yog-3-960.webp 960w"
-              sizes="(max-width:900px) 90vw, 40vw"
-              width={960}
-              height={1707}
-              decoding="async"
-              alt="A mixed-stone PASHAN bracelet held in an open hand in sunlight"
-              loading="lazy"
+              key={p.slug}
+              fetchPriority="high"
+              alt={p.stone + " bracelet styled on a wrist"}
+              src={wristImage(p.slug)}
             />
-            <figcaption lang="en" dir="ltr">
-              In the light, every stone tells a different story.
-            </figcaption>
-          </figure>
-          <div>
-            <p className="eyebrow">Objects of intention</p>
-            <h2>Ancient symbols, modern desire.</h2>
+          </Link>
+          <div className="ps-lead">
+            <span className="ps-cap">
+              Gemstone jewellery &nbsp; / &nbsp; Haridwar, India
+            </span>
+            <h1>
+              Wear your
+              <br />
+              <em>intention.</em>
+            </h1>
             <p>
-              We do not promise magic. We make meaningful objects: natural
-              stones, honest symbolism, fine presentation, and a daily
-              invitation to choose deliberately.
+              A little reminder on your wrist of a promise you made to yourself.
             </p>
-            <blockquote>
-              “A creation is born when one keeps the faith and finds the divine
-              madness within.”
-            </blockquote>
-            <Link to="/about" className="text-link">
-              {t("story")} →
+            <div>
+              <Link to="/collections" className="ps-btn">
+                Shop bracelets <ArrowRight size={17} />
+              </Link>
+              <Link to="/find-your-bracelet" className="ps-line">
+                Find my stone
+              </Link>
+            </div>
+          </div>
+          <div className="ps-switch">
+            <Link
+              aria-live="polite"
+              to="/products/$slug"
+              params={{ slug: p.slug }}
+            >
+              {p.stone} &nbsp;·&nbsp; {stories[p.slug].word}
+              <ArrowUpRight size={17} />
             </Link>
+            <div>
+              <button
+                onClick={() => choose((slide + 3) % 4)}
+                aria-label="Previous bracelet"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                onClick={() => choose((slide + 1) % 4)}
+                aria-label="Next bracelet"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
         </section>
-        <section className="makeover-newsletter">
-          <div className="container-luxe">
-            <p className="eyebrow">{t("weekly")}</p>
-            <h2>One thoughtful email each week.</h2>
-            <p>Stone stories, care notes and new pieces. No daily messages.</p>
-            <Link to="/contact" className="btn-paper">
-              Join through our contact page →
+        <section className="ps-wrap">
+          <div className="ps-title">
+            <div>
+              <span className="ps-cap">The signature collection</span>
+              <h2>Choose your intention</h2>
+            </div>
+            <Link className="ps-line" to="/collections">
+              View all seven <ArrowRight size={15} />
             </Link>
           </div>
+          <StoneEdit list={featured} />
+        </section>
+        <NumberTeaser />
+        <RitualBox />
+        <section className="ps-wrap ps-moments">
+          <span className="ps-cap">A gift with a message</span>
+          <h2>For someone starting something.</h2>
+          {featured.map((item) => (
+            <Link
+              key={item.slug}
+              to="/products/$slug"
+              params={{ slug: item.slug }}
+            >
+              <span>{stories[item.slug].occasion}</span>
+              <em>“{stories[item.slug].note}”</em>
+              <span>
+                {item.stone} <ArrowUpRight size={17} />
+              </span>
+            </Link>
+          ))}
         </section>
       </div>
     </SiteLayout>

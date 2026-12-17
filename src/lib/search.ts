@@ -1,15 +1,52 @@
+import { stories, numbers } from "@/data/sankalp";
 import { collections, type Collection } from "@/data/products";
 import { rashiCatalogue } from "@/data/rashi-catalogue";
 
 const aliases: Record<string, string[]> = {
-  "tiger-eye": ["tiger eye", "tiger's eye", "tigereye"],
-  "green-quartz": ["green quartz"],
-  "dhan-yog": ["dhan yog", "dhanyog", "balance"],
+  "tiger-eye": [
+    "tiger eye",
+    "tiger's eye",
+    "tigereye",
+    "first day",
+    "first job",
+    "interview",
+    "courage",
+    "नौकरी",
+  ],
+  "green-quartz": [
+    "green quartz",
+    "new habit",
+    "fresh start",
+    "growth",
+    "new beginning",
+  ],
+  "dhan-yog": [
+    "dhan yog",
+    "dhanyog",
+    "balance",
+    "commitment",
+    "shared goal",
+    "धन योग",
+  ],
   "make-your-own": ["custom", "custom bracelet", "make your own", "builder"],
-  pyrite: ["abundance", "prosperity"],
-  hematite: ["focus", "grounding"],
-  amethyst: ["stillness", "calm"],
-  lava: ["lava stone", "resilience"],
+  pyrite: [
+    "abundance",
+    "prosperity",
+    "first salary",
+    "savings",
+    "money goal",
+    "पाइराइट",
+  ],
+  hematite: ["focus", "grounding", "study", "exam", "concentration"],
+  amethyst: [
+    "stillness",
+    "calm",
+    "morning",
+    "meditation",
+    "mindfulness",
+    "ध्यान",
+  ],
+  lava: ["lava stone", "resilience", "restart", "begin again"],
 };
 
 export const normalizeSearch = (value: string) =>
@@ -34,11 +71,23 @@ const fieldsFor = (product: Collection) => ({
     product.stone,
     product.name,
     ...(aliases[product.slug] ?? []),
+    ...numbers
+      .filter((row) => row[2] === product.slug)
+      .map((row) => String(row[0])),
   ].map(normalizeSearch),
   stone: normalizeSearch(product.stone),
   qualities: product.qualities.map(normalizeSearch),
   broad: normalizeSearch(
-    [product.subtitle, product.intention, product.story].join(" "),
+    [
+      product.subtitle,
+      product.intention,
+      product.story,
+      stories[product.slug]?.occasion,
+      stories[product.slug]?.word,
+      product.isCustom
+        ? ""
+        : "angel number gemstone bracelet gift gifting cleansing ritual kit ganga jal gangajal har ki pauri haridwar dhoop sankalp 100 ml गंगाजल",
+    ].join(" "),
   ),
 });
 

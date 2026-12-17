@@ -27,7 +27,12 @@ export interface CartLine {
   image: string;
   qty: number;
   configurationVersion?: number;
-  configuration?: { stones: string[]; wristMm?: number | null; fitPreference?: string; sizingPolicyVersion?: string };
+  configuration?: {
+    stones: string[];
+    wristMm?: number | null;
+    fitPreference?: string;
+    sizingPolicyVersion?: string;
+  };
 }
 
 interface CartCtx {
@@ -69,13 +74,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (raw) {
         const saved = JSON.parse(raw) as CartLine[];
         setLines(
-          saved.filter(line=>line && typeof line.slug === "string").map((line) => ({
-            ...line,
-            lineId: line.lineId ?? line.slug,
-            productSlug: line.productSlug ?? line.slug,
-            qty: Number.isInteger(line.qty) && line.qty > 0 ? line.qty : 1,
-            price: currentPrices.get(line.productSlug ?? line.slug) ?? line.price,
-          })),
+          saved
+            .filter((line) => line && typeof line.slug === "string")
+            .map((line) => ({
+              ...line,
+              lineId: line.lineId ?? line.slug,
+              productSlug: line.productSlug ?? line.slug,
+              qty:
+                Number.isInteger(line.qty) && line.qty > 0
+                  ? Math.min(20, line.qty)
+                  : 1,
+              price:
+                currentPrices.get(line.productSlug ?? line.slug) ?? line.price,
+            })),
         );
       }
       const savedOffer = window.localStorage.getItem(OFFER_STORAGE_KEY);
@@ -111,7 +122,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const existing = cur.find((l) => (l.lineId ?? l.slug) === identity);
       if (existing) {
         return cur.map((l) =>
-          (l.lineId ?? l.slug) === identity ? { ...l, qty: l.qty + qty } : l,
+          (l.lineId ?? l.slug) === identity
+            ? { ...l, qty: Math.min(20, l.qty + qty) }
+            : l,
         );
       }
       return [...cur, { ...line, qty }];
@@ -126,7 +139,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const setQty = useCallback((lineId: string, qty: number) => {
     setLines((cur) =>
       cur
-        .map((l) => ((l.lineId ?? l.slug) === lineId ? { ...l, qty: Math.max(0, Math.floor(qty)) } : l))
+        .map((l) =>
+          (l.lineId ?? l.slug) === lineId
+            ? { ...l, qty: Math.min(20, Math.max(0, Math.floor(qty))) }
+            : l,
+        )
         .filter((l) => l.qty > 0),
     );
   }, []);

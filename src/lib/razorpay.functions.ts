@@ -32,6 +32,7 @@ export const verifyRazorpayPayment = createServerFn({ method: "POST" })
 
     return {
       orderId: String(data.orderId),
+      orderToken: String(data.orderToken),
       razorpay_payment_id: String(data.razorpay_payment_id),
       razorpay_order_id: String(data.razorpay_order_id),
       razorpay_signature: String(data.razorpay_signature),

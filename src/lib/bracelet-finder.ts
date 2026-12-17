@@ -8,7 +8,8 @@ export const finderSteps = [
     key: "intention",
     name: "Intention",
     title: "What would you like to carry with you?",
-    description: "Choose a personal reminder, not a promised result.",
+    description:
+      "Think of a moment in your day when a small reminder would help.",
     options: [
       {
         key: "quiet",
@@ -104,7 +105,7 @@ export const finderSteps = [
     name: "Budget",
     title: "What feels comfortable to spend?",
     description:
-      "We will only show bracelets within your chosen product budget. Delivery, if applicable, is separate.",
+      "Each of our seven bracelets is ₹899, including the ritual kit and delivery within India.",
     options: [
       {
         key: "under-800",
@@ -114,7 +115,7 @@ export const finderSteps = [
       {
         key: "under-1000",
         label: "Up to ₹999",
-        detail: "A thoughtful place to begin.",
+        detail: "Includes all seven Pashan bracelets.",
       },
       {
         key: "under-1500",
@@ -205,7 +206,7 @@ const visualProfiles: Record<
     palette: "mixed",
     wearing: "expressive",
     colourReason:
-      "Its five-stone composition follows your mixed-colour choice.",
+      "Its mix of warm and green beads fits your choice of several colours.",
     styleReason: "Its mix of tones and stones makes a considered accent.",
   },
 };

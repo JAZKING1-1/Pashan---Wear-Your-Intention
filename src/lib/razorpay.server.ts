@@ -18,6 +18,10 @@ export interface CheckoutCustomerInput {
   name?: string;
   email?: string;
   contact?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  postal?: string;
 }
 
 export interface CreateRazorpayOrderInput {
@@ -28,6 +32,7 @@ export interface CreateRazorpayOrderInput {
 
 export interface VerifyRazorpayPaymentInput {
   orderId: string;
+  orderToken: string;
   razorpay_payment_id: string;
   razorpay_order_id: string;
   razorpay_signature: string;
@@ -90,7 +95,10 @@ function normalizeCheckoutLines(lines: CheckoutLineInput[]) {
       throw new Error("Invalid item quantity.");
     }
 
-    merged.set(line.slug, (merged.get(line.slug) ?? 0) + qty);
+    const combined = (merged.get(line.slug) ?? 0) + qty;
+    if (combined > MAX_QTY_PER_LINE)
+      throw new Error("For more than 20 of one bracelet, contact Pashan.");
+    merged.set(line.slug, combined);
   }
 
   return [...merged.entries()].map(([slug, qty]) => ({ slug, qty }));
@@ -101,7 +109,7 @@ function buildTrustedCheckout(lines: CheckoutLineInput[], offerCode?: string) {
     ({ slug, qty }) => {
       const product = productBySlug.get(slug);
 
-      if (!product) {
+      if (!product || product.isCustom) {
         throw new Error(
           "One of the items in your cart is no longer available.",
         );
@@ -159,13 +167,47 @@ function createReceiptId() {
 }
 
 function safeCustomer(customer?: CheckoutCustomerInput) {
+  const field = (value: unknown, max: number) => {
+    if (
+      typeof value !== "string" ||
+      !value.trim() ||
+      value.trim().length > max ||
+      Array.from(value).some((character) => character.charCodeAt(0) < 32)
+    )
+      throw new Error("Please check the shipping and contact fields.");
+    return value.trim();
+  };
+  const contact = field(customer?.contact, 24)
+    .replace(/[\s()-]/g, "")
+    .replace(/^(?:\+91|91(?=\d{10}$)|0)/, "");
+  const postal = field(customer?.postal, 6);
+  const email = field(customer?.email, 120);
+  const address = field(customer?.address, 240);
+  if (
+    !/^[6-9]\d{9}$/.test(contact) ||
+    !/^\S+@\S+\.\S+$/.test(email) ||
+    !/^[1-9]\d{5}$/.test(postal) ||
+    address.length < 5
+  )
+    throw new Error(
+      "Enter a valid Indian mobile number, email, full street address and six-digit PIN.",
+    );
   return {
-    name: customer?.name?.slice(0, 80) ?? "",
-    email: customer?.email?.slice(0, 120) ?? "",
-    contact: customer?.contact?.slice(0, 30) ?? "",
+    name: field(customer?.name, 100),
+    email,
+    contact: "+91" + contact,
+    address,
+    city: field(customer?.city, 80),
+    state: field(customer?.state, 80),
+    postal,
   };
 }
-
+// Stateless binding to the order and amount created by this server. No customer details in the token.
+function signOrder(id: string, amount: number, secret: string) {
+  return createHmac("sha256", secret)
+    .update("pashan|" + id + "|INR|" + amount)
+    .digest("hex");
+}
 export async function createTrustedRazorpayOrder(
   input: CreateRazorpayOrderInput,
 ) {
@@ -175,6 +217,7 @@ export async function createTrustedRazorpayOrder(
 
   const response = await fetch(RAZORPAY_ORDERS_URL, {
     method: "POST",
+    signal: AbortSignal.timeout(15000),
     headers: {
       Authorization: createBasicAuthHeader(keyId, keySecret),
       "Content-Type": "application/json",
@@ -187,6 +230,13 @@ export async function createTrustedRazorpayOrder(
         brand: "PASHAN",
         source: "website_checkout",
         customer_email: customer.email,
+        ship_to: customer.name,
+        phone: customer.contact,
+        address: customer.address,
+        city: customer.city,
+        state: customer.state,
+        pin: customer.postal,
+        country: "India",
         offer_code: checkout.offerCode ?? "none",
         items: checkout.items
           .map((item) => `${item.slug}x${item.qty}`)
@@ -214,6 +264,7 @@ export async function createTrustedRazorpayOrder(
   return {
     keyId,
     orderId: order.id,
+    orderToken: signOrder(order.id, checkout.amount, keySecret),
     amount: checkout.amount,
     currency: checkout.currency,
     display: {
@@ -227,10 +278,10 @@ export async function createTrustedRazorpayOrder(
   };
 }
 
-export function verifyTrustedRazorpayPayment(
+export async function verifyTrustedRazorpayPayment(
   input: VerifyRazorpayPaymentInput,
 ) {
-  const { keySecret } = getRazorpayKeys();
+  const { keyId, keySecret } = getRazorpayKeys();
 
   if (input.orderId !== input.razorpay_order_id) {
     throw new Error(
@@ -262,6 +313,37 @@ export function verifyTrustedRazorpayPayment(
     );
   }
 
+  const response = await fetch(
+    "https://api.razorpay.com/v1/payments/" + input.razorpay_payment_id,
+    {
+      headers: { Authorization: createBasicAuthHeader(keyId, keySecret) },
+      signal: AbortSignal.timeout(12000),
+    },
+  );
+  if (!response.ok)
+    throw new Error(
+      "Could not confirm payment. Please check with Pashan before trying again.",
+    );
+  const payment = await response.json();
+  const expectedToken = signOrder(input.orderId, payment.amount, keySecret);
+  if (
+    payment.id !== input.razorpay_payment_id ||
+    payment.order_id !== input.orderId ||
+    payment.currency !== CURRENCY ||
+    !Number.isSafeInteger(payment.amount) ||
+    payment.amount < 100 ||
+    payment.status !== "captured" ||
+    payment.captured !== true ||
+    payment.amount_refunded > 0 ||
+    !/^[0-9a-f]{64}$/.test(input.orderToken) ||
+    !timingSafeEqual(
+      Buffer.from(input.orderToken, "hex"),
+      Buffer.from(expectedToken, "hex"),
+    )
+  )
+    throw new Error(
+      "This payment is still unconfirmed. Please contact Pashan before paying again.",
+    );
   return {
     verified: true,
     paymentId: input.razorpay_payment_id,

@@ -1,0 +1,200 @@
+// Run with Node 24. Uses only synthetic records and a mock Razorpay gateway.
+import { registerHooks } from "node:module";
+import { createHmac } from "node:crypto";
+import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
+registerHooks({
+  resolve(id, context, next) {
+    if (id.startsWith("@/"))
+      return {
+        url: new URL("../src/" + id.slice(2) + ".ts", import.meta.url).href,
+        shortCircuit: true,
+      };
+    if (
+      id.startsWith("./") &&
+      !id.endsWith(".ts") &&
+      context.parentURL?.endsWith(".ts")
+    )
+      return {
+        url: new URL(id + ".ts", context.parentURL).href,
+        shortCircuit: true,
+      };
+    return next(id, context);
+  },
+});
+const {
+  createTrustedRazorpayOrder: create,
+  verifyTrustedRazorpayPayment: verify,
+} = await import("../src/lib/razorpay.server.ts");
+const { pieces, numbers, numberFromDate, site } =
+  await import("../src/data/sankalp.ts");
+assert.equal(numberFromDate("2000-05-12"), 111);
+for (const invalid of ["2021-02-29", "1800-01-01", "2039-01-01", ""])
+  assert.equal(numberFromDate(invalid), null);
+assert.equal(pieces.length, 7);
+assert.equal(numbers.length, 9);
+for (const [n, , slug] of numbers) {
+  assert(pieces.some((p) => p.slug === slug));
+  assert.equal(n % 111, 0);
+}
+console.log("PASS · 7 products, 9 results and date handling");
+const network = globalThis.fetch;
+process.env.RAZORPAY_KEY_ID = "rzp_test_local_mock";
+process.env.RAZORPAY_KEY_SECRET = "local-only-" + Date.now();
+const customer = {
+  name: "Test Buyer",
+  email: "test@example.com",
+  contact: "+91 90000 00000",
+  address: "Example building, test street",
+  city: "Haridwar",
+  state: "Uttarakhand",
+  postal: "249401",
+};
+const lines = [{ slug: "tiger-eye", qty: 2 }];
+let posted,
+  fetched = 0;
+const payment = {
+  id: "pay_test",
+  order_id: "order_test",
+  status: "captured",
+  captured: true,
+  amount: 161800,
+  amount_refunded: 0,
+  currency: "INR",
+};
+globalThis.fetch = async (url, opts) => {
+  fetched++;
+  if (url === "https://api.razorpay.com/v1/orders") {
+    posted = JSON.parse(opts.body);
+    return Response.json({
+      id: "order_test",
+      amount: posted.amount,
+      currency: posted.currency,
+    });
+  }
+  assert.equal(url, "https://api.razorpay.com/v1/payments/pay_test");
+  return Response.json(payment);
+};
+for (const input of [
+  { lines },
+  { lines, customer: { ...customer, address: "" } },
+  { lines, customer: { ...customer, postal: "123" } },
+  { lines, customer: { ...customer, contact: "unknown" } },
+  { lines: [{ slug: "unknown", qty: 1 }], customer },
+  { lines: [{ slug: "make-your-own", qty: 1 }], customer },
+  {
+    lines: [
+      { slug: "pyrite", qty: 19 },
+      { slug: "pyrite", qty: 2 },
+    ],
+    customer,
+  },
+  { lines, customer, offerCode: "bad" },
+])
+  await assert.rejects(create(input));
+assert.equal(fetched, 0);
+const order = await create({ lines, customer, offerCode: "PASHAN10" });
+assert.equal(order.amount, 161800);
+assert.equal(posted.notes.phone, "+919000000000");
+assert.equal(posted.notes.pin, customer.postal);
+assert.equal(posted.notes.address, customer.address);
+assert.equal(posted.notes.items, "tiger-eyex2");
+assert(
+  Object.keys(posted.notes).length <= 15 &&
+    Object.values(posted.notes).every((v) => v.length <= 256),
+);
+assert(!JSON.stringify(order).includes(customer.address));
+const input = {
+  orderId: order.orderId,
+  orderToken: order.orderToken,
+  razorpay_order_id: order.orderId,
+  razorpay_payment_id: payment.id,
+  razorpay_signature: createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+    .update("order_test|pay_test")
+    .digest("hex"),
+};
+assert.equal((await verify(input)).verified, true);
+await assert.rejects(verify({ ...input, orderToken: "0".repeat(64) }));
+await assert.rejects(verify({ ...input, razorpay_signature: "0".repeat(64) }));
+for (const [field, value] of Object.entries({
+  status: "authorized",
+  captured: false,
+  amount_refunded: 10,
+  order_id: "order_other",
+  amount: 100,
+  currency: "USD",
+})) {
+  const prev = payment[field];
+  payment[field] = value;
+  await assert.rejects(verify(input));
+  payment[field] = prev;
+}
+console.log(
+  "PASS · order validation, address handoff, discount, signature, captured payment and mismatch cases with mock data",
+);
+globalThis.fetch = network;
+const base = process.argv[2];
+if (base) {
+  const url = new URL(base);
+  assert(["localhost", "127.0.0.1"].includes(url.hostname));
+  const urls = [
+    ...readFileSync("public/sitemap.xml", "utf8").matchAll(
+      /<loc>([^<]+)<\/loc>/g,
+    ),
+  ].map((m) => m[1]);
+  const paths = urls.map((absolute) => absolute.slice(site.length));
+  const images = new Set();
+  for (const path of paths) {
+    const response = await fetch(new URL(path, url));
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert(
+      html.includes('rel="canonical" href="' + site + path + '"'),
+      path + " canonical",
+    );
+    assert.equal(html.match(/rel="canonical"/g)?.length, 1, path);
+    assert(!html.includes("noindex"), path);
+    assert(html.includes("<h1"), path + " first heading");
+    assert(!html.includes("amazon.in"), path);
+    const ld = [
+      ...html.matchAll(
+        /<script[^>]+application\/ld\+json[^>]*>(.*?)<\/script>/g,
+      ),
+    ].map((m) => JSON.parse(m[1]));
+    const p = pieces.find((p) => path === "/products/" + p.slug);
+    if (p) {
+      const product = ld.find((v) => v["@type"] === "Product");
+      assert.equal(product.offers.price, p.price);
+      assert.equal(product.offers.priceCurrency, "INR");
+      assert(html.includes("Har Ki Pauri"));
+      assert(ld.some((v) => v["@type"] === "BreadcrumbList"));
+      assert(html.includes(p.stone + " Bracelet"));
+    }
+    for (const m of html.matchAll(/<img[^>]*? src="(\/[^"]+)"/g))
+      images.add(m[1]);
+  }
+  for (const path of ["/cart", "/checkout", "/track-order", "/search"]) {
+    const html = await (await fetch(new URL(path, url))).text();
+    assert(html.includes("noindex,follow"), path);
+  }
+  for (const image of images)
+    assert.equal(
+      (await fetch(new URL(image, url), { method: "HEAD" })).status,
+      200,
+      image,
+    );
+  const redir = await fetch(new URL("/collections/tiger-eye", url), {
+    redirect: "manual",
+  });
+  assert.equal(redir.status, 301);
+  assert.equal(redir.headers.get("location"), "/products/tiger-eye");
+  for (const path of ["/robots.txt", "/sitemap.xml", "/favicon.svg"])
+    assert.equal((await fetch(new URL(path, url))).status, 200);
+  console.log(
+    "PASS · " +
+      paths.length +
+      " sitemap pages, " +
+      images.size +
+      " image URLs, search metadata, private pages and legacy redirect",
+  );
+}

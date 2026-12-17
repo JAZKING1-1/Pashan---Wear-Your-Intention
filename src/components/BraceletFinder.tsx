@@ -176,14 +176,9 @@ export function BraceletFinder() {
         <header className="ritual-finder-intro">
           <p className="ritual-finder-eyebrow">The PASHAN stone guide</p>
           <h1>
-            A small ritual.
-            <br />
-            <em>A personal choice.</em>
+            Find your <em>stone.</em>
           </h1>
-          <p>
-            Four considered choices to find a bracelet you will want to carry.
-            Begin with what matters to you.
-          </p>
+          <p>Four quick questions about intention, colour, style and price.</p>
           <FinderSeal completed={completed} />
           <p className="ritual-finder-philosophy">
             The meaning is a reminder.
@@ -231,7 +226,7 @@ export function BraceletFinder() {
             <h2 ref={heading} tabIndex={-1} id="finder-question">
               {showingResults
                 ? result.status === "ready"
-                  ? "A few stones to sit with."
+                  ? "Your bracelet edit."
                   : "Let’s keep your budget."
                 : question.title}
             </h2>
@@ -305,7 +300,7 @@ export function BraceletFinder() {
               <>
                 <p className="ritual-finder-guidance">
                   {result.status === "ready"
-                    ? "Chosen from the current ready-made collection. Compare the reasons and let your own eye decide."
+                    ? "See why each piece suits you. Every bracelet comes with a complimentary ritual kit from Haridwar."
                     : "No current bracelet fits these choices within your budget. You do not need to spend more to carry an intention."}
                 </p>
                 <div
@@ -394,18 +389,9 @@ export function BraceletFinder() {
                 <details className="ritual-finder-method">
                   <summary>How these suggestions are chosen</summary>
                   <p>
-                    This is a curated guide, not a prediction or a diagnosis.
-                    Catalogue qualities linked to your intention carry the most
-                    weight (8 points each, up to 24), followed by colour (5) and
-                    wearing style (3). Your budget is a strict limit. Ties use a
-                    fixed alphabetical product order. We show up to three
-                    matching ready-made pieces.
-                  </p>
-                  <p>
-                    Stone meanings are cultural and personal symbolism, not
-                    promises of health, luck, protection or wealth. This guide
-                    does not determine wrist fit, stock or delivery. Check those
-                    details before ordering.
+                    Your intention carries the most weight. Colour and style
+                    help narrow the choice to three bracelets within your
+                    budget. Check the product page for bead size and fit.
                   </p>
                 </details>
               </>

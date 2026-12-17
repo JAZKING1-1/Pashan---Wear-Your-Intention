@@ -1,84 +1,63 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { collections } from "@/data/products";
-
+import { pageHead } from "@/lib/discovery";
 export const Route = createFileRoute("/rituals")({
-  head: () => ({
-    meta: [
-      { title: "The Rituals — PASHAN" },
-      {
-        name: "description",
-        content:
-          "How to wear a PASHAN bracelet as a quiet daily ritual of intention.",
-      },
-      { property: "og:title", content: "The Rituals — PASHAN" },
-      {
-        property: "og:description",
-        content: "Symbolism and mindful daily practice with a PASHAN bracelet.",
-      },
-    ],
-  }),
-  component: RitualsPage,
+  head: () =>
+    pageHead(
+      "/rituals",
+      "How to Use a Pashan Ritual Kit with Ganga Jal | Pashan",
+      "A quick first-wear ritual with your bracelet, dhoop and Ganga Jal from Har Ki Pauri. Learn what to do with the water and how to care for your beads.",
+    ),
+  component: Rituals,
 });
-
-function RitualsPage() {
+function Rituals() {
   return (
     <SiteLayout>
-      <section className="container-luxe pt-16 pb-12">
-        <div className="max-w-3xl">
-          <div className="eyebrow">The Rituals</div>
-          <h1 className="mt-5 font-serif text-[clamp(2.5rem,6vw,5rem)] leading-[1.02]">
-            A small daily practice.
-            <br />
-            <span className="italic text-[color:var(--gold)]">
-              Worn, not spoken.
-            </span>
+      <div className="ps-store">
+        <article className="ps-article">
+          <span className="ps-cap">The first wear</span>
+          <h1>
+            How to use your <em>ritual kit</em>
           </h1>
-          <p className="mt-8 text-lg text-[color:var(--muted-foreground)] leading-relaxed">
-            A PASHAN bracelet is a private object. The ritual of putting it on,
-            of choosing it for a particular morning, is the practice. Below: how
-            our owners wear theirs.
+          <p>
+            Your Pashan bracelet comes with a complimentary cleansing kit.
+            Inside are 100 ml of Ganga Jal from Har Ki Pauri in Haridwar, dhoop
+            cones and a ritual card. You can use them in your own tradition or
+            simply start with a quiet minute.
           </p>
-        </div>
-      </section>
-
-      <section className="container-luxe pb-24">
-        <div className="grid gap-px bg-[color:var(--border)] md:grid-cols-2">
-          {collections.map((c) => (
-            <div
-              key={c.slug}
-              className="bg-[color:var(--background)] p-10 md:p-12"
-            >
-              <div className="text-[0.65rem] uppercase tracking-[0.28em] text-[color:var(--gold)]">
-                {c.name} · {c.stone}
-              </div>
-              <h2 className="mt-4 font-serif text-3xl">{c.intention}</h2>
-              <p className="mt-6 text-[color:var(--muted-foreground)] leading-relaxed">
-                {c.ritual}
-              </p>
-              <Link
-                to="/collections/$slug"
-                params={{ slug: c.slug }}
-                className="mt-8 inline-flex text-[0.7rem] uppercase tracking-[0.24em] text-[color:var(--muted-foreground)] hover:text-[color:var(--gold)]"
-              >
-                The Collection →
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="container-luxe pb-32">
-        <div className="border border-[color:var(--border)] bg-[color:var(--surface)] px-8 md:px-16 py-16 text-center">
-          <div className="eyebrow">A Note on Language</div>
-          <p className="mt-6 max-w-2xl mx-auto text-[color:var(--muted-foreground)] leading-relaxed">
-            PASHAN describes stones by their traditional and historical
-            associations. We make no medical claims and no supernatural
-            promises. What we offer is the considered object itself — and the
-            meaning you bring to it.
+          <img
+            src="/images/sets/amethyst.webp"
+            alt="Amethyst bracelet, ritual card, dhoop and 100 ml Ganga Jal inside the Pashan box"
+            style={{ objectFit: "contain", background: "#f5ede4" }}
+          />
+          <h2>01. Make a little space</h2>
+          <p>
+            Place the bracelet on a clean, dry cloth. Set the Ganga Jal beside
+            it as a symbol of a fresh beginning. Keep the beads and elastic dry,
+            especially pyrite. The water is for ritual use only.
           </p>
-        </div>
-      </section>
+          <h2>02. Choose a sankalp</h2>
+          <p>
+            A sankalp is an intention you choose for yourself. Pick a sentence
+            you can act on today. Try “I’ll give my first ten minutes to the
+            thing I keep postponing.”
+          </p>
+          <p>
+            If you use dhoop, place one cone on a heatproof incense holder in a
+            ventilated space. Keep it away from children, pets, fabrics and the
+            bracelet. Stay with it until it’s out. Skipping incense is fine too.
+          </p>
+          <h2>03. Take it with you</h2>
+          <p>
+            Roll the bracelet gently over your hand. When you notice it later,
+            take one small step towards your promise. At night, wipe it with a
+            soft, dry cloth and put it back in the box.
+          </p>
+          <Link to="/collections" className="ps-btn">
+            Explore the bracelets →
+          </Link>
+        </article>
+      </div>
     </SiteLayout>
   );
 }

@@ -1,49 +1,64 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  useRouterState,
+} from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { ProductCard } from "@/components/ProductCard";
-import { collections } from "@/data/products";
-import { useAtelierCopy } from "@/data/atelier-copy";
+import { StoneEdit, NumberTeaser } from "@/components/StoneEdit";
+import { pageHead } from "@/lib/discovery";
+import { pieces, stories } from "@/data/sankalp";
+import { useState } from "react";
 export const Route = createFileRoute("/collections")({
-  head: () => ({ meta: [{ title: "The Bracelet Collection — PASHAN" }] }),
-  component: CollectionsPage,
+  head: () =>
+    pageHead(
+      "/collections",
+      "Shop Gemstone Bracelet Kits by Intention | Pashan",
+      "Compare seven stone bracelets, from Amethyst and Tiger Eye to Dhan Yog. See the colours, meanings, prices and ritual kit included with every piece.",
+    ),
+  component: Collection,
 });
-function CollectionsPage() {
-  const { a } = useAtelierCopy();
+function Collection() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const [choice, select] = useState("");
+  if (path.startsWith("/collections/") && path !== "/collections/")
+    return <Outlet />;
   return (
     <SiteLayout>
-      <header className="atelier-catalogue-header">
-        <p className="eyebrow" lang="en" dir="ltr">
-          Objects of intention
-        </p>
-        <h1>{a("catalogue")}</h1>
-        <p>{a("collectionIntro")}</p>
-        <nav
-          className="atelier-catalogue-links"
-          aria-label="Collection guidance"
-          lang="en"
-          dir="ltr"
-        >
-          <Link to="/find-your-bracelet">Help me choose →</Link>
-          <Link to="/products/$slug" params={{ slug: "make-your-own" }}>
-            Make your own →
-          </Link>
-          <Link to="/rashi">Explore Rashi →</Link>
-        </nav>
-      </header>
-      <section className="container-luxe atelier-catalogue-products">
-        <div className="atelier-catalogue-meta" lang="en" dir="ltr">
-          <span>
-            {collections.filter((product) => !product.isCustom).length}{" "}
-            bracelets · 1 making table
-          </span>
-          <span>Photographed in natural light. Each stone varies.</span>
-        </div>
-        <div className="atelier-grid">
-          {collections.map((product, index) => (
-            <ProductCard key={product.slug} product={product} index={index} />
-          ))}
-        </div>
-      </section>
+      <div className="ps-store">
+        <section className="ps-wrap">
+          <div className="ps-title">
+            <div>
+              <span className="ps-cap">The signature collection</span>
+              <h1>Gemstone bracelets</h1>
+            </div>
+            <Link to="/find-your-bracelet" className="ps-line">
+              Help me choose →
+            </Link>
+          </div>
+          <p>Each bracelet comes with a complimentary Haridwar ritual kit.</p>
+          <div
+            className="ps-filters"
+            role="group"
+            aria-label="Shop by intention"
+          >
+            {["", ...pieces.map((p) => p.slug)].map((slug) => (
+              <button
+                key={slug}
+                aria-pressed={choice === slug}
+                onClick={() => select(slug)}
+              >
+                {slug ? stories[slug].word : "All seven"}
+              </button>
+            ))}
+          </div>
+          <StoneEdit
+            list={pieces.filter((p) => !choice || p.slug === choice)}
+            priority
+          />
+        </section>
+        <NumberTeaser />
+      </div>
     </SiteLayout>
   );
 }

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_server/
+Disallow: /api/
+Sitemap: https://pashan-wear-your-intention.onrender.com/sitemap.xml

@@ -22,7 +22,8 @@ export const Route = createFileRoute("/checkout")({
 
 const RAZORPAY_CHECKOUT_SCRIPT = "https://checkout.razorpay.com/v1/checkout.js";
 
-type PaymentStatus = "idle" | "opening" | "verifying" | "paid" | "failed";
+type PaymentStatus =
+  "idle" | "opening" | "verifying" | "paid" | "failed" | "pending";
 
 interface RazorpayCheckoutResponse {
   razorpay_payment_id: string;
@@ -101,12 +102,14 @@ function CheckoutPage() {
     null,
   );
 
-  const isWorking = status === "opening" || status === "verifying";
+  const isWorking =
+    status === "opening" || status === "verifying" || status === "pending";
 
   async function handleRazorpayCheckout(
     event: React.FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault();
+    if (isWorking) return;
     setNotice(null);
     setConfirmedPaymentId(null);
 
@@ -137,6 +140,10 @@ function CheckoutPage() {
         },
       });
 
+      if (order.amount !== total * 100)
+        throw new Error(
+          "Your bag total changed. Please reload and review it before paying.",
+        );
       let paymentCompletedOrVerifying = false;
       const checkout = new window.Razorpay({
         key: order.keyId,
@@ -145,7 +152,11 @@ function CheckoutPage() {
         name: "PASHAN",
         description: `${order.display.count} handcrafted ${order.display.count === 1 ? "bracelet" : "bracelets"}`,
         order_id: order.orderId,
-        prefill: customer,
+        prefill: {
+          name: customer.name,
+          email: customer.email,
+          contact: customer.contact,
+        },
         notes: {
           brand: "PASHAN",
           source: "website_checkout",
@@ -181,31 +192,37 @@ function CheckoutPage() {
           void verifyPayment({
             data: {
               orderId: order.orderId,
+              orderToken: order.orderToken,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
             },
           })
             .then((result) => {
-              setConfirmedPaymentId(result.paymentId);
+              setConfirmedPaymentId(result.orderId + " / " + result.paymentId);
               setStatus("paid");
               setPlaced(true);
               clear();
               clearOffer();
             })
-            .catch((error: unknown) => {
-              setStatus("failed");
-              setNotice(getErrorMessage(error));
+            .catch(() => {
+              setStatus("pending");
+              setNotice(
+                "Confirmation pending. Please do not pay again. Save these references and contact Pashan for a payment check. " +
+                  order.orderId +
+                  " / " +
+                  response.razorpay_payment_id,
+              );
             });
         },
       });
 
       checkout.on("payment.failed", (response) => {
+        if (paymentCompletedOrVerifying) return;
         const description =
           response.error?.description ??
           response.error?.reason ??
           "The payment attempt failed. You can try again securely with Razorpay.";
-        setStatus("failed");
         setNotice(description);
       });
 
@@ -244,13 +261,15 @@ function CheckoutPage() {
             </span>
           </h1>
           <p className="mt-6 leading-relaxed text-[color:var(--muted-foreground)]">
-            Razorpay has confirmed your secure payment with PASHAN. Each order
-            is composed by hand and dispatched with the premium presentation
-            suite.
+            Razorpay has confirmed your secure payment with PASHAN. Save the
+            references below for order support. Our team will arrange dispatch
+            to your delivery address.
           </p>
           {confirmedPaymentId ? (
             <p className="mt-4 text-xs uppercase tracking-[0.22em] text-[color:var(--muted-foreground)]">
-              Payment ID: {confirmedPaymentId}
+              <span style={{ textTransform: "none", overflowWrap: "anywhere" }}>
+                Order / payment reference {confirmedPaymentId}
+              </span>
             </p>
           ) : null}
           <Link to="/" className="btn-ghost mt-10 inline-flex">
@@ -263,7 +282,7 @@ function CheckoutPage() {
 
   return (
     <SiteLayout>
-      <section className="container-luxe py-16 md:py-24">
+      <section className="container-luxe ps-purchase-title">
         <div className="eyebrow">Checkout</div>
         <h1 className="mt-4 font-serif text-[clamp(2.25rem,5vw,4rem)]">
           Complete your order.
@@ -281,16 +300,16 @@ function CheckoutPage() {
               <Field label="Phone" name="phone" type="tel" />
             </Section>
 
-            <Section title="Shipping">
+            <Section title="Delivery within India">
               <div className="grid gap-5 md:grid-cols-2">
                 <Field label="First name" name="first" />
-                <Field label="Last name" name="last" />
+                <Field label="Last name (optional)" name="last" />
               </div>
-              <Field label="Address" name="address" />
+              <Field label="House, street and locality" name="address" />
               <div className="grid gap-5 md:grid-cols-3">
                 <Field label="City" name="city" />
-                <Field label="Postal Code" name="postal" />
-                <Field label="Country" name="country" />
+                <Field label="State or UT" name="state" />
+                <Field label="PIN code" name="postal" />
               </div>
             </Section>
 
@@ -312,11 +331,20 @@ function CheckoutPage() {
                     className={`border p-4 text-sm leading-relaxed ${
                       status === "verifying"
                         ? "border-[color:var(--gold)] text-[color:var(--gold)]"
-                        : "border-red-400/40 text-red-200"
+                        : "border-red-400/40 text-red-800 break-words"
                     }`}
-                    role={status === "failed" ? "alert" : "status"}
+                    role={
+                      status === "failed" || status === "pending"
+                        ? "alert"
+                        : "status"
+                    }
                   >
-                    {notice}
+                    {notice}{" "}
+                    {status === "pending" && (
+                      <Link to="/contact" className="underline">
+                        Contact us
+                      </Link>
+                    )}
                   </div>
                 ) : null}
 
@@ -325,11 +353,13 @@ function CheckoutPage() {
                   className="btn-gold w-full"
                   disabled={isWorking}
                 >
-                  {status === "verifying"
-                    ? "Verifying payment…"
-                    : status === "opening"
-                      ? "Opening Razorpay…"
-                      : "Pay securely with Razorpay"}
+                  {status === "pending"
+                    ? "Awaiting payment confirmation"
+                    : status === "verifying"
+                      ? "Verifying payment…"
+                      : status === "opening"
+                        ? "Opening Razorpay…"
+                        : "Pay securely with Razorpay"}
                 </button>
                 <p className="text-center text-xs uppercase tracking-[0.22em] text-[color:var(--muted-foreground)]">
                   Total due today: {formatPrice(total)}
@@ -338,8 +368,9 @@ function CheckoutPage() {
             </Section>
 
             <p className="text-center text-xs text-[color:var(--muted-foreground)]">
-              By placing your order you agree to PASHAN's terms. Your data is
-              handled with discretion.
+              We save your address and contact details with your Razorpay order
+              for dispatch and order support. Pashan shares delivery details
+              with its shipping partner.
             </p>
           </div>
 
@@ -438,8 +469,10 @@ function loadRazorpayCheckoutScript() {
     script.src = RAZORPAY_CHECKOUT_SCRIPT;
     script.async = true;
     script.onload = () => resolve();
-    script.onerror = () =>
+    script.onerror = () => {
+      script.remove();
       reject(new Error("Razorpay checkout could not be loaded."));
+    };
     document.body.appendChild(script);
   });
 }
@@ -452,6 +485,10 @@ function getCustomerFromForm(formData: FormData) {
     name: [firstName, lastName].filter(Boolean).join(" "),
     email: getFormValue(formData, "email"),
     contact: getFormValue(formData, "phone"),
+    address: getFormValue(formData, "address"),
+    state: getFormValue(formData, "state"),
+    city: getFormValue(formData, "city"),
+    postal: getFormValue(formData, "postal"),
   };
 }
 
@@ -503,7 +540,50 @@ function Field({
         id={name}
         name={name}
         type={type}
-        required
+        autoComplete={
+          (
+            {
+              email: "email",
+              phone: "tel",
+              first: "given-name",
+              last: "family-name",
+              address: "street-address",
+              city: "address-level2",
+              state: "address-level1",
+              postal: "postal-code",
+            } as Record<string, string>
+          )[name]
+        }
+        inputMode={name === "postal" ? "numeric" : undefined}
+        pattern={
+          name === "postal"
+            ? "[1-9][0-9]{5}"
+            : name === "phone"
+              ? "(?:[+]91 ?|91 ?|0)?[6-9](?: ?[0-9]){9}"
+              : undefined
+        }
+        title={
+          name === "postal"
+            ? "Enter a 6-digit Indian PIN code"
+            : name === "phone"
+              ? "Enter an Indian mobile number with optional +91"
+              : undefined
+        }
+        minLength={name === "address" ? 5 : 1}
+        maxLength={
+          name === "address"
+            ? 240
+            : name === "email"
+              ? 120
+              : name === "postal"
+                ? 6
+                : name === "phone"
+                  ? 24
+                  : name === "first" || name === "last"
+                    ? 49
+                    : 80
+        }
+        required={name !== "last"}
         className="w-full border border-[color:var(--border)] bg-transparent px-4 py-3 text-sm outline-none focus:border-[color:var(--gold)]"
       />
     </div>

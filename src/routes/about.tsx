@@ -11,7 +11,7 @@ import {
 import { useRef, useState, type CSSProperties } from "react";
 import { PashanSymbol } from "@/components/BrandMark";
 import { SiteLayout } from "@/components/SiteLayout";
-import { WeeklyWisdomSignup } from "@/components/WeeklyWisdomSignup";
+import { NumberTeaser } from "@/components/StoneEdit";
 import atmosphere from "@/assets/atmosphere.jpg";
 import aboutCraft from "@/assets/about/craft.webp";
 import aboutEarth from "@/assets/about/earth.webp";
@@ -25,7 +25,7 @@ import tigerEyeCampaign from "@/assets/products/tiger-eye/08.webp";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "The House - PASHAN" },
+      { title: "Our Story | Pashan, Haridwar" },
       {
         name: "description",
         content:
@@ -65,7 +65,7 @@ const principles = [
   {
     name: "Earth",
     eyebrow: "Natural character",
-    statement: "Variation is not a flaw. It is natural character.",
+    statement: "Each stone carries its own markings.",
     copy: "Stone carries natural shifts in tone, banding, texture, and clarity. We preserve that character instead of asking every piece to look identical.",
     image: aboutEarth,
     imageAlt:
@@ -87,7 +87,7 @@ const principles = [
     name: "Honesty",
     eyebrow: "A clear promise",
     statement: "A symbol can be powerful without becoming a claim.",
-    copy: "We honour traditional associations while making no medical or supernatural promises. What remains is personal: a beautiful reminder of your intention.",
+    copy: "The stone carries a traditional meaning. You make it personal through a promise and a small action that you can repeat.",
     image: aboutHonesty,
     imageAlt:
       "Natural stone laboratory certificates arranged for authenticity verification",
@@ -333,8 +333,8 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <div className="container-luxe house-weekly-note">
-        <WeeklyWisdomSignup />
+      <div className="ps-store">
+        <NumberTeaser />
       </div>
     </SiteLayout>
   );

@@ -19,7 +19,7 @@ function CartPage() {
 
   return (
     <SiteLayout>
-      <section className="container-luxe py-16 md:py-24">
+      <section className="container-luxe ps-purchase-title">
         <div className="eyebrow">Your bag</div>
         <h1 className="mt-4 font-serif text-[clamp(2.25rem,5vw,4rem)]">
           Your bracelets
