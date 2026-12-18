@@ -84,51 +84,90 @@ export const setImage = (slug: string) => "/images/sets/" + slug + ".webp";
 export const wristImage = (slug: string) =>
   "/images/sets/" + slug + "-wrist.webp";
 export const site = "https://pashan-wear-your-intention.onrender.com";
-export function numberFromDate(date: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const value = new Date(date + "T00:00:00Z");
-  if (
-    !Number.isFinite(value.getTime()) ||
-    value.toISOString().slice(0, 10) !== date ||
-    date < "1900-01-01" ||
-    value.getTime() > Date.now()
-  )
-    return null;
-  const sum = date
-    .replaceAll("-", "")
-    .split("")
-    .reduce((total, digit) => total + Number(digit), 0);
-  return 111 * (1 + ((sum - 1) % 9));
-}
-export const numbers = [
+
+// These pairings describe the Pashan collection. They are editorial, not a horoscope.
+export const mulankNotes = [
   [
-    111,
+    1,
     "Begin",
-    "green-quartz",
-    "Do the smallest version of the thing you keep putting off.",
-  ],
-  [222, "Connect", "dhan-yog", "Send the message you would love to receive."],
-  [333, "Speak", "tiger-eye", "Say one thing you usually keep to yourself."],
-  [444, "Focus", "hematite", "Give one task ten uninterrupted minutes."],
-  [
-    555,
-    "Change",
-    "green-quartz",
-    "Make room for a new habit by letting an old one go.",
+    "tiger-eye",
+    "On the first day, say your opening line before you talk yourself out of it.",
   ],
   [
-    666,
-    "Return",
-    "amethyst",
-    "Take the next minute for yourself. The rest can wait.",
-  ],
-  [
-    777,
+    2,
     "Listen",
     "amethyst",
-    "Sit quietly for three breaths before you decide.",
+    "Leave a pause after a question, long enough to hear the whole answer.",
   ],
-  [888, "Build", "pyrite", "Put a little aside for something you care about."],
-  [999, "Release", "lava", "Write down what the last chapter taught you."],
+  [
+    3,
+    "Create",
+    "green-quartz",
+    "Give a new idea ten minutes before you decide where it might go.",
+  ],
+  [
+    4,
+    "Focus",
+    "hematite",
+    "Choose one thing to finish before you open the next tab.",
+  ],
+  [
+    5,
+    "Explore",
+    "green-quartz",
+    "Try a different route through a familiar part of your day.",
+  ],
+  [
+    6,
+    "Connect",
+    "dhan-yog",
+    "Pick a small promise you can keep for someone you care about.",
+  ],
+  [
+    7,
+    "Reflect",
+    "amethyst",
+    "Give yourself one quiet minute before your first scroll.",
+  ],
+  [
+    8,
+    "Build",
+    "pyrite",
+    "Name a goal and set something aside for it this week.",
+  ],
+  [
+    9,
+    "Let go",
+    "lava",
+    "Write down what you learned, then give yourself permission to begin again.",
+  ],
 ] as const;
-export type NumberCard = (typeof numbers)[number];
+export function mulank(day: number) {
+  if (!Number.isInteger(day) || day < 1 || day > 31) return null;
+  return mulankNotes[(day - 1) % 9];
+}
+
+export const giftNotes: Record<string, [string, string]> = {
+  amethyst: [
+    "For a busy friend",
+    "I hope your mornings feel a little more yours.",
+  ],
+  "tiger-eye": [
+    "The first day at work",
+    "You earned that seat. Take up space.",
+  ],
+  pyrite: [
+    "Their first payday",
+    "Here’s to the first of many things you’ll build.",
+  ],
+  "dhan-yog": ["A plan you share", "I’m in. Let’s put a date on that dream."],
+  hematite: [
+    "An exam coming up",
+    "One page at a time. I’ve seen how hard you’ve worked.",
+  ],
+  "green-quartz": [
+    "A new city",
+    "Here’s to the first place that starts to feel like yours.",
+  ],
+  lava: ["A difficult week", "I’m here for the ordinary days, too."],
+};

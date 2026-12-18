@@ -5,7 +5,8 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { StoneEdit, NumberTeaser } from "@/components/StoneEdit";
+import { StoneEdit } from "@/components/StoneEdit";
+import { StoneGuide } from "@/components/StoneGuide";
 import { pageHead } from "@/lib/discovery";
 import { pieces, stories } from "@/data/sankalp";
 import { useState } from "react";
@@ -26,17 +27,21 @@ function Collection() {
   return (
     <SiteLayout>
       <div className="ps-store">
-        <section className="ps-wrap">
+        <section className="ps-wrap dusk-shop">
           <div className="ps-title">
             <div>
-              <span className="ps-cap">The signature collection</span>
-              <h1>Gemstone bracelets</h1>
+              <span className="ps-cap">Seven designs · ₹899 each</span>
+              <h1>
+                Gemstone <em>bracelets</em>
+              </h1>
             </div>
             <Link to="/find-your-bracelet" className="ps-line">
-              Help me choose →
+              Take the stone quiz →
             </Link>
           </div>
-          <p>Each bracelet comes with a complimentary Haridwar ritual kit.</p>
+          <p>
+            Each includes 100 ml of Ganga Jal, dhoop cones and a ritual card.
+          </p>
           <div
             className="ps-filters"
             role="group"
@@ -53,11 +58,12 @@ function Collection() {
             ))}
           </div>
           <StoneEdit
+            key={choice}
             list={pieces.filter((p) => !choice || p.slug === choice)}
             priority
           />
         </section>
-        <NumberTeaser />
+        <StoneGuide />
       </div>
     </SiteLayout>
   );

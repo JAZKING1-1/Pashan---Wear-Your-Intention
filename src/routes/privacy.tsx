@@ -29,8 +29,10 @@ function Privacy() {
             Your bag and applied offer are saved in this browser. A language
             cookie remembers your choice for up to a year. Clear site data in
             your browser to remove these preferences and any feedback stored on
-            your device. The Angel Number Finder calculates your card on your
-            device. Your birthday stays there.
+            your device. The bracelet guide works out your birth number in your
+            browser. It only uses the day of the month. A link to a Rashi design
+            may include the selected sign. Saved cards show the sign or number
+            you choose.
           </p>
           <p>
             Render hosts this site and Google Fonts serves typefaces. These

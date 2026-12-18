@@ -26,18 +26,25 @@ const {
   createTrustedRazorpayOrder: create,
   verifyTrustedRazorpayPayment: verify,
 } = await import("../src/lib/razorpay.server.ts");
-const { pieces, numbers, numberFromDate, site } =
+const { pieces, mulankNotes, mulank, site } =
   await import("../src/data/sankalp.ts");
-assert.equal(numberFromDate("2000-05-12"), 111);
-for (const invalid of ["2021-02-29", "1800-01-01", "2039-01-01", ""])
-  assert.equal(numberFromDate(invalid), null);
+const { rashiCatalogue } = await import("../src/data/rashi-catalogue.ts");
 assert.equal(pieces.length, 7);
-assert.equal(numbers.length, 9);
-for (const [n, , slug] of numbers) {
-  assert(pieces.some((p) => p.slug === slug));
-  assert.equal(n % 111, 0);
+assert.equal(mulankNotes.length, 9);
+assert.equal(rashiCatalogue.length, 12);
+for (const value of [-1, 0, 32, NaN, 1.3, "8", null])
+  assert.equal(mulank(value), null);
+for (let day = 1; day <= 31; day++) {
+  let n = day;
+  while (n > 9) n = Math.floor(n / 10) + (n % 10);
+  assert.equal(mulank(day)[0], n);
+  assert(pieces.some((p) => p.slug === mulank(day)[2]));
 }
-console.log("PASS · 7 products, 9 results and date handling");
+for (const sign of rashiCatalogue)
+  assert(pieces.some((p) => p.slug === sign.suggestedStone));
+console.log(
+  "PASS · 7 bracelets, 12 Rashi suggestions, 31 days and 9 Mulank results",
+);
 const network = globalThis.fetch;
 process.env.RAZORPAY_KEY_ID = "rzp_test_local_mock";
 process.env.RAZORPAY_KEY_SECRET = "local-only-" + Date.now();
@@ -293,6 +300,11 @@ if (base) {
       200,
       image,
     );
+  const legacy = await fetch(new URL("/angel-number", url), {
+    redirect: "manual",
+  });
+  assert.equal(legacy.status, 301);
+  assert.equal(legacy.headers.get("location"), "/rashi");
   const redir = await fetch(new URL("/collections/tiger-eye", url), {
     redirect: "manual",
   });

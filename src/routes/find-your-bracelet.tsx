@@ -10,7 +10,7 @@ export const Route = createFileRoute("/find-your-bracelet")({
       {
         name: "description",
         content:
-          "Four considered choices. Discover PASHAN bracelets by your intention, favourite colours, wearing style and budget.",
+          "Compare Pashan gemstone bracelets with a short quiz about your intention, favourite colours and wearing style.",
       },
     ],
   }),

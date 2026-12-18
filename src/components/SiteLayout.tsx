@@ -13,14 +13,13 @@ import "@/river.css";
 
 const shop = [
   ["Bracelets", "/collections"],
-  ["Find your stone", "/find-your-bracelet"],
+  ["Rashi & birth number", "/rashi"],
   ["Make your own", "/products/make-your-own"],
-  ["Rashi collection", "/rashi"],
 ];
 const stories = [
-  ["Angel numbers", "/angel-number"],
-  ["The ritual", "/rituals"],
-  ["Journal", "/journal"],
+  ["Stone quiz", "/find-your-bracelet"],
+  ["Inside the kit", "/rituals"],
+  ["Gift guide", "/journal"],
   ["Our story", "/about"],
 ];
 const help = [
@@ -105,7 +104,7 @@ function Header() {
             onClick={() => setOpen(true)}
           >
             <ShoppingBag strokeWidth={1.5} size={21} />
-            {count > 0 && <b>{count}</b>}
+            {count > 0 && <b key={count}>{count}</b>}
           </button>
         </div>
       </header>

@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       const privatePath =
         /^\/(cart|checkout|track-order|search|rakhi)(\/|$)/.test(path);
       const managed =
-        /^\/(products\/|collections|angel-number|journal|rituals|contact|privacy|$)/.test(
+        /^\/(products\/|collections|rashi|about|journal|rituals|contact|privacy|$)/.test(
           path,
         );
       return {

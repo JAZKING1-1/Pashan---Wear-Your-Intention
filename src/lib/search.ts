@@ -1,4 +1,4 @@
-import { stories, numbers } from "@/data/sankalp";
+import { stories, mulankNotes } from "@/data/sankalp";
 import { collections, type Collection } from "@/data/products";
 import { rashiCatalogue } from "@/data/rashi-catalogue";
 
@@ -71,9 +71,9 @@ const fieldsFor = (product: Collection) => ({
     product.stone,
     product.name,
     ...(aliases[product.slug] ?? []),
-    ...numbers
+    ...mulankNotes
       .filter((row) => row[2] === product.slug)
-      .map((row) => String(row[0])),
+      .flatMap(([n]) => ["mulank " + n, "moolank " + n, "birth number " + n]),
   ].map(normalizeSearch),
   stone: normalizeSearch(product.stone),
   qualities: product.qualities.map(normalizeSearch),
@@ -86,7 +86,7 @@ const fieldsFor = (product: Collection) => ({
       stories[product.slug]?.word,
       product.isCustom
         ? ""
-        : "angel number gemstone bracelet gift gifting cleansing ritual kit ganga jal gangajal har ki pauri haridwar dhoop sankalp 100 ml गंगाजल",
+        : "gemstone bracelet gift gifting cleansing ritual kit ganga jal gangajal har ki pauri haridwar dhoop sankalp 100 ml गंगाजल",
     ].join(" "),
   ),
 });

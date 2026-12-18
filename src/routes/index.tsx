@@ -1,14 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
-import { StoneEdit, RitualBox, NumberTeaser } from "@/components/StoneEdit";
-import { stories, pieces } from "@/data/sankalp";
+import { StoneEdit, RitualBox } from "@/components/StoneEdit";
+import { StoneGuide } from "@/components/StoneGuide";
+import { formatPrice } from "@/lib/cart";
+import { stories, pieces, giftNotes } from "@/data/sankalp";
 import { pageHead } from "@/lib/discovery";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -21,21 +18,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 const featured = [pieces[0], pieces[1], pieces[2], pieces[3]];
-const giftNotes: Record<string, [string, string]> = {
-  amethyst: [
-    "For a busy friend",
-    "I hope your mornings feel a little more yours.",
-  ],
-  "tiger-eye": [
-    "The first day at work",
-    "You earned that seat. Take up space.",
-  ],
-  pyrite: [
-    "Their first pay day",
-    "Here’s to the first of many things you’ll build.",
-  ],
-  "dhan-yog": ["A plan you share", "I’m in. Let’s put a date on that dream."],
-};
 const portraits = [
   {
     slug: "tiger-eye",
@@ -54,6 +36,7 @@ function RiverPortrait() {
   const change = (step: number) =>
     choose((i) => (i + step + portraits.length) % portraits.length);
   const p = portraits[slide];
+  const piece = pieces.find((item) => item.slug === p.slug)!;
   return (
     <div
       className="river-frame"
@@ -87,13 +70,31 @@ function RiverPortrait() {
           alt={p.alt}
         />
       </Link>
-      <img
-        className="river-sun"
-        src="/images/print/surya.webp"
-        alt=""
-        width="460"
-        height="460"
-      />
+      <svg
+        className="river-sky"
+        viewBox="0 0 770 612"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <g stroke="currentColor">
+          <circle cx="390" cy="306" r="361" opacity=".58" strokeWidth=".75" />
+          <circle
+            cx="390"
+            cy="306"
+            r="352"
+            opacity=".42"
+            strokeDasharray="1 8"
+          />
+          <circle cx="390" cy="306" r="347" opacity=".32" strokeWidth=".5" />
+        </g>
+        <g className="glint" fill="currentColor">
+          <path d="M65 125Q66 146 79 147Q66 148 65 169Q64 148 51 147Q64 146 65 125" />
+          <circle cx="37" cy="231" r="3" />
+          <circle cx="29" cy="306" r="2.5" />
+          <path d="M67 453l5 9-5 9-5-9Z" />
+        </g>
+      </svg>
       <div className="river-controls">
         <Link
           aria-live="polite"
@@ -101,26 +102,22 @@ function RiverPortrait() {
           to="/products/$slug"
           params={{ slug: p.slug }}
         >
-          <span>
-            {p.stone}
-            <small>{stories[p.slug].word}</small>
-          </span>
-          <ArrowUpRight size={17} />
+          {p.stone} · {formatPrice(piece.price)} <ArrowUpRight size={17} />
         </Link>
-        <button
-          type="button"
-          onClick={() => change(-1)}
-          aria-label="Previous bracelet"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          type="button"
-          onClick={() => change(1)}
-          aria-label="Next bracelet"
-        >
-          <ChevronRight size={18} />
-        </button>
+        <div role="group" aria-label="Choose a featured photo">
+          {portraits.map((photo, i) => (
+            <button
+              type="button"
+              key={photo.slug}
+              onClick={() => choose(i)}
+              aria-pressed={slide === i}
+              aria-label={"Show " + photo.stone}
+            >
+              <span aria-hidden="true" />
+              {stories[photo.slug].word}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -131,21 +128,21 @@ function Home() {
       <div className="ps-store">
         <section className="river-cover" aria-label="Featured bracelets">
           <div className="river-lead">
-            <span className="ps-cap">Gemstone jewellery from Haridwar</span>
+            <span className="ps-cap">Pashan &nbsp;·&nbsp; Haridwar, India</span>
             <h1>
               Wear your
               <br />
               <em>intention.</em>
             </h1>
             <p>
-              Choose a promise to yourself. Carry it on your wrist, one bead at
-              a time.
+              Gemstone bracelets for everyday wear. Each comes with Ganga Jal
+              from Har Ki Pauri, dhoop and a ritual card.
             </p>
             <div>
               <Link to="/collections" className="ps-btn">
                 Shop bracelets <ArrowRight size={17} />
               </Link>
-              <Link to="/find-your-bracelet" className="ps-line">
+              <Link to="/" hash="stone-guide" className="ps-line">
                 Find my stone
               </Link>
             </div>
@@ -155,9 +152,11 @@ function Home() {
         <section className="ps-wrap">
           <div className="ps-title">
             <div>
-              <span className="ps-cap">The signature collection</span>
+              <span className="ps-cap">
+                Seven designs · {formatPrice(pieces[0].price)} each
+              </span>
               <h2>
-                Choose your <em>stone</em>
+                The bracelet <em>collection</em>
               </h2>
             </div>
             <Link className="ps-line" to="/collections">
@@ -166,8 +165,8 @@ function Home() {
           </div>
           <StoneEdit list={featured} />
         </section>
+        <StoneGuide />
         <RitualBox />
-        <NumberTeaser />
         <section className="ps-wrap ps-moments">
           <span className="ps-cap">Notes to send with a gift</span>
           <h2>
@@ -186,6 +185,9 @@ function Home() {
               </span>
             </Link>
           ))}
+          <Link to="/journal" className="ps-line dusk-journal">
+            See all seven gift ideas <ArrowRight size={16} />
+          </Link>
         </section>
       </div>
     </SiteLayout>

@@ -102,7 +102,7 @@ export function LuxurySearchOverlay({
                 aria-label="Search bracelets, stones and intentions"
                 value={query}
                 onValueChange={setQuery}
-                placeholder="Try first job, meditation or 888…"
+                placeholder="Try first job, Amethyst or Mulank 8…"
                 className="h-14 w-full rounded-xl border border-[#C96B38]/25 bg-white pl-12 pr-4 text-base text-[#32170F] outline-none focus:border-[#A3471C]"
               />
             </div>

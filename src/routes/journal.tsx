@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { pieces, stories } from "@/data/sankalp";
+import { pieces, stories, giftNotes } from "@/data/sankalp";
 import { pageHead } from "@/lib/discovery";
 export const Route = createFileRoute("/journal")({
   head: () =>
@@ -27,16 +27,15 @@ function Journal() {
           </p>
           {pieces.map((p) => {
             const s = stories[p.slug];
+            const [occasion, note] = giftNotes[p.slug];
             return (
               <section key={p.slug}>
                 <h2>
-                  {p.stone} · {s.occasion}
+                  {p.stone} · {occasion}
                 </h2>
+                <p>{s.look}</p>
                 <p>
-                  {s.look} {s.practice}
-                </p>
-                <p>
-                  <em>“{s.note}”</em>
+                  <em>“{note}”</em>
                 </p>
                 <Link
                   className="ps-line"

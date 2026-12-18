@@ -8,7 +8,7 @@ import {
   FINDER_SESSION_KEY,
   FINDER_VERSION,
   finderAnswerLabel,
-  finderSteps,
+  finderSteps as allSteps,
   parseFinderAnswers,
   parseFinderSession,
   recommendBracelets,
@@ -23,6 +23,12 @@ const money = (amount: number) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
+// Hide the price question when every ready-made bracelet costs the same.
+const readyPrices = new Set(
+  collections.filter((p) => !p.isCustom).map((p) => p.price),
+);
+const onePrice = readyPrices.size === 1;
+const finderSteps = onePrice ? allSteps.slice(0, -1) : allSteps;
 function FinderSeal({ completed }: { completed: number }) {
   return (
     <svg
@@ -48,13 +54,13 @@ function FinderSeal({ completed }: { completed: number }) {
       <circle cx="120" cy="120" r="27" />
       <path d="M109 126 Q100 110 120 98 Q140 110 131 126 Q122 141 109 126Z" />
       <path d="M120 111 V135 M110 136 H130" />
-      {[0, 1, 2, 3].map((index) => (
+      {finderSteps.map((_, index) => (
         <circle
           key={index}
           cx="120"
           cy="14"
           r="5"
-          transform={`rotate(${index * 90} 120 120)`}
+          transform={`rotate(${index * (360 / finderSteps.length)} 120 120)`}
           className={index < completed ? "is-complete" : ""}
         />
       ))}
@@ -79,7 +85,10 @@ export function BraceletFinder() {
   const [notice, setNotice] = useState("");
   const focusAfterStep = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const result = recommendBracelets(answers, collections);
+  const result = recommendBracelets(
+    onePrice ? { ...answers, budget: "open" } : answers,
+    collections,
+  );
   const question = finderSteps[step];
   const showingResults = step === finderSteps.length;
   const completed = finderSteps.filter((item) => answers[item.key]).length;
@@ -89,8 +98,10 @@ export function BraceletFinder() {
       const stored = window.sessionStorage.getItem(FINDER_SESSION_KEY);
       const saved = parseFinderSession(stored);
       if (saved) {
-        setAnswers(saved.answers);
-        setStep(saved.step);
+        setAnswers(
+          onePrice ? { ...saved.answers, budget: undefined } : saved.answers,
+        );
+        setStep(Math.min(saved.step, finderSteps.length));
         setNotice("Your choices from this tab have been restored.");
       } else if (stored) {
         window.sessionStorage.removeItem(FINDER_SESSION_KEY);
@@ -136,7 +147,7 @@ export function BraceletFinder() {
     setNotice(
       next === finderSteps.length
         ? "Your recommendations are ready."
-        : `Step ${next + 1} of 4: ${finderSteps[next].name}.`,
+        : `Step ${next + 1} of ${finderSteps.length} · ${finderSteps[next].name}.`,
     );
   }
 
@@ -178,12 +189,18 @@ export function BraceletFinder() {
           <h1>
             Find your <em>stone.</em>
           </h1>
-          <p>Four quick questions about intention, colour, style and price.</p>
+          <p>
+            {onePrice
+              ? "Three questions about intention, colour and style. Every bracelet is " +
+                money([...readyPrices][0]) +
+                "."
+              : "Four questions about intention, colour, style and price."}
+          </p>
           <FinderSeal completed={completed} />
           <p className="ritual-finder-philosophy">
-            The meaning is a reminder.
-            <br />
-            The direction is yours.
+            <Link to="/rashi" className="ps-line">
+              Choose by Rashi or birth number →
+            </Link>
           </p>
         </header>
 
@@ -191,7 +208,14 @@ export function BraceletFinder() {
           className="ritual-finder-workspace"
           aria-label="Bracelet finder"
         >
-          <ol className="ritual-finder-steps" aria-label="Your progress">
+          <ol
+            className="ritual-finder-steps"
+            style={{
+              gridTemplateColumns:
+                "repeat(" + finderSteps.length + ",minmax(0,1fr))",
+            }}
+            aria-label="Your progress"
+          >
             {finderSteps.map((item, index) => (
               <li
                 key={item.key}
@@ -220,13 +244,13 @@ export function BraceletFinder() {
           <div className="ritual-finder-panel" key={step}>
             <p className="ritual-finder-eyebrow">
               {showingResults
-                ? "Your considered shortlist"
-                : `Step ${step + 1} of 4`}
+                ? "Your shortlist"
+                : `Step ${step + 1} of ${finderSteps.length}`}
             </p>
             <h2 ref={heading} tabIndex={-1} id="finder-question">
               {showingResults
                 ? result.status === "ready"
-                  ? "Your bracelet edit."
+                  ? "Three stones to explore."
                   : "Let’s keep your budget."
                 : question.title}
             </h2>
@@ -291,7 +315,9 @@ export function BraceletFinder() {
                     disabled={!loaded || !answers[question.key]}
                     onClick={() => goToStep(step + 1)}
                   >
-                    {step === 3 ? "Find my bracelet" : "Continue"}
+                    {step === finderSteps.length - 1
+                      ? "Find my bracelet"
+                      : "Continue"}
                     <ArrowRight size={18} aria-hidden="true" />
                   </button>
                 </div>
@@ -377,9 +403,9 @@ export function BraceletFinder() {
                     <button
                       type="button"
                       className="ritual-finder-primary"
-                      onClick={() => goToStep(3)}
+                      onClick={() => goToStep(finderSteps.length - 1)}
                     >
-                      Review budget <ArrowRight size={17} aria-hidden="true" />
+                      Review choices <ArrowRight size={17} aria-hidden="true" />
                     </button>
                     <Link to="/collections">
                       Browse the collection without a recommendation
@@ -390,8 +416,8 @@ export function BraceletFinder() {
                   <summary>How these suggestions are chosen</summary>
                   <p>
                     Your intention carries the most weight. Colour and style
-                    help narrow the choice to three bracelets within your
-                    budget. Check the product page for bead size and fit.
+                    help narrow your choice to three bracelets. Check the
+                    product page for bead size and fit.
                   </p>
                 </details>
               </>

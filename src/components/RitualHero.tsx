@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowDownRight, Check, Gift } from "lucide-react";
 import { ritualKit } from "@/data/ritual-kit";
 import { useI18n } from "@/lib/i18n";
-import { OpeningRitual } from "./OpeningRitual";
+
 import {
   cataloguePhotos,
   originalPhotoSrcSet,
@@ -72,18 +72,14 @@ export function RitualHero() {
             </Link>
           </div>
           <p className="ritual-hero-caption">
-            A considered match, in four choices.
+            Three questions to narrow your choice.
           </p>
         </div>
         <div className="ritual-scene">
           <div className="ritual-scene-halo" aria-hidden="true" />
-          <OpeningRitual
-            variant="atelier"
-            image={heroPhoto.image}
+          <img
+            src={heroPhoto.image}
             srcSet={originalPhotoSrcSet(heroPhoto.image)}
-            imageHeight={1707}
-            photoFit="cover"
-            productSlug="tiger-eye"
             alt={heroPhoto.imageAlts[0]}
           />
           <div className="ritual-atmosphere">

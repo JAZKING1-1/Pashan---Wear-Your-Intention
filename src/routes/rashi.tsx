@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { RashiExperience } from "@/components/rakhi/RashiExperience";
+import { pageHead } from "@/lib/discovery";
 import { findRashi } from "@/data/rashi-catalogue";
 export const Route = createFileRoute("/rashi")({
   validateSearch: (search: Record<string, unknown>): { sign?: string } => ({
@@ -9,16 +10,12 @@ export const Route = createFileRoute("/rashi")({
         ? search.sign
         : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Rashi Collection · Introductory ₹899 — PASHAN" },
-      {
-        name: "description",
-        content:
-          "All 12 zodiac cord Rakhis, with real product photographs. Introductory ₹899 per piece; availability confirmed on enquiry.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/rashi",
+      "Choose a Bracelet by Rashi or Birth Number | Pashan",
+      "Pick a known Rashi or use your birth day to find your Mulank. Browse Pashan gemstone bracelets and twelve woven zodiac Rakhis from Haridwar.",
+    ),
   component: RashiPage,
 });
 function RashiPage() {
@@ -29,7 +26,11 @@ function RashiPage() {
       <RashiExperience
         sign={sign}
         onSignChange={(next) => {
-          void navigate({ search: { sign: next }, resetScroll: false });
+          void navigate({
+            search: { sign: next },
+            resetScroll: false,
+            replace: true,
+          });
         }}
       />
     </SiteLayout>

@@ -103,9 +103,25 @@ const signs = [
     "Let one moment today be unhurried.",
   ],
 ] as const;
+// The stone suggestion is a separate item from the zodiac cord in each photo.
+export const signStones = {
+  aries: "tiger-eye",
+  taurus: "hematite",
+  gemini: "green-quartz",
+  cancer: "dhan-yog",
+  leo: "pyrite",
+  virgo: "hematite",
+  libra: "amethyst",
+  scorpio: "lava",
+  sagittarius: "green-quartz",
+  capricorn: "pyrite",
+  aquarius: "tiger-eye",
+  pisces: "amethyst",
+} as const;
 export const rashiCatalogue = signs.map(
   ([slug, name, hindi, symbol, intention, reflection]) => ({
     slug,
+    suggestedStone: signStones[slug],
     name,
     hindi,
     symbol: symbol + "\uFE0E",

@@ -1,20 +1,56 @@
-/* The river print is scenery. The linked portraits and shop copy remain separate. */
-.ps-news span {
-  color: #ffb66e;
-  font-size: 13px;
-  line-height: 1;
+/* Deep espresso for the brand and guidance, warm ivory at points of purchase. */
+.ps-shell,
+.ps-panel {
+  --night: #20100c;
+  --ember: #f6b470;
+  --bronze: #c88c58;
+  --pale: #f6e5cf;
+  --line-light: #ffdcaa40;
 }
 .ps-news {
   gap: 14px;
+  background: #e9b886;
+  color: #30170e;
+  font-weight: 500;
+}
+.ps-news span {
+  font-size: 12px;
+  line-height: 1;
+  color: #713310;
 }
 .ps-news svg {
   margin-left: -7px;
 }
 .ps-nav {
-  border-color: #b48d5244;
+  background: var(--night);
+  color: var(--paper);
+  border-color: var(--line-light);
 }
-.ps-nav nav a:hover {
-  text-decoration-color: var(--copper);
+.ps-wordmark img {
+  filter: brightness(0) saturate(100%) invert(89%) sepia(23%) saturate(723%)
+    hue-rotate(329deg) brightness(101%);
+}
+.ps-nav nav a {
+  transition: color 0.22s;
+}
+.ps-nav nav a:hover,
+.ps-nav nav a[aria-current="page"] {
+  color: var(--ember);
+  text-decoration-color: var(--bronze);
+}
+.ps-nav button b {
+  color: var(--night);
+  background: var(--ember);
+}
+.ps-shell :is(.ps-nav, .river-cover, .stone-guide) :focus-visible {
+  outline-color: #ffc47b;
+}
+.ps-foot,
+.ps-foot select {
+  background: var(--night);
+}
+.ps-foot {
+  border-top: 1px solid var(--bronze);
 }
 .ps-store :is(h1, h2) em {
   color: var(--terracotta);
@@ -23,169 +59,238 @@
   color: var(--terracotta);
 }
 .ps-store .ps-btn {
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .ps-store .ps-line:hover {
   color: var(--terracotta);
 }
+.ps-store :is(.river-cover, .stone-guide) .ps-line:hover {
+  color: var(--ember);
+}
+.ps-store :is(.river-cover, .stone-guide) .ps-btn {
+  color: var(--night);
+  background: #f3b06b;
+  border: 1px solid #ffcb93;
+  min-height: 52px;
+  transition:
+    background 0.24s,
+    transform 0.24s;
+}
+.ps-store :is(.river-cover, .stone-guide) .ps-btn:hover {
+  background: #ffce99;
+  transform: translateY(-2px);
+}
 .river-cover {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
   position: relative;
   isolation: isolate;
-  display: grid;
-  align-items: center;
-  grid-template-columns: 39% 31%;
-  justify-content: center;
-  padding: clamp(46px, 4vw, 80px) 0 clamp(60px, 5.5vw, 104px);
-  min-height: clamp(528px, 46.5vw, 850px);
-  background: #fdf4e7 url("/images/print/haridwar.webp") center / 109% 100%
-    no-repeat;
-  border-bottom: 1px solid var(--gold-ink);
+  background: linear-gradient(113deg, #20100c, #35190f 58%, #20100c);
+  color: var(--paper);
+  border-bottom: 1px solid #bf885756;
 }
 .river-lead {
-  justify-self: start;
   position: relative;
-  padding-bottom: 1vw;
+  z-index: 1;
+  pointer-events: none;
+  grid-column: 1;
+  grid-row: 1;
+  width: 113%;
+  padding: clamp(54px, 5.8vw, 110px) 0 clamp(64px, 6.5vw, 124px) 17%;
+}
+.river-lead a {
+  pointer-events: auto;
 }
 .river-lead .ps-cap {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: clamp(10px, 0.75vw, 13px);
-  letter-spacing: 0.17em;
+  gap: 15px;
+  color: var(--ember);
+  letter-spacing: 0.22em;
 }
 .river-lead .ps-cap::before {
   content: "";
-  display: block;
-  width: 32px;
+  width: 39px;
   height: 1px;
-  background: var(--copper);
+  background: var(--bronze);
 }
 .river-lead h1 {
-  font-size: clamp(76px, 7.65vw, 156px);
-  font-weight: 500;
-  letter-spacing: -0.056em;
+  font-size: clamp(82px, 8.1vw, 157px);
+  letter-spacing: -0.06em;
   line-height: 0.91;
-  margin: 1.5vw 0 1.8vw;
+  margin: clamp(23px, 2vw, 44px) 0 clamp(24px, 2.4vw, 46px);
 }
 .river-lead h1 em {
-  letter-spacing: -0.046em;
+  color: var(--ember);
+  letter-spacing: -0.045em;
 }
 .river-lead p {
-  max-width: 36ch;
-  line-height: 1.65;
-  color: #543327;
-  font-size: clamp(15px, 1.16vw, 20px);
-  margin: 0 0 clamp(24px, 2.2vw, 40px);
+  max-width: 38ch;
+  margin: 0 0 clamp(26px, 2.5vw, 48px);
+  line-height: 1.72;
+  color: #f1dfcf;
+  font-size: clamp(15px, 1.17vw, 21px);
   text-wrap: pretty;
 }
 .river-lead > div {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 2.1vw, 40px);
+  gap: clamp(20px, 2.1vw, 40px);
 }
 .river-frame {
-  width: 100%;
-  max-width: 590px;
-  aspect-ratio: 0.855;
+  grid-column: 1/3;
+  grid-row: 1;
+  justify-self: end;
+  width: 61%;
+  align-self: stretch;
   position: relative;
-  border-radius: 50% 50% 3px 3px / 43% 43% 3px 3px;
-  background: #fff6e6;
-  border: 1px solid var(--gold-ink);
-  padding: clamp(6px, 0.6vw, 11px);
-  box-shadow: 0 10px 28px #582f1420;
+  isolation: isolate;
+  min-height: clamp(526px, 46vw, 822px);
+  overflow: hidden;
   touch-action: pan-y pinch-zoom;
-  justify-self: center;
-}
-.river-frame::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1px solid #b48d5299;
-  border-radius: inherit;
-  pointer-events: none;
 }
 .river-portrait {
-  overflow: hidden;
-  display: block;
   position: absolute;
-  inset: clamp(6px, 0.6vw, 11px);
-  border-radius: inherit;
-  background: #dbbd91;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #0002 7%,
+    #000c 29%,
+    #000 47%
+  );
+}
+.river-portrait:focus-visible {
+  outline-offset: -6px;
+}
+.river-portrait:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #190d0ae8, transparent 28%),
+    linear-gradient(156deg, #27120d44, transparent 64%);
+  pointer-events: none;
 }
 .river-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 58%;
-  animation: ps-in 0.35s ease-out;
+  object-position: 50% 63%;
+  animation: stone-arrive 0.55s ease-out both;
+  transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-.river-sun {
-  position: absolute;
-  top: -2%;
-  right: -10%;
-  width: 34%;
-  pointer-events: none;
-  transform: rotate(9deg);
-  filter: drop-shadow(1px 3px 1px #602a1533);
-  transition: transform 0.6s ease;
-}
-.river-frame:hover .river-sun {
-  transform: rotate(-4deg);
+@keyframes stone-arrive {
+  from {
+    opacity: 0.45;
+    transform: scale(1.026);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .river-controls {
   position: absolute;
-  inset: auto clamp(6px, 0.6vw, 11px) clamp(6px, 0.6vw, 11px);
-  padding: 17% 5% 4%;
-  color: #fffdf6;
-  background: linear-gradient(transparent, #140d07c9);
+  inset: auto 6% 5% 23%;
   display: flex;
-  gap: 9px;
+  gap: 16px;
   align-items: center;
-  justify-content: flex-start;
-  pointer-events: none;
+  justify-content: space-between;
+  color: var(--paper);
+  text-shadow: 0 1px 5px #140b08;
 }
 .river-controls a,
+.river-controls > div,
 .river-controls button {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  pointer-events: auto;
+  gap: 9px;
 }
 .river-controls a {
-  margin-right: auto;
-  gap: 10px;
-  font: 500 clamp(25px, 1.95vw, 38px)/1 var(--type);
-  letter-spacing: -0.025em;
-}
-.river-controls a svg {
-  align-self: flex-start;
-  margin-top: 4px;
-}
-.river-controls small {
-  display: block;
-  font:
-    500 9px/1.4 Inter,
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  margin-top: 6px;
+  font: 500 clamp(23px, 1.95vw, 39px)/1.25 var(--type);
+  letter-spacing: -0.02em;
+  min-height: 44px;
 }
 .river-controls button {
-  width: 42px;
-  height: 42px;
+  min-height: 44px;
+  position: relative;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 32px;
+  padding-inline: 14px;
+  background: #22100bb3;
+  border: 1px solid #ffead750;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.river-controls button span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #edc498;
   border-radius: 50%;
-  justify-content: center;
-  border: 1px solid #fffa;
-  background: #32170f24;
-  transition: background 0.25s;
+}
+.river-controls button[aria-pressed="true"] {
+  background: #29140ffd;
+  border-color: var(--ember);
+  color: #ffcc96;
+}
+.river-controls button[aria-pressed="true"] span {
+  background: var(--ember);
+  box-shadow: 0 0 9px #ffc57c88;
 }
 .river-controls button:hover {
-  background: #32170f91;
+  border-color: var(--paper);
 }
-.river-controls :focus-visible {
-  outline-color: white;
+/* Etched orbits behind the image, with one small moving highlight per selection. */
+.river-sky {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  color: #ebb270;
+  pointer-events: none;
+}
+.river-sky .glint {
+  transition: transform 1.05s cubic-bezier(0.17, 0.7, 0.38, 1);
+  transform-origin: 390px 306px;
+}
+.river-frame:has(button:last-child[aria-pressed="true"]) .glint {
+  transform: rotate(27deg);
 }
 .river-cover + .ps-wrap {
-  padding-top: clamp(46px, 4.75vw, 100px);
+  padding-block: clamp(52px, 5.5vw, 105px);
+}
+.ps-grid article .catalogue-photo > img {
+  transition: scale 0.6s cubic-bezier(0.17, 0.7, 0.38, 1);
+}
+.ps-grid article .catalogue-photo {
+  background: #eadcca;
+}
+.ps-grid button:active {
+  transform: scale(0.9);
+}
+.ps-grid article h3 {
+  transition: color 0.3s;
+}
+.ps-grid article:hover h3 {
+  color: var(--terracotta);
+}
+@media (hover: hover) and (pointer: fine) {
+  .river-portrait:hover img {
+    scale: 1.033;
+  }
+  .ps-grid article:hover .catalogue-photo > img {
+    scale: 1.043;
+  }
+  .river-postcard:hover img:last-child {
+    transform: rotate(0deg) scale(1.035);
+  }
 }
 .ps-item small {
   color: var(--terracotta);
@@ -243,118 +348,78 @@
   max-width: 570px;
   box-shadow: 0 18px 32px #1f1b0c42;
   border: clamp(6px, 0.75vw, 12px) solid var(--paper);
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
+  transition: transform 0.6s ease;
 }
 .ps-split {
   background: #f8ecdc;
 }
-.ps-store .ps-teaser {
-  background: var(--espresso);
-  padding-block: clamp(48px, 5vw, 105px);
-  border-block: 1px solid var(--gold-ink);
+
+.ps-copy .ps-kit {
+  background: #f8ead8;
 }
-.ps-teaser > div:first-child {
-  max-width: 55%;
+.ps-moments {
+  max-width: none;
+  background: #311810;
+  color: var(--paper);
 }
-.ps-store .ps-teaser h2 em,
-.ps-teaser .ps-line:hover {
-  color: #ffad66;
+.ps-moments .ps-cap,
+.ps-moments h2 em,
+.ps-moments a span:last-child svg {
+  color: var(--ember);
 }
-.river-cards {
-  position: relative;
-  width: clamp(125px, 12vw, 210px);
-  aspect-ratio: 0.7;
-  margin-right: 11%;
-  flex-shrink: 0;
-  font-family: var(--type);
+.ps-moments a {
+  border-color: var(--line-light);
+  transition: color 0.2s;
 }
-.river-cards span {
-  position: absolute;
-  inset: 0;
-  font-size: clamp(44px, 4.4vw, 82px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-align: center;
-  display: grid;
-  place-items: center;
-  background-color: #f4dfcf;
-  color: #792f15;
-  border-radius: 7px;
-  box-shadow: 0 10px 17px #16080242;
-  outline: 1px solid currentColor;
-  outline-offset: -7px;
-  transition: transform 0.42s ease;
+.ps-moments a:hover {
+  color: var(--ember);
 }
-.river-cards span::before,
-.river-cards span::after {
-  content: "✦";
-  font:
-    400 0.38em Georgia,
-    serif;
+.ps-moments a svg {
+  transition: transform 0.3s;
 }
-.river-cards span:first-child {
-  padding-right: 27%;
-  transform: translate(-62%, 7%) rotate(-16deg);
-}
-.river-cards span:nth-child(2) {
-  z-index: 1;
-  color: var(--espresso);
-  background-color: var(--orange);
-  transform: translateY(-4%) rotate(4deg);
-}
-.river-cards span:last-child {
-  padding-left: 27%;
-  color: #613923;
-  background-color: #f7c978;
-  transform: translate(65%, 6%) rotate(19deg);
-}
-.ps-teaser:hover .river-cards span:nth-child(2) {
-  transform: translateY(-10%);
+.ps-moments a:hover svg {
+  transform: translate(3px, -3px);
 }
 @media (max-width: 1080px) {
-  .river-cover {
-    grid-template-columns: 45% 34%;
-    background-size: 122% 100%;
-    padding-block: 52px 68px;
-    min-height: 490px;
+  .river-lead {
+    padding-left: 10%;
+    width: 110%;
   }
   .river-lead h1 {
-    font-size: 8.7vw;
-    margin: 21px 0;
-  }
-  .river-lead > div {
-    gap: 17px;
+    font-size: 8.5vw;
   }
   .river-lead p {
     max-width: 32ch;
-    font-size: 15px;
   }
   .river-lead .ps-btn {
-    padding-inline: 18px;
-    gap: 12px;
-    min-height: 49px;
+    padding-inline: 17px;
+    gap: 10px;
   }
-  .river-lead .ps-line {
-    font-size: 13px;
+  .river-lead > div {
+    gap: 18px;
   }
-  .river-lead .ps-cap {
-    font-size: 9px;
-    gap: 8px;
+  .river-frame {
+    min-height: 485px;
+    width: 58%;
   }
   .river-controls {
-    gap: 6px;
-  }
-  .river-controls button {
-    width: 38px;
-    height: 38px;
+    inset: auto 5% 5% 17%;
+    gap: 8px;
   }
   .river-controls a {
-    font-size: 24px;
-    gap: 5px;
+    font-size: 22px;
   }
-  .river-cards {
-    margin-right: 12%;
+  .river-controls button {
+    font-size: 11px;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .river-controls > div {
+    gap: 6px;
+  }
+  .river-sky {
+    display: none;
   }
 }
 @media (max-width: 760px) {
@@ -362,142 +427,242 @@
     gap: 8px;
   }
   .river-cover {
-    --frame: clamp(235px, 71vw, 347px);
     display: flex;
     flex-direction: column;
-    background: #fdf4e7;
-    text-align: center;
-    padding: 31px 0 36px;
-    gap: 32px;
-    min-height: 0;
-  }
-  /* Use both banks of the wide print on narrow screens without compressing it. */
-  .river-cover::before,
-  .river-cover::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 60%;
-    height: calc(var(--frame) * 1.39);
-    bottom: 0;
-    background: url("/images/print/haridwar.webp") left bottom / auto 100%
-      no-repeat;
-    mask-image: linear-gradient(transparent, #000 27%);
-  }
-  .river-cover::before {
-    left: 0;
-  }
-  .river-cover::after {
-    right: 0;
-    background-position: right bottom;
-    width: 55%;
-    mask-image:
-      linear-gradient(transparent, #000 27%),
-      linear-gradient(to right, transparent, #000 19%);
-    mask-composite: intersect;
+    background: var(--night);
+    overflow: hidden;
   }
   .river-frame {
-    width: var(--frame);
-    aspect-ratio: 0.914;
-    text-align: left;
+    order: -1;
+    width: 100%;
+    min-height: 0;
+    height: clamp(301px, 85vw, 433px);
   }
-  .river-sun {
-    width: 32%;
-    right: -12%;
-    top: 0;
+  .river-portrait {
+    mask-image: linear-gradient(to bottom, #000 65%, #000d 77%, transparent);
+  }
+  .river-portrait img {
+    object-position: 50% 62%;
   }
   .river-controls {
-    padding: 17% 5% 5%;
+    inset: auto 5.3% 4% 5.3%;
+    gap: 8px;
   }
-  .river-controls small {
-    font-size: 8.5px;
-    margin-top: 5px;
+  .river-controls a {
+    font-size: clamp(20px, 5.7vw, 25px);
+    gap: 4px;
+  }
+  .river-controls button {
+    min-height: 40px;
+    padding-inline: 11px;
+  }
+  .river-controls button span {
+    width: 6px;
+    height: 6px;
   }
   .river-lead {
-    padding: 0 10px;
+    width: 100%;
+    padding: 18px 6% 38px;
   }
-  .ps-store .river-lead .ps-cap {
-    justify-content: center;
-    letter-spacing: 0.15em;
+  .river-lead .ps-cap {
     font-size: 9px;
+    gap: 10px;
   }
-  .river-lead .ps-cap::before,
-  .river-lead .ps-cap::after {
-    content: "";
-    height: 1px;
-    width: 18px;
-    background: var(--copper);
+  .river-lead .ps-cap::before {
+    width: 22px;
   }
   .river-lead h1 {
-    font-size: clamp(56px, 15.5vw, 80px);
-    margin: 13px auto 16px;
-    line-height: 0.91;
+    font-size: clamp(56px, 15vw, 80px);
+    margin: 12px 0 17px;
+    line-height: 0.93;
   }
   .river-lead p {
     font-size: 14px;
-    line-height: 1.58;
-    max-width: 33ch;
-    margin: 0 auto 20px;
-    text-wrap: balance;
+    line-height: 1.6;
+    margin-bottom: 21px;
+    max-width: 42ch;
   }
   .river-lead > div {
-    justify-content: center;
-    gap: 22px;
+    gap: 24px;
   }
-  .river-lead .ps-btn {
-    min-height: 47px;
+  .river-lead .ps-btn,
+  .river-lead .ps-line {
     font-size: 13px;
-    gap: 13px;
+  }
+  .ps-store .river-lead .ps-btn {
+    min-height: 48px;
   }
   .river-cover + .ps-wrap {
-    padding-top: 38px;
+    padding-block: 39px;
   }
   .river-postcard {
     min-height: 0;
-    aspect-ratio: 1.17;
+    aspect-ratio: 1.26;
   }
   .river-postcard img:last-child {
-    width: 63%;
-  }
-  .ps-store .ps-teaser {
-    display: block;
-    padding: 46px 7% 54px;
-    text-align: center;
-  }
-  .ps-teaser > div:first-child,
-  .ps-teaser h2 {
-    max-width: none;
-  }
-  .ps-teaser p {
-    max-width: 31ch;
-    margin: 18px auto;
-  }
-  .ps-teaser h2 {
-    font-size: clamp(35px, 9.2vw, 51px);
-  }
-  .river-cards {
-    margin: 36px auto 0;
-    width: clamp(91px, 26vw, 128px);
-  }
-  .river-cards span {
-    font-size: clamp(32px, 10vw, 46px);
+    width: 62%;
   }
   .ps-grid button {
     width: 39px;
     height: 39px;
   }
+  .ps-news {
+    font-size: 10px;
+  }
 }
-@media (max-width: 360px) {
+@media (max-width: 372px) {
+  .river-controls button span {
+    display: none;
+  }
+  .river-controls button {
+    padding-inline: 9px;
+  }
   .river-lead > div {
-    gap: 15px;
+    gap: 14px;
   }
   .river-lead .ps-btn {
     padding-inline: 14px;
   }
-  .river-sun {
-    right: -9%;
+  .river-controls {
+    inset-inline: 4.4%;
   }
-  .river-controls a {
-    font-size: 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .river-portrait:hover img,
+  .ps-grid article:hover .catalogue-photo > img {
+    scale: 1;
+  }
+  .river-postcard:hover img:last-child {
+    transform: rotate(-3deg);
+  }
+  .ps-store .ps-btn:hover {
+    transform: none;
+  }
+}
+
+.dusk-story .river-lead h1 {
+  font-size: clamp(66px, 6.6vw, 137px);
+}
+.dusk-promise {
+  background: var(--paper) url("/images/print/haridwar.webp") center bottom/100%
+    100% no-repeat;
+  padding: 6vw 20% 9vw;
+  text-align: center;
+}
+.dusk-promise h2 {
+  max-width: 20ch;
+  margin: auto;
+}
+.dusk-promise p {
+  margin-inline: auto;
+  line-height: 1.7;
+}
+.ps-store .dusk-shop {
+  padding-top: 0;
+}
+.dusk-shop .ps-title {
+  position: relative;
+  isolation: isolate;
+  background: var(--night);
+  color: var(--paper);
+  padding-block: clamp(33px, 4vw, 60px);
+  margin-bottom: 28px;
+}
+.dusk-shop .ps-title:before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw;
+  z-index: -1;
+  background: radial-gradient(ellipse at 52% 100%, #492515, var(--night) 52%);
+}
+.ps-store .dusk-shop .ps-title :is(.ps-cap, em),
+.ps-store .dusk-shop .ps-title .ps-line:hover,
+.ps-store .ps-moments .dusk-journal:hover {
+  color: var(--ember);
+}
+.dusk-shop .ps-title h1 {
+  font-size: clamp(42px, 5vw, 78px);
+}
+.dusk-shop .ps-title .ps-cap {
+  margin-bottom: 9px;
+}
+.dusk-shop .ps-filters {
+  margin: 17px 0 24px;
+}
+.dusk-shop .ps-filters button {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.dusk-shop .ps-grid article {
+  animation: stone-arrive 0.35s ease both;
+}
+.ps-nav button b {
+  animation: bag-mark 0.32s ease-out;
+}
+@keyframes bag-mark {
+  from {
+    transform: scale(0.68);
+  }
+  60% {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.ps-store .ps-moments .dusk-journal {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+  margin-top: 18px;
+  border-top: 0;
+  color: var(--pale);
+}
+@media (max-width: 760px) {
+  .dusk-shop .ps-title {
+    padding-block: 28px 23px;
+    margin-bottom: 19px;
+  }
+  .dusk-shop .ps-title h1 {
+    font-size: clamp(32px, 9.3vw, 47px);
+  }
+  .dusk-shop .ps-title .ps-line {
+    margin-top: 8px;
+  }
+  .dusk-shop .ps-filters {
+    gap: 7px 5px;
+    margin: 14px 0 20px;
+  }
+  .dusk-shop .ps-filters button {
+    padding: 8px 10px;
+    font-size: 12px;
+    min-height: 39px;
+  }
+  .dusk-shop > p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .dusk-story .river-lead h1 {
+    font-size: clamp(47px, 13vw, 72px);
+  }
+  .dusk-promise {
+    padding: 43px 6% 26vw;
+    background-color: #fdf4e7;
+    background-size: 100% 36vw;
+  }
+  .dusk-promise p {
+    max-width: 34ch;
+    font-size: 14px;
+  }
+  .river-sky {
+    display: block;
+    opacity: 0.7;
+    transform: rotate(18deg);
+    height: 110%;
+    width: 110%;
+    left: -5%;
+    top: -6%;
   }
 }

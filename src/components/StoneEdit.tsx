@@ -81,27 +81,3 @@ export function RitualBox() {
     </section>
   );
 }
-export function NumberTeaser() {
-  return (
-    <section className="ps-teaser">
-      <div>
-        <span className="ps-cap">The angel number finder</span>
-        <h2>
-          What’s your <em>number?</em>
-        </h2>
-        <p>
-          Enter your birthday to find your number and a little reminder you can
-          share.
-        </p>
-        <Link to="/angel-number" className="ps-line">
-          Reveal my number <ArrowRight size={16} />
-        </Link>
-      </div>
-      <div aria-hidden="true" className="river-cards">
-        <span>111</span>
-        <span>888</span>
-        <span>333</span>
-      </div>
-    </section>
-  );
-}
