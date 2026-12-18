@@ -14,6 +14,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as RitualsRouteImport } from './routes/rituals'
 import { Route as RashiRouteImport } from './routes/rashi'
 import { Route as RakhiRouteImport } from './routes/rakhi'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as FindYourBraceletRouteImport } from './routes/find-your-bracelet'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -53,6 +54,11 @@ const RashiRoute = RashiRouteImport.update({
 const RakhiRoute = RakhiRouteImport.update({
   id: '/rakhi',
   path: '/rakhi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/find-your-bracelet': typeof FindYourBraceletRoute
   '/journal': typeof JournalRoute
+  '/privacy': typeof PrivacyRoute
   '/rakhi': typeof RakhiRouteWithChildren
   '/rashi': typeof RashiRoute
   '/rituals': typeof RitualsRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/find-your-bracelet': typeof FindYourBraceletRoute
   '/journal': typeof JournalRoute
+  '/privacy': typeof PrivacyRoute
   '/rakhi': typeof RakhiRouteWithChildren
   '/rashi': typeof RashiRoute
   '/rituals': typeof RitualsRoute
@@ -186,6 +194,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/find-your-bracelet': typeof FindYourBraceletRoute
   '/journal': typeof JournalRoute
+  '/privacy': typeof PrivacyRoute
   '/rakhi': typeof RakhiRouteWithChildren
   '/rashi': typeof RashiRoute
   '/rituals': typeof RitualsRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/find-your-bracelet'
     | '/journal'
+    | '/privacy'
     | '/rakhi'
     | '/rashi'
     | '/rituals'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/find-your-bracelet'
     | '/journal'
+    | '/privacy'
     | '/rakhi'
     | '/rashi'
     | '/rituals'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/find-your-bracelet'
     | '/journal'
+    | '/privacy'
     | '/rakhi'
     | '/rashi'
     | '/rituals'
@@ -277,6 +289,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FindYourBraceletRoute: typeof FindYourBraceletRoute
   JournalRoute: typeof JournalRoute
+  PrivacyRoute: typeof PrivacyRoute
   RakhiRoute: typeof RakhiRouteWithChildren
   RashiRoute: typeof RashiRoute
   RitualsRoute: typeof RitualsRoute
@@ -320,6 +333,13 @@ declare module '@tanstack/react-router' {
       path: '/rakhi'
       fullPath: '/rakhi'
       preLoaderRoute: typeof RakhiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -478,6 +498,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FindYourBraceletRoute: FindYourBraceletRoute,
   JournalRoute: JournalRoute,
+  PrivacyRoute: PrivacyRoute,
   RakhiRoute: RakhiRouteWithChildren,
   RashiRoute: RashiRoute,
   RitualsRoute: RitualsRoute,

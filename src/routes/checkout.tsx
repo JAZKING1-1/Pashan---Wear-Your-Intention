@@ -96,6 +96,7 @@ function CheckoutPage() {
   const createOrder = useServerFn(createRazorpayOrder);
   const verifyPayment = useServerFn(verifyRazorpayPayment);
   const [placed, setPlaced] = useState(false);
+  const [emailAccepted, setEmailAccepted] = useState(false);
   const [status, setStatus] = useState<PaymentStatus>("idle");
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmedPaymentId, setConfirmedPaymentId] = useState<string | null>(
@@ -200,6 +201,7 @@ function CheckoutPage() {
           })
             .then((result) => {
               setConfirmedPaymentId(result.orderId + " / " + result.paymentId);
+              setEmailAccepted(result.emailAccepted);
               setStatus("paid");
               setPlaced(true);
               clear();
@@ -265,6 +267,12 @@ function CheckoutPage() {
             references below for order support. Our team will arrange dispatch
             to your delivery address.
           </p>
+          {emailAccepted && (
+            <p role="status">
+              Your order confirmation is on its way to the email you entered at
+              checkout.
+            </p>
+          )}
           {confirmedPaymentId ? (
             <p className="mt-4 text-xs uppercase tracking-[0.22em] text-[color:var(--muted-foreground)]">
               <span style={{ textTransform: "none", overflowWrap: "anywhere" }}>
@@ -368,9 +376,12 @@ function CheckoutPage() {
             </Section>
 
             <p className="text-center text-xs text-[color:var(--muted-foreground)]">
-              We save your address and contact details with your Razorpay order
-              for dispatch and order support. Pashan shares delivery details
-              with its shipping partner.
+              We store your contact and delivery details with your Razorpay
+              order for confirmation, dispatch and support. Our courier receives
+              the details needed to deliver your parcel.{" "}
+              <Link to="/privacy" className="underline">
+                Privacy and order information
+              </Link>
             </p>
           </div>
 

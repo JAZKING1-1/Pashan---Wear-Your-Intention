@@ -41,6 +41,10 @@ console.log("PASS · 7 products, 9 results and date handling");
 const network = globalThis.fetch;
 process.env.RAZORPAY_KEY_ID = "rzp_test_local_mock";
 process.env.RAZORPAY_KEY_SECRET = "local-only-" + Date.now();
+delete process.env.RESEND_API_KEY;
+delete process.env.PASHAN_ORDER_FROM;
+delete process.env.RAZORPAY_WEBHOOK_SECRET;
+delete process.env.PASHAN_TEST_RECIPIENT;
 const customer = {
   name: "Test Buyer",
   email: "test@example.com",
@@ -80,6 +84,10 @@ for (const input of [
   { lines, customer: { ...customer, address: "" } },
   { lines, customer: { ...customer, postal: "123" } },
   { lines, customer: { ...customer, contact: "unknown" } },
+  {
+    lines,
+    customer: { ...customer, email: "first@example.com,second@example.com" },
+  },
   { lines: [{ slug: "unknown", qty: 1 }], customer },
   { lines: [{ slug: "make-your-own", qty: 1 }], customer },
   {
@@ -131,6 +139,108 @@ for (const [field, value] of Object.entries({
 }
 console.log(
   "PASS · order validation, address handoff, discount, signature, captured payment and mismatch cases with mock data",
+);
+const { paymentWebhook, confirmationBody } =
+  await import("../src/lib/confirmation.server.ts");
+const webhookUrl = "http://localhost/api/razorpay/webhook";
+const signed = (event, secret = process.env.RAZORPAY_WEBHOOK_SECRET) => {
+  const body = JSON.stringify(event);
+  const sig = createHmac("sha256", secret).update(body).digest("hex");
+  return new Request(webhookUrl, {
+    method: "POST",
+    headers: { "X-Razorpay-Signature": sig },
+    body,
+  });
+};
+assert.equal(
+  (await paymentWebhook(new Request(webhookUrl, { method: "POST" }))).status,
+  503,
+);
+assert.equal((await verify(input)).emailAccepted, false);
+process.env.RESEND_API_KEY = "local-test-only";
+process.env.PASHAN_ORDER_FROM = "orders@example.com";
+process.env.RAZORPAY_WEBHOOK_SECRET = "local-test-webhook-key";
+const paid = {
+  ...posted,
+  id: order.orderId,
+  status: "paid",
+  amount_due: 0,
+  amount_paid: posted.amount,
+};
+payment.created_at = Math.floor(Date.now() / 1000);
+const event = {
+  event: "payment.captured",
+  payload: { payment: { entity: payment } },
+};
+const keys = new Set();
+let attempts = 0,
+  providerOffline = false;
+globalThis.fetch = async (url, options) => {
+  if (url === "https://api.razorpay.com/v1/payments/pay_test")
+    return Response.json(payment);
+  if (url === "https://api.razorpay.com/v1/orders/order_test")
+    return Response.json(paid);
+  assert.equal(url, "https://api.resend.com/emails");
+  attempts++;
+  if (providerOffline) return new Response(null, { status: 503 });
+  const message = JSON.parse(options.body);
+  assert.deepEqual(message.to, [customer.email]);
+  assert.equal(message.from, "Pashan <orders@example.com>");
+  assert.match(message.text, /Tiger Eye bracelet kit × 2/);
+  assert.match(message.html, /1,618.00/);
+  assert(
+    !options.body.includes(customer.address) &&
+      !options.body.includes(customer.contact),
+  );
+  assert.equal(options.headers["Idempotency-Key"], "pashan-order/order_test");
+  keys.add(options.headers["Idempotency-Key"]);
+  return Response.json({ id: "fake_resend_result" });
+};
+assert.equal((await verify(input)).emailAccepted, false);
+process.env.PASHAN_TEST_RECIPIENT = customer.email;
+assert.equal((await paymentWebhook(signed(event, "invalid"))).status, 401);
+assert.equal(
+  (await paymentWebhook(signed({ ...event, event: "payment.failed" }))).status,
+  204,
+);
+assert.equal(
+  (await paymentWebhook(signed({ ...event, padding: "a".repeat(65537) })))
+    .status,
+  413,
+);
+assert.equal((await paymentWebhook(new Request(webhookUrl))).status, 405);
+paid.notes.customer_email = "someone@example.com";
+process.env.PASHAN_TEST_RECIPIENT = paid.notes.customer_email;
+assert.equal((await verify(input)).emailAccepted, false);
+paid.notes.customer_email = customer.email;
+process.env.PASHAN_TEST_RECIPIENT = customer.email;
+for (const [obj, field, value] of [
+  [payment, "amount_refunded", 100],
+  [payment, "created_at", payment.created_at - 86400],
+  [paid, "amount", 100],
+  [paid.notes, "source", "other"],
+  [paid.notes, "items", "pyritex9"],
+]) {
+  const prev = obj[field];
+  obj[field] = value;
+  assert.equal((await paymentWebhook(signed(event))).status, 204);
+  obj[field] = prev;
+}
+assert.equal(attempts, 0);
+assert.equal((await paymentWebhook(signed(event))).status, 204);
+assert.equal((await verify(input)).emailAccepted, true);
+assert.equal(attempts, 2);
+assert.equal(keys.size, 1);
+providerOffline = true;
+const outcome = await verify(input);
+assert(outcome.verified && !outcome.emailAccepted);
+assert.equal((await paymentWebhook(signed(event))).status, 503);
+assert.match(
+  confirmationBody("order_example", 89900, ["Tiger Eye bracelet kit × 1"]).text,
+  /899.00/,
+);
+console.log(
+  "PASS · email guard, signed callback, webhook without a browser, replay, duplicate key, tampering, refund and provider outage",
 );
 globalThis.fetch = network;
 const base = process.argv[2];

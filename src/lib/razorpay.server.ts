@@ -3,6 +3,11 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 import { collections } from "@/data/products";
 import { calculateOfferDiscount, normalizeOfferCode } from "@/lib/offers";
+import {
+  singleMailbox,
+  receiptProof,
+  sendConfirmation,
+} from "./confirmation.server";
 
 const CURRENCY = "INR";
 const RAZORPAY_ORDERS_URL = "https://api.razorpay.com/v1/orders";
@@ -185,7 +190,7 @@ function safeCustomer(customer?: CheckoutCustomerInput) {
   const address = field(customer?.address, 240);
   if (
     !/^[6-9]\d{9}$/.test(contact) ||
-    !/^\S+@\S+\.\S+$/.test(email) ||
+    !singleMailbox(email) ||
     !/^[1-9]\d{5}$/.test(postal) ||
     address.length < 5
   )
@@ -214,6 +219,10 @@ export async function createTrustedRazorpayOrder(
   const { keyId, keySecret } = getRazorpayKeys();
   const checkout = buildTrustedCheckout(input.lines, input.offerCode);
   const customer = safeCustomer(input.customer);
+  const receipt = createReceiptId();
+  const items = checkout.items
+    .map((item) => item.slug + "x" + item.qty)
+    .join(",");
 
   const response = await fetch(RAZORPAY_ORDERS_URL, {
     method: "POST",
@@ -225,7 +234,7 @@ export async function createTrustedRazorpayOrder(
     body: JSON.stringify({
       amount: checkout.amount,
       currency: checkout.currency,
-      receipt: createReceiptId(),
+      receipt,
       notes: {
         brand: "PASHAN",
         source: "website_checkout",
@@ -238,9 +247,14 @@ export async function createTrustedRazorpayOrder(
         pin: customer.postal,
         country: "India",
         offer_code: checkout.offerCode ?? "none",
-        items: checkout.items
-          .map((item) => `${item.slug}x${item.qty}`)
-          .join(","),
+        items,
+        email_proof: receiptProof(
+          keySecret,
+          receipt,
+          checkout.amount,
+          customer.email,
+          items,
+        ),
       },
     }),
   });
@@ -344,8 +358,15 @@ export async function verifyTrustedRazorpayPayment(
     throw new Error(
       "This payment is still unconfirmed. Please contact Pashan before paying again.",
     );
+  // An email failure must never make a paid buyer retry the payment.
+  const confirmation = await sendConfirmation(
+    input.orderId,
+    payment.id,
+    payment,
+  ).catch(() => "retry");
   return {
     verified: true,
+    emailAccepted: confirmation === "accepted",
     paymentId: input.razorpay_payment_id,
     orderId: input.orderId,
   };

@@ -24,6 +24,7 @@ const stories = [
 ];
 const help = [
   ["Order help", "/track-order"],
+  ["Privacy & orders", "/privacy"],
   ["Contact us", "/contact"],
   ["Your bag", "/cart"],
 ];
