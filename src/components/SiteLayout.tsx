@@ -9,6 +9,7 @@ import { LuxurySearchOverlay } from "./LuxurySearchOverlay";
 import logo from "@/assets/pashan-logo-transparent.png";
 import "@/styles-navigation.css";
 import "@/storefront.css";
+import "@/river.css";
 
 const shop = [
   ["Bracelets", "/collections"],
@@ -52,8 +53,9 @@ function Header() {
   return (
     <>
       <Link className="ps-news" to="/" hash="ritual-kit">
-        Complimentary ritual kit with every bracelet <span>·</span> 100 ml Ganga
-        Jal <ArrowUpRight size={13} />
+        <span aria-hidden="true">✦</span> Complimentary ritual kit with 100 ml
+        Ganga Jal <span aria-hidden="true">✦</span>
+        <ArrowUpRight size={13} />
       </Link>
       <header className="ps-nav">
         <div>

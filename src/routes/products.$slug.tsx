@@ -90,15 +90,25 @@ function Piece({ p }: { p: Collection }) {
     lava: "362741",
   };
   const reference = report[p.slug];
+  const portrait = p.slug === "tiger-eye" || p.slug === "amethyst";
   const images = [
     p.image,
     setImage(p.slug),
+    ...(portrait ? ["/images/print/" + p.slug + ".webp"] : []),
     wristImage(p.slug),
     ...p.images.slice(1),
   ];
   const captions = [
     p.imageAlts[0],
     p.stone + " bracelet with the Pashan ritual kit",
+    ...(portrait
+      ? [
+          p.stone +
+            (p.slug === "amethyst"
+              ? " styled beside marigolds"
+              : " styled by the Ganga"),
+        ]
+      : []),
     p.stone + " styling example on wrist",
     ...p.imageAlts.slice(1),
   ];
@@ -127,7 +137,13 @@ function Piece({ p }: { p: Collection }) {
                   sizes="(max-width:760px) 95vw, 48vw"
                 />
               ) : (
-                <img src={images[slide]} alt={captions[slide]} />
+                <img
+                  className={
+                    portrait && slide === 2 ? "river-detail" : undefined
+                  }
+                  src={images[slide]}
+                  alt={captions[slide]}
+                />
               )}
               <button
                 aria-label="Previous photograph"

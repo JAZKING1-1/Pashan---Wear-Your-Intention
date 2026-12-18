@@ -1,0 +1,503 @@
+/* The river print is scenery. The linked portraits and shop copy remain separate. */
+.ps-news span {
+  color: #ffb66e;
+  font-size: 13px;
+  line-height: 1;
+}
+.ps-news {
+  gap: 14px;
+}
+.ps-news svg {
+  margin-left: -7px;
+}
+.ps-nav {
+  border-color: #b48d5244;
+}
+.ps-nav nav a:hover {
+  text-decoration-color: var(--copper);
+}
+.ps-store :is(h1, h2) em {
+  color: var(--terracotta);
+}
+.ps-store .ps-cap {
+  color: var(--terracotta);
+}
+.ps-store .ps-btn {
+  border-radius: 4px;
+}
+.ps-store .ps-line:hover {
+  color: var(--terracotta);
+}
+.river-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 39% 31%;
+  justify-content: center;
+  padding: clamp(46px, 4vw, 80px) 0 clamp(60px, 5.5vw, 104px);
+  min-height: clamp(528px, 46.5vw, 850px);
+  background: #fdf4e7 url("/images/print/haridwar.webp") center / 109% 100%
+    no-repeat;
+  border-bottom: 1px solid var(--gold-ink);
+}
+.river-lead {
+  justify-self: start;
+  position: relative;
+  padding-bottom: 1vw;
+}
+.river-lead .ps-cap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(10px, 0.75vw, 13px);
+  letter-spacing: 0.17em;
+}
+.river-lead .ps-cap::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--copper);
+}
+.river-lead h1 {
+  font-size: clamp(76px, 7.65vw, 156px);
+  font-weight: 500;
+  letter-spacing: -0.056em;
+  line-height: 0.91;
+  margin: 1.5vw 0 1.8vw;
+}
+.river-lead h1 em {
+  letter-spacing: -0.046em;
+}
+.river-lead p {
+  max-width: 36ch;
+  line-height: 1.65;
+  color: #543327;
+  font-size: clamp(15px, 1.16vw, 20px);
+  margin: 0 0 clamp(24px, 2.2vw, 40px);
+  text-wrap: pretty;
+}
+.river-lead > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.1vw, 40px);
+}
+.river-frame {
+  width: 100%;
+  max-width: 590px;
+  aspect-ratio: 0.855;
+  position: relative;
+  border-radius: 50% 50% 3px 3px / 43% 43% 3px 3px;
+  background: #fff6e6;
+  border: 1px solid var(--gold-ink);
+  padding: clamp(6px, 0.6vw, 11px);
+  box-shadow: 0 10px 28px #582f1420;
+  touch-action: pan-y pinch-zoom;
+  justify-self: center;
+}
+.river-frame::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid #b48d5299;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.river-portrait {
+  overflow: hidden;
+  display: block;
+  position: absolute;
+  inset: clamp(6px, 0.6vw, 11px);
+  border-radius: inherit;
+  background: #dbbd91;
+}
+.river-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  animation: ps-in 0.35s ease-out;
+}
+.river-sun {
+  position: absolute;
+  top: -2%;
+  right: -10%;
+  width: 34%;
+  pointer-events: none;
+  transform: rotate(9deg);
+  filter: drop-shadow(1px 3px 1px #602a1533);
+  transition: transform 0.6s ease;
+}
+.river-frame:hover .river-sun {
+  transform: rotate(-4deg);
+}
+.river-controls {
+  position: absolute;
+  inset: auto clamp(6px, 0.6vw, 11px) clamp(6px, 0.6vw, 11px);
+  padding: 17% 5% 4%;
+  color: #fffdf6;
+  background: linear-gradient(transparent, #140d07c9);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+.river-controls a,
+.river-controls button {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+.river-controls a {
+  margin-right: auto;
+  gap: 10px;
+  font: 500 clamp(25px, 1.95vw, 38px)/1 var(--type);
+  letter-spacing: -0.025em;
+}
+.river-controls a svg {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.river-controls small {
+  display: block;
+  font:
+    500 9px/1.4 Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-top: 6px;
+}
+.river-controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  justify-content: center;
+  border: 1px solid #fffa;
+  background: #32170f24;
+  transition: background 0.25s;
+}
+.river-controls button:hover {
+  background: #32170f91;
+}
+.river-controls :focus-visible {
+  outline-color: white;
+}
+.river-cover + .ps-wrap {
+  padding-top: clamp(46px, 4.75vw, 100px);
+}
+.ps-item small {
+  color: var(--terracotta);
+}
+.ps-grid .catalogue-photo {
+  border-radius: 3px;
+  outline: 1px solid #582f1414;
+  outline-offset: -1px;
+}
+.ps-grid button {
+  box-shadow: 0 1px 7px #32170f14;
+}
+.ps-grid button:hover {
+  color: var(--ink);
+  background: var(--orange);
+}
+.ps-moments a:hover {
+  color: var(--terracotta);
+}
+.ps-moments a span:last-child svg {
+  color: var(--terracotta);
+}
+.ps-copy blockquote {
+  color: var(--terracotta);
+}
+.ps-stage > img.river-detail {
+  object-fit: cover;
+  object-position: center 57%;
+}
+.ps-kit {
+  border-left: 2px solid var(--copper);
+}
+.ps-filters button {
+  border-radius: 32px;
+}
+.river-postcard {
+  position: relative;
+  margin: 0;
+  min-height: clamp(490px, 42vw, 810px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.river-postcard img:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.river-postcard img:last-child {
+  width: 62%;
+  max-width: 570px;
+  box-shadow: 0 18px 32px #1f1b0c42;
+  border: clamp(6px, 0.75vw, 12px) solid var(--paper);
+  transform: rotate(-4deg);
+}
+.ps-split {
+  background: #f8ecdc;
+}
+.ps-store .ps-teaser {
+  background: var(--espresso);
+  padding-block: clamp(48px, 5vw, 105px);
+  border-block: 1px solid var(--gold-ink);
+}
+.ps-teaser > div:first-child {
+  max-width: 55%;
+}
+.ps-store .ps-teaser h2 em,
+.ps-teaser .ps-line:hover {
+  color: #ffad66;
+}
+.river-cards {
+  position: relative;
+  width: clamp(125px, 12vw, 210px);
+  aspect-ratio: 0.7;
+  margin-right: 11%;
+  flex-shrink: 0;
+  font-family: var(--type);
+}
+.river-cards span {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(44px, 4.4vw, 82px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  background-color: #f4dfcf;
+  color: #792f15;
+  border-radius: 7px;
+  box-shadow: 0 10px 17px #16080242;
+  outline: 1px solid currentColor;
+  outline-offset: -7px;
+  transition: transform 0.42s ease;
+}
+.river-cards span::before,
+.river-cards span::after {
+  content: "✦";
+  font:
+    400 0.38em Georgia,
+    serif;
+}
+.river-cards span:first-child {
+  padding-right: 27%;
+  transform: translate(-62%, 7%) rotate(-16deg);
+}
+.river-cards span:nth-child(2) {
+  z-index: 1;
+  color: var(--espresso);
+  background-color: var(--orange);
+  transform: translateY(-4%) rotate(4deg);
+}
+.river-cards span:last-child {
+  padding-left: 27%;
+  color: #613923;
+  background-color: #f7c978;
+  transform: translate(65%, 6%) rotate(19deg);
+}
+.ps-teaser:hover .river-cards span:nth-child(2) {
+  transform: translateY(-10%);
+}
+@media (max-width: 1080px) {
+  .river-cover {
+    grid-template-columns: 45% 34%;
+    background-size: 122% 100%;
+    padding-block: 52px 68px;
+    min-height: 490px;
+  }
+  .river-lead h1 {
+    font-size: 8.7vw;
+    margin: 21px 0;
+  }
+  .river-lead > div {
+    gap: 17px;
+  }
+  .river-lead p {
+    max-width: 32ch;
+    font-size: 15px;
+  }
+  .river-lead .ps-btn {
+    padding-inline: 18px;
+    gap: 12px;
+    min-height: 49px;
+  }
+  .river-lead .ps-line {
+    font-size: 13px;
+  }
+  .river-lead .ps-cap {
+    font-size: 9px;
+    gap: 8px;
+  }
+  .river-controls {
+    gap: 6px;
+  }
+  .river-controls button {
+    width: 38px;
+    height: 38px;
+  }
+  .river-controls a {
+    font-size: 24px;
+    gap: 5px;
+  }
+  .river-cards {
+    margin-right: 12%;
+  }
+}
+@media (max-width: 760px) {
+  .ps-news {
+    gap: 8px;
+  }
+  .river-cover {
+    --frame: clamp(235px, 71vw, 347px);
+    display: flex;
+    flex-direction: column;
+    background: #fdf4e7;
+    text-align: center;
+    padding: 31px 0 36px;
+    gap: 32px;
+    min-height: 0;
+  }
+  /* Use both banks of the wide print on narrow screens without compressing it. */
+  .river-cover::before,
+  .river-cover::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 60%;
+    height: calc(var(--frame) * 1.39);
+    bottom: 0;
+    background: url("/images/print/haridwar.webp") left bottom / auto 100%
+      no-repeat;
+    mask-image: linear-gradient(transparent, #000 27%);
+  }
+  .river-cover::before {
+    left: 0;
+  }
+  .river-cover::after {
+    right: 0;
+    background-position: right bottom;
+    width: 55%;
+    mask-image:
+      linear-gradient(transparent, #000 27%),
+      linear-gradient(to right, transparent, #000 19%);
+    mask-composite: intersect;
+  }
+  .river-frame {
+    width: var(--frame);
+    aspect-ratio: 0.914;
+    text-align: left;
+  }
+  .river-sun {
+    width: 32%;
+    right: -12%;
+    top: 0;
+  }
+  .river-controls {
+    padding: 17% 5% 5%;
+  }
+  .river-controls small {
+    font-size: 8.5px;
+    margin-top: 5px;
+  }
+  .river-lead {
+    padding: 0 10px;
+  }
+  .ps-store .river-lead .ps-cap {
+    justify-content: center;
+    letter-spacing: 0.15em;
+    font-size: 9px;
+  }
+  .river-lead .ps-cap::before,
+  .river-lead .ps-cap::after {
+    content: "";
+    height: 1px;
+    width: 18px;
+    background: var(--copper);
+  }
+  .river-lead h1 {
+    font-size: clamp(56px, 15.5vw, 80px);
+    margin: 13px auto 16px;
+    line-height: 0.91;
+  }
+  .river-lead p {
+    font-size: 14px;
+    line-height: 1.58;
+    max-width: 33ch;
+    margin: 0 auto 20px;
+    text-wrap: balance;
+  }
+  .river-lead > div {
+    justify-content: center;
+    gap: 22px;
+  }
+  .river-lead .ps-btn {
+    min-height: 47px;
+    font-size: 13px;
+    gap: 13px;
+  }
+  .river-cover + .ps-wrap {
+    padding-top: 38px;
+  }
+  .river-postcard {
+    min-height: 0;
+    aspect-ratio: 1.17;
+  }
+  .river-postcard img:last-child {
+    width: 63%;
+  }
+  .ps-store .ps-teaser {
+    display: block;
+    padding: 46px 7% 54px;
+    text-align: center;
+  }
+  .ps-teaser > div:first-child,
+  .ps-teaser h2 {
+    max-width: none;
+  }
+  .ps-teaser p {
+    max-width: 31ch;
+    margin: 18px auto;
+  }
+  .ps-teaser h2 {
+    font-size: clamp(35px, 9.2vw, 51px);
+  }
+  .river-cards {
+    margin: 36px auto 0;
+    width: clamp(91px, 26vw, 128px);
+  }
+  .river-cards span {
+    font-size: clamp(32px, 10vw, 46px);
+  }
+  .ps-grid button {
+    width: 39px;
+    height: 39px;
+  }
+}
+@media (max-width: 360px) {
+  .river-lead > div {
+    gap: 15px;
+  }
+  .river-lead .ps-btn {
+    padding-inline: 14px;
+  }
+  .river-sun {
+    right: -9%;
+  }
+  .river-controls a {
+    font-size: 22px;
+  }
+}

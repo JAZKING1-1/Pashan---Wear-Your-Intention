@@ -44,13 +44,20 @@ export function StoneEdit({
 export function RitualBox() {
   return (
     <section id="ritual-kit" className="ps-split">
-      <img
-        width="900"
-        height="900"
-        loading="lazy"
-        src="/images/sets/tiger-eye.webp"
-        alt="Open Pashan box with Tiger Eye, Ganga Jal and dhoop cones"
-      />
+      <figure className="river-postcard">
+        <img
+          src="/images/print/ganga.webp"
+          loading="lazy"
+          alt="The Ganga flowing through the foothills in Rishikesh, Uttarakhand"
+        />
+        <img
+          width="900"
+          height="900"
+          loading="lazy"
+          src="/images/sets/tiger-eye.webp"
+          alt="Open Pashan box with Tiger Eye, Ganga Jal and dhoop cones"
+        />
+      </figure>
       <div>
         <span className="ps-cap">Included with every bracelet</span>
         <h2>
@@ -79,15 +86,22 @@ export function NumberTeaser() {
     <section className="ps-teaser">
       <div>
         <span className="ps-cap">The angel number finder</span>
-        <h2>What’s your number?</h2>
-        <p>Turn a birthday into a personal prompt and a card to share.</p>
+        <h2>
+          What’s your <em>number?</em>
+        </h2>
+        <p>
+          Enter your birthday to find your number and a little reminder you can
+          share.
+        </p>
         <Link to="/angel-number" className="ps-line">
           Reveal my number <ArrowRight size={16} />
         </Link>
       </div>
-      <span aria-hidden="true" className="ps-orbit">
-        888
-      </span>
+      <div aria-hidden="true" className="river-cards">
+        <span>111</span>
+        <span>888</span>
+        <span>333</span>
+      </div>
     </section>
   );
 }

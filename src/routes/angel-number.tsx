@@ -27,12 +27,12 @@ async function createCard([number, word, slug, line]: NumberCard) {
   const photo = new Image();
   photo.src = "/images/originals/" + slug + "-1-960.webp";
   await photo.decode();
-  ctx.fillStyle = "#411926";
+  ctx.fillStyle = "#32170f";
   ctx.fillRect(0, 0, 1080, 1920);
-  ctx.strokeStyle = "#b38d6b";
+  ctx.strokeStyle = "#b48d52";
   ctx.lineWidth = 2;
   ctx.strokeRect(55, 55, 970, 1810);
-  ctx.fillStyle = "#fcf1dc";
+  ctx.fillStyle = "#fff9f0";
   ctx.textAlign = "center";
   function draw(font: string, text: string, y: number) {
     ctx!.font = font;
@@ -56,7 +56,9 @@ async function createCard([number, word, slug, line]: NumberCard) {
     660,
   );
   ctx.restore();
+  ctx.fillStyle = "#ef7b2d";
   draw("218px Georgia", String(number), 1250);
+  ctx.fillStyle = "#fff9f0";
   draw("italic 106px Georgia", word, 1382);
   ctx.font = "46px Georgia";
   let current = "",
